@@ -7,3 +7,4 @@ english/*.toc
 english/*.synctex.gz
 source/*.pdf
 scripts/__pycache__/
+.lean-workflow-teams

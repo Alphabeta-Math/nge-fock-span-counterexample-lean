@@ -9,3 +9,7 @@ rev = "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9"
 
 [[lean_lib]]
 name = "FockCounterexample"
+
+[[lean_lib]]
+name = "MackeyDiagrams"
+srcDir = "vendor/mackey-core"

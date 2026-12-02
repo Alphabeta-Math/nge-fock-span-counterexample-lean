@@ -18,5 +18,133 @@
   "complete": false,
   "proofProgress": {},
   "helperAdvice": {},
-  "assisted": []
+  "assisted": [],
+  "articleResults": [
+    {
+      "id": "InheritedActionNecessaryCondition",
+      "title": "Necessary preservation condition for Conjecture 3.6.4",
+      "article": {
+        "statement": "“The source is Nge’s thesis, arXiv:2302.09354v2 [1]. Printed page 91 states Conjecture 3.6.4 concerning the span of the graded vectors \\(v_c\\in F^n_{A_{2n-1}}\\) constructed in Section 3.6. Its intended action is fixed by the explicit preservation assertion in Section 3.1, printed page 80: the subspace is to be preserved by the braid operators, through a Temperley–Lieb representation. Section 3.5, printed pages 84–85, supplies those operators. Thus a necessary condition of the original conjecture is\n\n\\[\\Sigma_{i,n}(W_n)\\subseteq W_n \\quad\\text{for all }n\\geq1,\\quad 1\\leq i\\leq2n-1, \\qquad W_n=\\operatorname{span}_{\\mathbb C[t,t^{-1}]}\\{v_c:c\\text{ crossingless}\\}.\\tag{1}\\]”\n\n“This scope matters. Every vector space admits many artificial algebra actions. Such an action does not establish the proposed compatibility with the operators defined in the thesis. Nor do we claim a separate resolution of the Jones-polynomial proposal, Conjecture 3.6.5, after changing its matching vectors or operators.”\n\n“Conjecture 3.6.4. The span of the graded vectors \\(v_c\\) in \\(F^n_{A_{2n-1}}\\) form a Temperley-Lieb representation.”\n\n“Hence, the vector subspace spanned by the crossingless matchings is conjectured to be preserved by the braid operators via the Temperley-Lieb representation.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §1, p. 1, equation (1) (eq:original) and scope paragraph. Verified in the local english/nge-fock-span-counterexample.pdf. The supplied remote manuscript URL returned HTTP 404. The last two quotations are from K. S. Nge, From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra, arXiv:2302.09354v2, §3.6, printed p. 91 (https://arxiv.org/pdf/2302.09354v2#page=109), and §3.1, printed p. 80 (https://arxiv.org/pdf/2302.09354v2#page=98), respectively.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=1"
+      }
+    },
+    {
+      "id": "TwoBoxCreationSchurIdentity",
+      "title": "The two-box creation Schur identity",
+      "article": {
+        "statement": "“Set\n\n\\[x=p_1,\\quad y=p_2,\\quad z=p_3,\\quad H=p_2^{(2)},\\quad E=p_2^{(1,1)}=y^2-H.\\tag{3}\\]\n\nThe last equality follows by comparing the quadratic coefficients of the complete and inverse generating functions on printed page 83. It is also the ordinary two-box Schur identity.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §2, p. 2, equation (3) (eq:HE). Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=2"
+      }
+    },
+    {
+      "id": "TwoStrandGroupAlgebraProjectors",
+      "title": "Symmetric and alternating two-strand projectors",
+      "article": {
+        "statement": "“In the language of [2], creation and annihilation are drawn as oriented induction and restriction strings; a contraction is an adjunction cap–cup straightening. We use eligible linear group dots on two parallel strings to distinguish the two channels. For the transposition \\(s=(12)\\in S_2\\), the dots\n\n\\[e_+=\\tfrac12(1+s),\\qquad e_-=\\tfrac12(1-s)\\]\n\nsatisfy \\(e_++e_-=1\\), \\(e_+e_-=0\\), and \\(e_\\pm^2=e_\\pm\\) because \\(s^2=1\\). They organize the symmetric and alternating labels \\((2)\\) and \\((1,1)\\). This is the smallest finite-parabolic example: the regular group algebra \\(\\mathbb C[S_2]\\) has basis \\(1,s\\), and the projectors split it into its symmetric and alternating lines. Both lines restrict to the same trivial representation of \\(S_1\\times S_1\\). The picture below records the group-algebra projector identity with \\(H\\) and \\(E\\) as channel labels; it does not assert a functor from Xiao’s bimodule category to the Heisenberg category. In particular, the scalar in each contraction below comes from (2), not from an assumed faithful diagram evaluation.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §2, p. 2, projector identities and group-algebra example. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=2"
+      }
+    },
+    {
+      "id": "FourEndpointCrossinglessMatchings",
+      "title": "Exhaustion of crossingless perfect matchings on four points",
+      "article": {
+        "statement": "“There are exactly two crossingless perfect matchings on four ordered boundary points:\n\n\\[A=\\{(1,2),(3,4)\\},\\qquad B=\\{(1,4),(2,3)\\}.\\]”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §3, p. 2, before Lemma 1. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=2"
+      }
+    },
+    {
+      "id": "ActualPrescribedMatchingVectors",
+      "title": "The actual prescribed matching vectors",
+      "article": {
+        "statement": "“Applying Section 3.6’s marked-cross and spreading-polynomial prescription gives\n\n\\[v_A=xz,\\qquad v_B=xy+yz+t^{-1}H+tE.\\tag{4}\\]\n\nConsequently \\(W_2=\\mathbb C[t,t^{-1}] v_A+\\mathbb C[t,t^{-1}] v_B\\).”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §3, p. 2, Lemma 1 (lem:vectors), equation (4) (eq:vectors). Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=2"
+      }
+    },
+    {
+      "id": "FourEndpointMarkedCrossConfigurations",
+      "title": "Four-endpoint marked-cross configurations and their spreading factors",
+      "article": {
+        "statement": "“Step 1. For \\(A\\), each short arc meets only its single bisecting vertical line, respectively 1 and 3. The marked-cross configuration is unique, its total depth is zero, and all spreading factors are 1. This gives \\(xz\\).”\n\n“Step 2. For \\(B\\), the inner arc meets only line 2, while the outer arc meets lines 1, 2, and 3. Choosing the outer marked cross on line 1 or 3 gives respectively \\(xy\\) and \\(yz\\). Each choice is unique, has zero total depth, and has spreading coefficient 1. There are no other configurations with two different indices.”\n\n“Step 3. Choosing the outer cross on line 2 gives \\(y^2\\). There is one cross on each arc, and the two depths are 0 and 1, so the total depth is 1. Its configuration-count Gaussian factor is 1. The two-box symmetric and alternating shapes have major-index polynomials 1 and \\(t\\). The prescription substitutes \\(t^2\\) in this factor and multiplies by \\(t^{-1}\\). Thus the two separate Schur terms are \\(t^{-1}H\\) and \\(tE\\), rather than a single scalar multiple of \\(H+E\\) at general \\(t\\). These exhaust the configurations and give (4). Exhaustion of the two matchings proves the last assertion.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §3, p. 3, proof of Lemma 1 (lem:vectors), Steps 1–3. Verified in the local english/nge-fock-span-counterexample.pdf. The substitution convention is given explicitly in Nge, arXiv:2302.09354v2, §3.6.2, item 7(d), printed p. 90 (https://arxiv.org/pdf/2302.09354v2#page=108).",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=3"
+      }
+    },
+    {
+      "id": "SpecifiedDegreeTwoBraidOperator",
+      "title": "The specified degree-two braid operator",
+      "article": {
+        "statement": "“The Durfee statistic on printed page 84 is \\(d_{\\varnothing}=0\\), \\(d_{(1)}=1\\), \\(d_{(2)}=2\\), and \\(d_{(1,1)}=0\\). The actual degree-two operator from that page is\n\n\\[\\Sigma_{2,2}=1-t^{-1}yq_2 +t^{-2}Hq_2^{(1,1)}+E q_2^{(2)}.\\tag{5}\\]\n\nThe transpose on the annihilation partition is retained.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §4, p. 3, Durfee values and equation (5) (eq:sigma). Verified in the local english/nge-fock-span-counterexample.pdf. The operator being expanded is in Nge, arXiv:2302.09354v2, §3.5, printed p. 84 (https://arxiv.org/pdf/2302.09354v2#page=102).",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=3"
+      }
+    },
+    {
+      "id": "ContractionsAndBraidImage",
+      "title": "Contractions and braid image",
+      "article": {
+        "statement": "“In the specified Fock representation,\n\n\\[q_2(xz)=x+z,\\qquad q_2^{(2)}(xz)=q_2^{(1,1)}(xz)=1.\\tag{6}\\]\n\nIt follows that\n\n\\[\\Sigma_{2,2}v_A=xz-t^{-1}(xy+yz)+t^{-2}H+E.\\tag{7}\\]”\n\n“Use the source’s positive adjacent-node Heisenberg relation, printed page 82. Write \\(p_i=p_i^{(1)}\\), \\(q_i=q_i^{(1)}\\), with superscript zero equal to the identity and negative superscript equal to zero. For adjacent nodes \\(i,j\\),\n\n\\[q_i^{(a)}p_j^{(b)} =p_j^{(b)}q_i^{(a)}+p_j^{(b-1)}q_i^{(a-1)}.\\tag{2}\\]\n\nAll creation operators commute, all annihilation operators commute, and \\(q_i^{(a)}\\lvert0\\rangle=0\\) for \\(a>0\\). In the Fock realization of Section 3.4 the creation variables \\(p_i^{(a)}\\), \\(a\\geq1\\), are algebraically independent. Only weighted degree two for three nodes is needed here. We suppress the common vacuum when writing its polynomials.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §4, p. 3, Lemma 2 (lem:image), equations (6) (eq:contractions) and (7) (eq:image); §2, pp. 1–2, equation (2) (eq:adjacent) and vacuum conventions. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=3"
+      }
+    },
+    {
+      "id": "TwoAnnihilationContractionAndAlternatingSplit",
+      "title": "Double annihilation and the alternating annihilator",
+      "article": {
+        "statement": "“Step 2. Straightening two annihilations gives \\(q_2^2(xz)=2\\). The complete degree-two annihilator contracts once with each creation:\n\n\\[q_2^{(2)}xz\\lvert0\\rangle =(xq_2^{(2)}+q_2)z\\lvert0\\rangle =x(zq_2^{(2)}+q_2)\\lvert0\\rangle+(zq_2+1)\\lvert0\\rangle=\\lvert0\\rangle.\\]\n\nThe two-strand split is \\(q_2^{(1,1)}=q_2^2-q_2^{(2)}\\), by the same inverse generating function as (3). Hence its value on \\(xz\\) is also \\(1\\). All omitted terms annihilate the vacuum; no unspecified action or faithfulness property is assumed.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §4, p. 3, proof of Lemma 2 (lem:image), Step 2. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=3"
+      }
+    },
+    {
+      "id": "CreationPolynomialIndependence",
+      "title": "Injective creation-polynomial realization and independence",
+      "article": {
+        "statement": "“The relevant part of the creation-polynomial realization is \\(\\mathbb C[t,t^{-1}][x,y,z,H]\\). Its inclusion in the full creation-polynomial Fock space is injective, since these are four distinct creation generators. Distinct monomials are linearly independent over \\(\\mathbb C[t,t^{-1}]\\). Equivalently \\(xz,xy,yz,H,E\\) are independent: replace \\(E\\) with \\(y^2-H\\), which is an invertible change of the last two coordinates. The same statements hold over \\(\\mathbb C(t)\\).”\n\n“In the Fock realization of Section 3.4 the creation variables \\(p_i^{(a)}\\), \\(a\\geq1\\), are algebraically independent. Only weighted degree two for three nodes is needed here. We suppress the common vacuum when writing its polynomials.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §5, p. 4, before Theorem 3; §2, p. 2, Fock realization. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4"
+      }
+    },
+    {
+      "id": "FullObstructionToTheConjecturedInheritedAction",
+      "title": "Full obstruction to the conjectured inherited action",
+      "article": {
+        "statement": "“The operator \\(\\Sigma_{2,2}\\) does not preserve the span of the prescribed vectors of crossingless matchings on four points. Consequently Nge’s Conjecture 3.6.4, with the inherited-action meaning specified in Section 3.1 of the thesis, is false.”\n\n“We disprove (1) for \\(n=i=2\\). Failure after extending scalars to \\(\\mathbb C(t)\\) also follows from the same calculation. A universal invariance statement is disproved by this one permitted case; no classification of the other \\(W_n\\) is required.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §5, p. 4, Theorem 3 (thm:obstruction); §1, p. 1, paragraph following equation (1). Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4"
+      }
+    },
+    {
+      "id": "CoefficientCertificateOfNoninvariance",
+      "title": "Coefficient certificate of noninvariance",
+      "article": {
+        "statement": "“Step 1. On the full creation-polynomial space define the \\(\\mathbb C[t,t^{-1}]\\)-linear coefficient functional\n\n\\[L(f)=[y^2]f-t[xy]f.\\tag{8}\\]\n\nHere every other creation variable has exponent zero in the indicated monomial. Thus the coefficients are unambiguous even in the full polynomial ring.”\n\n“Step 2. From Lemma 1 and \\(E=y^2-H\\),\n\n\\[L(v_A)=0,\\qquad L(v_B)=t-t=0.\\]\n\nLinearity implies that \\(L\\) vanishes on all of \\(W_2\\), including after extension of scalars to \\(\\mathbb C(t)\\).”\n\n“Step 3. Lemma 2 gives\n\n\\[L(\\Sigma_{2,2}v_A)=1-t(-t^{-1})=2\\ne0.\\]”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §5, p. 4, proof of Theorem 3 (thm:obstruction), Steps 1–3, equation (8) (eq:certificate). Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4"
+      }
+    },
+    {
+      "id": "ObstructionAtEveryNonzeroComplexSpecialization",
+      "title": "Obstruction at every nonzero complex specialization",
+      "article": {
+        "statement": "“The constant nonzero certificate also shows failure at every nonzero complex specialization of \\(t\\) under the same prescribed realization.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §5, p. 4, proof of Theorem 3 (thm:obstruction), final sentence of Step 3. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4"
+      }
+    },
+    {
+      "id": "ObstructionAtUnitSpecialization",
+      "title": "Four-point vectors and obstruction at t = 1",
+      "article": {
+        "statement": "“At \\(t=1\\) the calculation is particularly transparent:\n\n\\[v_A=xz,\\quad v_B=y(x+y+z),\\quad \\Sigma_{2,2}v_A=(x-y)(z-y).\\]\n\nThe coefficient of \\(y^2\\) in the last expression is \\(1\\), whereas its coefficient of \\(xy\\) is \\(-1\\); all vectors in the matching span have those two coefficients equal. This specialization is an illustration of the generic certificate, not its sole justification.”",
+        "locator": "Ian Xiao, A two-arc obstruction to Nge’s Fock-span conjecture (2 December 2026), §5, p. 4, paragraph following the proof of Theorem 3. Verified in the local english/nge-fock-span-counterexample.pdf.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4"
+      }
+    }
+  ]
 }

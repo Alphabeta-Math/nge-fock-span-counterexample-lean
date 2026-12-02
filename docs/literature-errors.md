@@ -7,3 +7,7 @@ Confirmed typographical inconsistencies: p88 Gaussian factorial display has [y]!
 Additional independently verified source finding: p85 displayed unprimed/primed inverse identity fails at degree2,t2: Sigma Sigma′ H=H+60E. The exact computation is retained in docs/research/nge-inverse-supplement.md and verify-nge-inverse.json. This is not promoted to a separate disproof that the unprimed operators alone fail braidrelations, nor an additional main formalizationgoal.
 
 No further source defects are asserted. Formalization failures, incomplete source access and unresolved suspicions are not source errors. No repaired matching or operator theorem has been proved here.
+
+Source findings encountered while excluding other candidates are recorded
+separately in `docs/research/excluded-candidate-findings.md`; they are not
+additional claims about Nge's thesis or additional proof goals.
