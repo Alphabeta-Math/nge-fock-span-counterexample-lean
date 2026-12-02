@@ -1,0 +1,105 @@
+{
+  "source_url": "https://arxiv.org/pdf/2302.09354v2",
+  "downloaded_via": "https://arxiv.org/pdf/2302.09354",
+  "version_verified_from_front_matter": "arXiv:2302.09354v2 [math.RT] 21 Feb 2023",
+  "pdf_path": "/tmp/lts-candidate-20261202-new/2302.09354.pdf",
+  "pdf_sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+  "pages": [
+    {
+      "pdf_page": 97,
+      "printed_page": 79,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page97.png",
+      "image_sha256": "08d049cc0b8700ae2565a3dac0b2d7a4e623c951e331f4002d800386e774abcb",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page97.txt",
+      "text_sha256": "96d374c5f1fc8e50f1888f2fb7a0bd7493ecce940dd945921eac0deeeb405ecf"
+    },
+    {
+      "pdf_page": 98,
+      "printed_page": 80,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page98.png",
+      "image_sha256": "3264a7cfe047089aa71285ce14afcb7d5ddc2e4d165da7c225a80de8f9692ad8",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page98.txt",
+      "text_sha256": "afba569cc3c5d1654c7a0c807e8d6053bcb0378875b43d31832b34d15e825c36"
+    },
+    {
+      "pdf_page": 100,
+      "printed_page": 82,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page100.png",
+      "image_sha256": "a6b9003079d8e9f061f9ecdd8b667ebf56d62cf09c6faeb683fbf01a3369b515",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page100.txt",
+      "text_sha256": "7ce9d493cd13fc4a2437bd476c446c393e512f72bfa7a7cfda1bfb09ccbcb406"
+    },
+    {
+      "pdf_page": 101,
+      "printed_page": 83,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page101.png",
+      "image_sha256": "c5fb44567144d81d8ed48e11a651b69df1783e51958c0b06ebcc6f1a405ebdc7",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page101.txt",
+      "text_sha256": "fbf4eaea2bbe574f4ecbfae29eb2aae96d91112a3a2cd7d44a7b77cddd0733c2"
+    },
+    {
+      "pdf_page": 102,
+      "printed_page": 84,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page102.png",
+      "image_sha256": "d685f6989919317ac1447f5f4360091457dbba52599adb579fb9412c087b2b19",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page102.txt",
+      "text_sha256": "24edbe7200d20eee1b914b89b843864b6a432ae48a8045a6c66598565b1a393a"
+    },
+    {
+      "pdf_page": 103,
+      "printed_page": 85,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page103.png",
+      "image_sha256": "1e97c16e0ca971291c7260d41880310762f630ece7aa37cdc10ad3789916fbdc",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page103.txt",
+      "text_sha256": "ad05ede4bbb70ee2c41aec7dcc41f4940bf418dd6515c695529d0c3565a22248"
+    },
+    {
+      "pdf_page": 104,
+      "printed_page": 86,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page104.png",
+      "image_sha256": "b59b5e9f128cee2b452ba8d86624be707fbc961a4ebb80a1f47afecc07ead57f",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page104.txt",
+      "text_sha256": "1edbc6ccd9a37f24bc542302245bbc4c5fd41512878c55aa3a703ccb5d846cb8"
+    },
+    {
+      "pdf_page": 105,
+      "printed_page": 87,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page105.png",
+      "image_sha256": "7cbb18d675cbad1a19e6757b3d6cbc7aa9fcb32bb90280e9dd657255fb118839",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page105.txt",
+      "text_sha256": "af57e05c1e8aef6d450be8b13ed1ec3e4bbd4a0afc622a3d7b7c783e71f07800"
+    },
+    {
+      "pdf_page": 106,
+      "printed_page": 88,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page106.png",
+      "image_sha256": "93b251b1667cbe36c17a75a47842e0ed56e2e87a26dd3278b41277e8174fc003",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page106.txt",
+      "text_sha256": "223dbbd9eead8df5ce2b632c396bdca0c477288e424291630b512142d57fb55c"
+    },
+    {
+      "pdf_page": 107,
+      "printed_page": 89,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page107.png",
+      "image_sha256": "e4be07a83fcae5c3378330cb8f09fc69e1f34a5ad9edea97eeb906507268f71b",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page107.txt",
+      "text_sha256": "99c88b5b727ba6f0936d1ffb5d2e9775705696ad527deca35b8085b57c6b5298"
+    },
+    {
+      "pdf_page": 108,
+      "printed_page": 90,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page108.png",
+      "image_sha256": "49a54d263a3788333d29c3bc83e711f225b744ef7d761c9735ffff9029ca39a9",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page108.txt",
+      "text_sha256": "d4dbee1a4320cb6bc16caba79e00a5191bc1a1bde7ac41faad0498a353c4c3cc"
+    },
+    {
+      "pdf_page": 109,
+      "printed_page": 91,
+      "image_path": "/tmp/lts-candidate-20261202-new/2302.09354-page109.png",
+      "image_sha256": "5ec010fc5d68e2057b94eebac47cf1f82c9c9395b429f52f40752becab842c03",
+      "text_path": "/tmp/lts-candidate-20261202-new/2302.09354-page109.txt",
+      "text_sha256": "c61ec10dc19824ffb001b47ac1a3b76c354f57317daf4d9adda78dc30126d23c"
+    }
+  ]
+}

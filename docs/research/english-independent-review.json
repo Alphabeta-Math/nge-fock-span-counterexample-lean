@@ -1,0 +1,131 @@
+{
+  "reviewer": "independent-route-review agent",
+  "review_date_utc": "2026-12-02T05:26:25.027472+00:00",
+  "decision": "accept",
+  "scope": "Final English manuscript, original-source mathematical comparison and rebuilt PDF/previews only",
+  "english_accepted": true,
+  "source_pdf_synchronized": true,
+  "rendered_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "active_findings": [],
+  "repaired_findings": [
+    {
+      "id": "s2-restriction-language",
+      "status": "repaired-by-reviewer",
+      "severity": "local explanatory precision",
+      "change": "Use regular C[S2] basis/projector splitting; note both lines restrict trivially; explicitly exclude an asserted intercategory functor.",
+      "scope_changed": false,
+      "repair_record": "docs/research/english-independent-review-repair.json"
+    }
+  ],
+  "checks": {
+    "abstract_names_original_conjecture": true,
+    "source_section_3_1_inherited_action_bound": true,
+    "all_four_endpoint_matchings_exhausted": true,
+    "matching_vector_coefficients_source_checked": true,
+    "positive_adjacent_sign_retained": true,
+    "source_operator_transpose_retained": true,
+    "contractions_derived_not_assumed": true,
+    "free_creation_independence_checked": true,
+    "functional": "[y^2]-t[xy]",
+    "functional_values": {
+      "v_A": "0",
+      "v_B": "0",
+      "Sigma_v_A": "2"
+    },
+    "laurent_and_fraction_field_scope_sound": true,
+    "s2_projector_diagram_explanatory_not_category_identification": true,
+    "full_mackey_not_claimed_essential": true,
+    "unrelated_actions_excluded_from_claim": true,
+    "no_jones_conjecture_overclaim": true,
+    "all_final_pages_readable": true
+  },
+  "limits": [
+    "No Lean builds, endpoint acceptance, proof-state edits or formal-verification credit.",
+    "No fresh network status search in this final English review; read bound cached final-status evidence.",
+    "Original source reading restricted to relevant chapter3 definitions/construction/conjecture passages; no assessment of earlier chapter results."
+  ],
+  "artifacts": [
+    {
+      "path": "english/nge-fock-span-counterexample.tex",
+      "sha256": "6fd0fa812c10b473ce55a9b404f237b4480f1c7c8d6b71cb7b9157874fb91b7b",
+      "bytes": 14444
+    },
+    {
+      "path": "english/nge-fock-span-counterexample.pdf",
+      "sha256": "bb415c14326718d30b5c05d8ea5c7a20c1045d671ab719e96afaf62e8fa86695",
+      "bytes": 219494
+    },
+    {
+      "path": "source/2302.09354v2.pdf",
+      "sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+      "bytes": 2058115
+    },
+    {
+      "path": "evidence/english-build/receipt.json",
+      "sha256": "ebfe5a2913d6dafb2c5a41dc58ec75717211bb1ef8c2acfa0f50bbf9a32324b4",
+      "bytes": 621
+    },
+    {
+      "path": "docs/research/english-independent-review.md",
+      "sha256": "529b9d2adc44e2183e78444d14d05fe270afb6384dfe6d5c68f5375a578601b4",
+      "bytes": 6441
+    },
+    {
+      "path": "docs/research/english-independent-review-repair.json",
+      "sha256": "9c9b05217e889f40fc9cd156323ba3349986f150e00734763a574458d3b21ea8",
+      "bytes": 1489
+    },
+    {
+      "path": "docs/research/nge-final-status-review.md",
+      "sha256": "1562d80029a390fff64c88186b32976653a57fb6130c3e4336b12093278f4169",
+      "bytes": 6796
+    },
+    {
+      "path": "docs/research/independent-new-target-review.md",
+      "sha256": "0af5c82b82c93b993008266c546d4845bd507a90a246c4f78b761106e728839f",
+      "bytes": 7764
+    },
+    {
+      "path": "docs/research/nge-independent-source-provenance.json",
+      "sha256": "c15d7c6697ebfe1c58dfa3b26a987c7559d49b63fc5aa72f23913ea77a5ee755",
+      "bytes": 5096
+    },
+    {
+      "path": "evidence/english-preview/page-1.png",
+      "sha256": "1fe6996fc45254f08d6075979bd44d69525dd6e3f039d2644738ed8ebd0e8d06",
+      "bytes": 86694
+    },
+    {
+      "path": "evidence/english-preview/page-2.png",
+      "sha256": "160d67bd91065d5aa798832fda1eacbc873e92620085c547ffa411b4b4d292a1",
+      "bytes": 80887
+    },
+    {
+      "path": "evidence/english-preview/page-3.png",
+      "sha256": "10311f52f5f442679ccbcaad95647f5800383d1d60dac281ff150b84e55cf71a",
+      "bytes": 81592
+    },
+    {
+      "path": "evidence/english-preview/page-4.png",
+      "sha256": "3971882035d28b79ba7b85bc324e5f50cfef6c56333d171b595cf45654e6bfe8",
+      "bytes": 95439
+    },
+    {
+      "path": "evidence/english-preview/page-5.png",
+      "sha256": "bd30fc66ff53b93a8188709aaded9f30b10ee93f3183f55485f87bab2fe77edb",
+      "bytes": 32814
+    },
+    {
+      "path": "/home/lazyinspirit/Projects/mackey-bimodule-diagrams-lean/source/mackey-bimodules.tex",
+      "sha256": "e0e33e0ffe41479d6efa97a326e56486d12554154e802db1fee41cd327496327",
+      "bytes": 195502,
+      "reading_scope": "eligible group-dot maps and finite-parabolic language; no upstream proof rebuild or verification"
+    }
+  ]
+}

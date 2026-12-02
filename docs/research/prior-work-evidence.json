@@ -1,0 +1,29 @@
+{
+  "assessment_date": "2026-12-02",
+  "sources": [
+    {
+      "file": "gijswijt0910.4515.pdf",
+      "sha256": "b7554d0e58abc6b32f4f1aef6bcfd689f5add8d2c56de99bd48b67ff00c71d28"
+    },
+    {
+      "file": "gijswijt-0910.4515.pdf",
+      "sha256": "b7554d0e58abc6b32f4f1aef6bcfd689f5add8d2c56de99bd48b67ff00c71d28"
+    },
+    {
+      "file": "fayers-specht3.pdf",
+      "sha256": "bc9d091ea3ec9f09d5f8d7d086582da1f4a9d5c67db5a7384882e7703d9bf92b"
+    },
+    {
+      "file": "litjens-polak-schrijver-1602.02531.pdf",
+      "sha256": "84cbf95323ccd6d5b4ee9ab7fd662e180b27234afe9e6823282cfcaef55fd519"
+    },
+    {
+      "file": "lascoux.pdf",
+      "sha256": "e59739c2dd560b92ddbb10fdd5306eb97c44ea72ddd264c7e91332d3427a4e47"
+    },
+    {
+      "file": "sga.pdf",
+      "sha256": "d07463bf3f04049e935c044ee1c560f96c843a839243b8b563dcb51271a873a1"
+    }
+  ]
+}

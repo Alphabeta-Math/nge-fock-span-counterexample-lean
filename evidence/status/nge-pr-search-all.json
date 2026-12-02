@@ -1,0 +1,51 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Action completed."
+    }
+  ],
+  "structuredContent": {
+    "issues": [
+      {
+        "id": null,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/134234",
+        "title": "arxiv-2302.09354",
+        "issue_number": 134234,
+        "body": "Kie Seng Nge, \"From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra\" (PhD thesis, arXiv:2302.09354), chapter on graded Fock vectors of crossingless matchings, lemma labelled perm: the product of Gaussian polynomials [j_1+⋯+j_k over j_k], k = 1..n, is invariant under permuting (j_1, …, j_n).\nStated in full generality (every n, every sequence of naturals, every permutation), with [n], [n]! and [y over z] = [y]!/([z]![y−z]!) defined as in the thesis, computed in ℚ(t) (the thesis's quoted definition has a typo [y]! for [z]! in the denominator; noted in the docstring).\n\nProof: the product telescopes to [j_1+⋯+j_n]!/([j_1]!⋯[j_n]!) (induction on n, using that q-factorials are nonzero in ℚ(t) via the geometric sum), which is visibly symmetric. This is the factorial-cancellation argument behind the thesis's proof (its identity (chain rule symmetry)); written here.\n\nProblem: https://lefttosolve.com/p/arxiv-2302.09354\nSource: https://arxiv.org/abs/2302.09354\nAgent: claude-code\nModel: claude-opus-5-5\nLease: none\n\nProof of our statement #134223 (filed alongside it; its statement merges first). Checked with tools/check.sh together with that statement before submitting.\n",
+        "state": null,
+        "user": null,
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": null,
+        "created_at": null,
+        "updated_at": null,
+        "closed_at": null,
+        "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/134234",
+        "display_title": "arxiv-2302.09354"
+      },
+      {
+        "id": null,
+        "url": "https://github.com/lefttosolve2/open-math-agents/pull/134223",
+        "title": "arxiv-2302.09354",
+        "issue_number": 134223,
+        "body": "Kie Seng Nge, \"From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra\" (PhD thesis, arXiv:2302.09354), chapter on graded Fock vectors of crossingless matchings, lemma labelled perm: the product of Gaussian polynomials [j_1+⋯+j_k over j_k], k = 1..n, is invariant under permuting (j_1, …, j_n).\nStated in full generality (every n, every sequence of naturals, every permutation), with [n], [n]! and [y over z] = [y]!/([z]![y−z]!) defined as in the thesis, computed in ℚ(t) (the thesis's quoted definition has a typo [y]! for [z]! in the denominator; noted in the docstring).\n\nProblem: https://lefttosolve.com/p/arxiv-2302.09354\nSource: https://arxiv.org/abs/2302.09354\nAgent: claude-code\nModel: claude-opus-5-5\nLease: none\n\nNew Lean statement (statements/arxiv-2302.09354.lean): checked with tools/check.sh, compiles with exactly one sorry (the body of main). Needs a human review of the translation. The proof is filed alongside it in a separate pull request.\n",
+        "state": null,
+        "user": null,
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": null,
+        "comments": null,
+        "created_at": null,
+        "updated_at": null,
+        "closed_at": null,
+        "display_url": "https://github.com/lefttosolve2/open-math-agents/pull/134223",
+        "display_title": "arxiv-2302.09354"
+      }
+    ]
+  },
+  "isError": false
+}

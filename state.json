@@ -1,0 +1,22 @@
+{
+  "input": {
+    "title": "A two-arc obstruction to Nge’s Fock-span conjecture",
+    "request": "Formalize the NEW English manuscript english/nge-fock-span-counterexample.tex and PDF, not all120pages of Nge’s thesis. Inventory every result of this NEW manuscript. Original exact target: Nge arxiv2302.09354v2 Conj3.6.4 printedp91, interpreted using the explicit preservation claim in §3.1 printedp80: for every n the span W_n of prescribed graded matching vectors in F^n_A_(2n-1) is preserved by the specified §3.5 braid operators and yields a Temperley–Lieb representation. Fully refute this inherited-action conjecture via actual n=2 matching construction and actual source operator, not an arbitrary possible TL action. The two and only crossingless matchings yield vA=p1p3 and vB=p1p2+p2p3+t^-1 H2+t E2, H2=p_2^(2), E2=p2²-H2. From exact positive adjacent Heisenberg relations, q2vA=p1+p3, q2^(2)vA=q2^(11)vA=1; source Σ2,2=1-t^-1p2q2+t^-2H2q2^(11)+E2q2^(2) yields w=vA-t^-1(p1p2+p2p3)+t^-2H2+E2. On the actual free creation-polynomial Fock space, L(f)=coeff_(p2²)(f)-t*coeff_(p1p2)(f) vanishes on both actual matching vectors, but L(w)=2≠0 in characteristic zero. Thus actual matching span is not preserved; one permitted n refutes the full universal conjecture. Formalize exact original matching prescription at least the full exhaustive four-endpoint case, operator and all coefficient/independence connections; no assumptions of nonmembership, desired coefficient identities, free monomial independence without model justification, or representation faithfulness. It is acceptable and mathematically exact to work in the standard creation-polynomial Fock realization used in §3.4 and rigorously link the finite degree2 slice and low-degree q actions to it. Avoid formalizing unrelated higher-degree Heisenberg results solely to solve this finite obstruction, but do not replace the source operators with invented unrelated polynomial maps. Native two-reviewer endpoint review owns this comparison. Keep full original statement and the exact implication refuted, and distinguish from arbitrary unrelated TL structures, a repaired matching assignment, or the separate Jones Conj3.6.5 (not independently claimed solved). Do not promote the auxiliary inverse-operator defect to an additional main goal. Replicate the numbered English proofs where possible, otherwise emulate/adapt with exact comments explaining why. Use owner IanXiao’s eligible linear group-dot/string diagram language to organize contractions and S2 symmetric/alternating projectors; generalized parabolic Mackey decomposition is not essential and must not be falsely credited. Reuse applicable verified owner Lean proofs from /home/lazyinspirit/Projects/mackey-bimodule-diagrams-lean with exact source/compiled/axiom provenance; assess Mathlib, Physicslib and reputable established libraries in Step2. Use only standard axioms propext,Classical.choice,Quot.sound, no sorry,new axioms,native_decide. Reuse exact prebuilt Mathlib and minimal owner closures; no upstream or full owner rebuild. All English+PDF+Lean+evidence in this standalone public repo, sole main branch. Native engine owns inventory, planning, two independent endpoint reviews, compilation, recursive AX and final actual proof-link verification. Stop after verifiedStep4, deferCloseout=true. Supervisor publishes verified PDF to getcurious.cc and submits honest LeftToSolve PR only after full original mathematical resolution and formal evidence. Read docs/research/status-and-scope.md, source original PDF, independent reviews and docs/literature-errors.md. No optional performance diagnostics beyond concrete blocker repair.",
+    "article": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf",
+    "portal": "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean",
+    "directory": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean",
+    "github": "Alphabeta-Math/nge-fock-span-counterexample-lean",
+    "visibility": "public",
+    "lean": "leanprover/lean4:v4.36.0-rc2",
+    "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+    "deferCloseout": true,
+    "moduleRoot": "FockCounterexample",
+    "defectReport": "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md"
+  },
+  "translations": {},
+  "proved": {},
+  "complete": false,
+  "proofProgress": {},
+  "helperAdvice": {},
+  "assisted": []
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "nge-conj-3.6.4-n2-span-failure",
+    "source": "arXiv:2302.09354v2",
+    "locator": "Conjecture3.6.4, printed p.91 / PDF109; intended action explicit in \u00a73.1 printed p.80 / PDF98; relations p.82; operators p.84; vectors pp.87\u201391",
+    "claim": "The crossingless-matching vector span is preserved by the \u00a73.5 braid operators and hence yields the intended Temperley\u2013Lieb representation.",
+    "evidence": "For n2, v_a=(1,0,0,0,0), v_b=(0,1,1,t^-1,t), Sigma_(2,2)v_a=(1,-t^-1,-t^-1,t^-2,1) in basis (p1p3,p1p2,p2p3,p2^(2),p2^(11))v0. Matching first two coordinates forces coefficients1,-t^-1, contradicting fourth coordinate in characteristic0.",
+    "conventions": "Printed adjacent-node commutator has plus sign. p^(11)=p1^2-p^(2); q^(11)=q1^2-q^(2). Vacuum annihilated by positive q. Matching vector uses printed theta/phi/t^2/ell rules. Work over C(t).",
+    "affected_items": [
+      "Conjecture3.6.4 under author-specified action"
+    ],
+    "disposition": "Counterexample derived by this scout; parent has commissioned independent checks. No claim about arbitrary abstract representations.",
+    "correction": "No corrected construction established. Conjecture3.6.5 not separately solved."
+  },
+  {
+    "id": "nge-gaussian-factorial-denominator-typo",
+    "source": "arXiv:2302.09354v2",
+    "locator": "\u00a73.6.2 step7b, printed p.88 / PDF106",
+    "claim": "The factorial display for [y over z] has denominator [y]![y-z]!, while its adjacent product expression is the standard Gaussian binomial.",
+    "evidence": "For y2,z1 the printed factorial expression gives1, whereas the displayed product gives1+t. The first denominator must be [z]!. Both prior PR134223 and134234 also explicitly flag this typo.",
+    "affected_items": [
+      "Gaussian factorial display only"
+    ],
+    "disposition": "Confirmed typographical inconsistency; our n2 example uses only multiplicity-one Gaussian choices and does not depend on this typo.",
+    "correction": "Replace the first denominator [y]! by [z]!."
+  },
+  {
+    "id": "nge-shifted-quantum-integer-fraction-typo",
+    "source": "arXiv:2302.09354v2",
+    "locator": "\u00a73.3 first quantum-integer display, printed p.82 / PDF100",
+    "claim": "[r+1]=t^-r+t^(-r+2)+...+t^r is equated with (t^-r-t^r)/(t^-1-t).",
+    "evidence": "At r1 the sum is t^-1+t, whereas the fraction is1. The numerator powers need r+1 to agree with the displayed sum.",
+    "affected_items": [
+      "Quantum-integer rational expression only"
+    ],
+    "disposition": "Confirmed typographical inconsistency. Counterexample uses no same-node quantum-integer values, so it is independent of this typo.",
+    "correction": "Use (t^(-(r+1))-t^(r+1))/(t^-1-t)."
+  }
+]

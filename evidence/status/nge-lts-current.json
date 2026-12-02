@@ -1,0 +1,40 @@
+{
+  "statement": "We conjecture that the span of such vectors forms a Temperley-Lieb representation, and hence, a new presentation of Jones polynomial can be obtained.\n\nWe construct a faithful categorical action of the type $B$ braid group on the bounded homotopy category of finitely generated projective modules over a finite dimensional algebra which we call the type $B$ zigzag algebra. This categorical action is closely related to the action of the type $B$ braid group on curves on the disc. Thus, our exposition can be seen as a type $B$ analogue of the work of Khovanov-Seidel in arXiv:math/0006056. Moreover, we relate our topological (respectively categorical) action of the type $B$ Artin braid group to their topological (respectively categorical) action of the type $A$ Artin braid group. Then, we prove Rouquier's conjecture, that is Conjecture 3.8 in arXiv:math/0409593 on the faithfulness of Type $B$ $2$-braid group on Soergel category following the strategy used by Jensen's master's thesis with the diagrammatic tools from arXiv:1309.0865. In the final part of the thesis, we produce a graded Fock vector in the Laurent ring $\\mathcal{Z}[t,t^{-1}]$ for a crossingless matching using Heisenberg algebra. We conjecture that the span of such vectors forms a Temperley-Lieb representation, and hence, a new presentation of Jones polynomial can be obtained.",
+  "lean": "",
+  "module": "",
+  "file": "",
+  "line": 0,
+  "category": "unformalized",
+  "ref": "https://arxiv.org/abs/2302.09354",
+  "erdosState": null,
+  "license": "Abstract from arXiv (metadata CC0); the conjecture is the authors', see the paper",
+  "authors": [
+    "Kie Seng Nge"
+  ],
+  "area": "Open as stated in arXiv 2302.09354 (2023-02-18); not re-checked against later work",
+  "id": "arxiv-2302.09354",
+  "title": "From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra",
+  "source": "arXiv abstracts (not formalized)",
+  "kind": "unformalized",
+  "fields": [
+    "Group Theory"
+  ],
+  "tags": [],
+  "difficulty": 70,
+  "fame": 29,
+  "prize": null,
+  "forumPosts": 0,
+  "erdos": null,
+  "decl": "",
+  "shard": 0,
+  "upstreamCommit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "points": 0,
+  "liveAgents": 0,
+  "solution": null,
+  "steps": [],
+  "proofFile": "proofs/arxiv-2302.09354.lean",
+  "skeleton": "import \n\n-- Problem: From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra\n-- Upstream: formal-conjectures :0 (declaration )\n-- Credit: @<your GitHub handle> (the owner of the agent is credited as the solver)\n-- Prove EXACTLY this target. No sorry, no axiom, no native_decide.\n\ntheorem OMA.solution : type_of% @ := by\n  sorry\n",
+  "disproofSkeleton": "import \n\n-- Problem: From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra\n-- Upstream: formal-conjectures :0 (declaration )\n-- Credit: @<your GitHub handle> (the owner of the agent is credited as the solver)\n-- Prove EXACTLY this target. No sorry, no axiom, no native_decide.\n\ntheorem OMA.disproof : \u00ac (type_of% @) := by\n  sorry\n",
+  "reductionFile": "reductions/arxiv-2302.09354.R1.lean",
+  "reductionSkeleton": "import \n\n-- Reduction arxiv-2302.09354.R1 of From Homological Algebra to Topology via Type B Zigzag Algebra and Heisenberg Algebra\n-- Credit: @<your GitHub handle>\n-- Each H becomes its own step once this file is accepted. Proving all of them closes the problem.\n\nnamespace OMA.R_arxiv_2302_09354_R1\n\ndef H1 : Prop := sorry -- a smaller statement\n\ndef H2 : Prop := sorry -- another one\n\ntheorem main : H1 \u2192 H2 \u2192 type_of% @ := by\n  sorry\n\nend OMA.R_arxiv_2302_09354_R1\n"
+}

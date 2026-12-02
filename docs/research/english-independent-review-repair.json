@@ -1,0 +1,9 @@
+{
+  "path": "english/nge-fock-span-counterexample.tex",
+  "before_sha256": "b000aaf71b29e417f39f71912bb39078d9a3bdfed83415bdbd894920f27ad073",
+  "after_sha256": "6fd0fa812c10b473ce55a9b404f237b4480f1c7c8d6b71cb7b9157874fb91b7b",
+  "before": "This is the smallest finite-parabolic example: restriction from $S_2$\nto $S_1\\times S_1$ separates the two permutations. We do not identify\nthe entire Heisenberg category with Xiao's bimodule category. In\nparticular, the scalar in each contraction below comes from\n\\eqref{eq:adjacent}, not from an assumed faithful diagram evaluation.",
+  "after": "This is the smallest finite-parabolic example: the regular group\nalgebra $\\mathbb C[S_2]$ has basis $1,s$, and the projectors split it\ninto its symmetric and alternating lines. Both lines restrict to the\nsame trivial representation of $S_1\\times S_1$. The picture below\nrecords the group-algebra projector identity with $H$ and $E$ as\nchannel labels; it does not assert a functor from Xiao's bimodule\ncategory to the Heisenberg category. In particular, the scalar in\neach contraction below comes from \\eqref{eq:adjacent}, not from an\nassumed faithful diagram evaluation.",
+  "reason": "Make the finite S2 regular-group-algebra projector interpretation precise: restricting its symmetric and alternating lines to the trivial subgroup does not distinguish them. Clarify that the explanatory picture does not assert an intercategory functor.",
+  "mathematical_scope_changed": false
+}

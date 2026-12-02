@@ -1,0 +1,9 @@
+{
+  "time_utc": "2026-12-02T05:22:01.451596+00:00",
+  "mode": "reuse-existing-pinned-Mathlib-cache",
+  "source_project": "/home/lazyinspirit/Projects/affine-frobenius-brauer-counterexample-lean",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "upstream_build": false,
+  "portable_restore": "lake update; lake exe cache get (download established pinned artifacts) before native replay"
+}
