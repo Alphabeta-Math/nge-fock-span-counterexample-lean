@@ -1,0 +1,42 @@
+{
+  "status": "pure compatibility proof compiled; exact accepted negative type and closed statement audited Std3; official flattened candidate ready for upstream checker",
+  "compat_lean": "leanprover/lean4:v4.33.1",
+  "compat_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compile_receipt": "compile-disproof-3.json",
+  "audit_receipt": "audit.json",
+  "axioms": {
+    "ngeExactNativeTypePort": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ngeCompatClaimConnection": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FockCounterexample.AllSizeSource.Finite.uniformRefutation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ngeClosedDisproof": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "pure_disproof_sha256": "deaf2faf09bccd562f426a01b28567e10e453f832e199381904d760f71c7b6ff",
+  "pure_disproof_olean_sha256": "c887198e9a7c9fc0749b278e7c306f5fbf4ca8b0ab3fb8e882b7573d9237a1c9",
+  "official_disproof_candidate_sha256": "5399d9f73d627049a83ce4c08c29fc1a67f1a2a92ea8ab552eb7fdccb70a0245",
+  "official_statement_candidate_sha256": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+  "current_pure_source_sha256": "4482ec75e197e2bf1f5d542e9be230850ae4fddb30d8f5995d77d37fce26869f",
+  "native_main_sha256": "d86a4edce8772a1ca31c54c850fb30e2166787c247c649e6f320ca9914eee908",
+  "native_source_unchanged": true,
+  "official_main_value_used": false,
+  "proof_holes": false,
+  "upstream_build": false,
+  "public_candidate_transformation": "make-official-candidate.py; import and exported namespace substitution, per-declaration numeric resource limits, attribution comment, exact OMA.disproof wrapper; copied declaration documentation comment openers converted to ordinary block comments before option insertion",
+  "pending": "Root reruns official full checker on repaired wrapper; pure proof and audit unchanged.",
+  "official_wrapper_repair": "official-doc-comment-repair.json"
+}

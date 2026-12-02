@@ -1,0 +1,7 @@
+{
+  "time_utc": "2026-12-02T10:15:27.578554+00:00",
+  "source_sha256": "e3348c8d37854441a35ad081864ad6e7be52fd8fbff63794470cb8bd7c09e95a",
+  "result": "Rejected for declaration-doc-comment/resource-option parser placement; OMA.disproof recursive audit already Std3.",
+  "repair": "evidence/submission/disproof-compat/official-doc-comment-repair.json",
+  "mathematical_proof_body_changed": false
+}

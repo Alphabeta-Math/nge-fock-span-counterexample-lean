@@ -1,0 +1,35 @@
+{
+  "time_utc": "2026-12-02T10:19:09.719520+00:00",
+  "stage": "Actual official one-file disproof lint/compilation/axiom check accepted locally",
+  "source": "submission/DisproofCandidate.lean",
+  "source_sha256": "5399d9f73d627049a83ce4c08c29fc1a67f1a2a92ea8ab552eb7fdccb70a0245",
+  "statement_sha256": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+  "checker_source_revision": "b19f4939a2a43b75b6d14d27b0a2d2d1706ed818",
+  "current_checker_identity": "current-checker-identity.json",
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+    "env",
+    "OMA_FC=/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/.lake/official-checker-fc",
+    "bash",
+    "tools/check.sh",
+    "proofs/arxiv-2302.09354.lean",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/disproof-verdict.json"
+  ],
+  "working_directory": "/tmp/nge-lts-submit-20261202",
+  "exit_code": 0,
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "target": "OMA.disproof : not (type_of% @OMA.S_arxiv_2302_09354.main)",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "main_value_used": false,
+  "only_new_source_statement_built": true,
+  "upstream_rebuild": false,
+  "verdict_sha256": "d130fde3956666bfd937d839e9e5a4371493a39bb35b6ab939c44b1e4cb0aa8b",
+  "limits": "Local actual checker acceptance. Upstream PR/CI and human source review remain separate."
+}

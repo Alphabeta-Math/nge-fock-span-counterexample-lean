@@ -36,3 +36,13 @@ Our earlier English manuscript and review followed the worked grading and incorr
 ## Jacobi–Trudi row index
 
 Printedp83/PDF101 writes lambda_j-k+l inside a determinant indexed by k,l. The unbound j must be the row index k; the current English already uses lambda_a-a+b. This is a confirmed indexing typo, independently checked on the original high-resolution page. The creation/annihilation ± subscripts on that page are correct; a separate low-resolution reading concern about them was dismissed and retained only as a generated-reading record.
+
+## Step3 export timing, not a source finding
+
+A fully explicit local-let theorem type is valid for the native type-only translation stage. Public source functions and the closed original predicate must be exposed by Step4 support before delivery. This is a workflow timing clarification, not a mathematical correction or a defect in Nge’s thesis. The complete endpoint still requires two fresh independent reviews.
+
+## Schur multiplicities in the proof of Lemma3.6.3
+
+Printedp91/PDF109 omits the Specht multiplicity in a proof display. For k3 the correct Schur expansion has coefficients1,2,1; its unweighted partition sum differs from h1³ by h3−h1h2. At t1 the unweighted scalar spreading sum is4, while [3]! is6. This is a confirmed proof-display error, not a verdict that the whole lemma is false. The source check and valid nested3 configuration are in `docs/research/lemma-3.6.3-proof-display-source-check.md`.
+
+The accepted vector formula retains one theta factor per distinct Schur basis vector, giving the correct1,2,1 coefficients at t1. Scalar linear extension uses an additional f multiplicity when expanding a raw monomial; that separate operation does not justify adding a second f to the matching-vector definition. This finding changes neither the frozen English manuscript nor the n2 obstruction and adds no Lean proof goal.

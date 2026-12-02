@@ -1,0 +1,107 @@
+OneSidedTableauCosetRepresentatives (X : Finset ℕ) (r c : ℕ) (A : Fin r → Finset ↥X) (B : Fin c → Finset ↥X) :
+  (∀ (i : Fin r), (A i).Nonempty) →
+    (∀ (j : Fin c), (B j).card = 1) →
+      (Pairwise fun i i' => Disjoint (A i) (A i')) →
+        (Pairwise fun j j' => Disjoint (B j) (B j')) →
+          (∀ (x : ↥X), ∃ i, x ∈ A i) →
+            (∀ (x : ↥X), ∃ j, x ∈ B j) →
+              let G := Equiv.Perm ↥X;
+              have blockSym := fun S => Equiv.Perm.ofSubtype.range;
+              have K := ⨆ i, blockSym (A i);
+              have H := ⨆ j, blockSym (B j);
+              H = ⊥ →
+                let Mat :=
+                  { R // (∀ (i : Fin r), Finset.univ.sum (R i) = (A i).card) ∧ ∀ (j : Fin c), ∑ i, R i j = (B j).card };
+                have rank := fun S x => ↑((S.orderIsoOfFin ⋯).symm x);
+                ∃ rep,
+                  (∀ (R : Mat) (i : Fin r) (j : Fin c) (x : ↥(A i)) (y : ↥(B j)),
+                      (rep R) ↑y = ↑x ↔
+                        ∃ k, rank (A i) x = ∑ j' < j, ↑R i j' + ↑k ∧ rank (B j) y = ∑ i' < i, ↑R i' j + ↑k) ∧
+                    (∀ (τ : G), ∃! R, ∃ k, τ = ↑k * rep R) ∧ ∀ (τ : G), ∃! R, ∃ k, τ = (rep R)⁻¹ * ↑k
+'OneSidedTableauCosetRepresentatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+SimpleGraph.Subgraph.isPerfectMatching_iff.{u_1} {V : Type u_1} {G : SimpleGraph V} {M : G.Subgraph} :
+  M.IsPerfectMatching ↔ ∀ (v : V), ∃! w, M.Adj v w
+Finset.mem_filter.{u_1} {α : Type u_1} {p : α → Prop} [DecidablePred p] {s : Finset α} {a : α} :
+  a ∈ Finset.filter p s ↔ a ∈ s ∧ p a
+Finset.card_lt_card.{u_1} {α : Type u_1} {s t : Finset α} (h : s ⊂ t) : s.card < t.card
+Finset.card_eq_sum_card_fiberwise.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [DecidableEq M] {f : ι → M} {s : Finset ι}
+  {t : Finset M} (H : Set.MapsTo f ↑s ↑t) : s.card = ∑ b ∈ t, {a ∈ s | f a = b}.card
+Finset.sum_fiberwise_of_maps_to.{u_1, u_2, u_4} {ι : Type u_1} {κ : Type u_2} {M : Type u_4} [AddCommMonoid M]
+  {s : Finset ι} {t : Finset κ} [DecidableEq κ] {g : ι → κ} (h : ∀ i ∈ s, g i ∈ t) (f : ι → M) :
+  ∑ j ∈ t, ∑ i ∈ s with g i = j, f i = ∑ i ∈ s, f i
+Finset.sum_comm.{u_3, u_4, u_5} {α : Type u_3} {β : Type u_4} {γ : Type u_5} [AddCommMonoid β] {s : Finset γ}
+  {t : Finset α} {f : γ → α → β} : ∑ x ∈ s, ∑ y ∈ t, f x y = ∑ y ∈ t, ∑ x ∈ s, f x y
+Fintype.card_congr.{u_3, u_4} {α : Type u_3} {β : Type u_4} [Fintype α] [Fintype β] (f : α ≃ β) :
+  Fintype.card α = Fintype.card β
+Equiv.Perm.mem_range_ofSubtype_iff.{u} {α : Type u} [DecidableEq α] [Fintype α] {p : α → Prop} [DecidablePred p]
+  {g : Equiv.Perm α} : g ∈ Equiv.Perm.ofSubtype.range ↔ ↑g.support ⊆ Set.ofPred p
+MulAction.mem_stabilizer_set.{u_1, u_3} {G : Type u_1} {α : Type u_3} [Group G] [MulAction G α] {a : G} {s : Set α} :
+  a ∈ MulAction.stabilizer G s ↔ ∀ (b : α), a • b ∈ s ↔ b ∈ s
+QuotientGroup.rightRel_apply.{u_1} {α : Type u_1} [Group α] {s : Subgroup α} {x y : α} :
+  (QuotientGroup.rightRel s) x y ↔ y * x⁻¹ ∈ s
+Finset.orderIsoOfFin.{u_1} {α : Type u_1} [LinearOrder α] (s : Finset α) {k : ℕ} (h : s.card = k) : Fin k ≃o ↥s
+Finset.orderEmbOfFin_compl_singleton_eq_succAboveOrderEmb {n : ℕ} (i : Fin (n + 1)) :
+  {i}ᶜ.orderEmbOfFin ⋯ = i.succAboveOrderEmb
+Fintype.prod_sum.{u_5, u_7, u_8} {ι : Type u_5} {R : Type u_7} [Fintype ι] [CommSemiring R] [DecidableEq ι]
+  {κ : ι → Type u_8} [(i : ι) → Fintype (κ i)] (f : (i : ι) → κ i → R) : ∏ i, ∑ j, f i j = ∑ x, ∏ i, f i (x i)
+Finset.prod_pow_eq_pow_sum.{u_1, u_4} {ι : Type u_1} {M : Type u_4} [CommMonoid M] (s : Finset ι) (f : ι → ℕ) (a : M) :
+  ∏ i ∈ s, a ^ f i = a ^ ∑ i ∈ s, f i
+Fintype.sum_equiv.{u_1, u_2, u_3} {ι : Type u_1} {κ : Type u_2} {M : Type u_3} [Fintype ι] [Fintype κ] [AddCommMonoid M]
+  (e : ι ≃ κ) (f : ι → M) (g : κ → M) (h : ∀ (x : ι), f x = g (e x)) : ∑ x, f x = ∑ x, g x
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+MvPolynomial.aeval_unique.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (φ : MvPolynomial σ R →ₐ[R] S₁) : φ = MvPolynomial.aeval (⇑φ ∘ MvPolynomial.X)
+MvPolynomial.induction_on.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {motive : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (C : ∀ (a : R), motive (MvPolynomial.C a))
+  (add : ∀ (p q : MvPolynomial σ R), motive p → motive q → motive (p + q))
+  (mul_X : ∀ (p : MvPolynomial σ R) (n : σ), motive p → motive (p * MvPolynomial.X n)) : motive p
+MvPolynomial.isWeightedHomogeneous_X.{u_1, u_2, u_3} (R : Type u_1) {M : Type u_2} [CommSemiring R] {σ : Type u_3}
+  [AddCommMonoid M] (w : σ → M) (i : σ) : MvPolynomial.IsWeightedHomogeneous w (MvPolynomial.X i) (w i)
+MvPolynomial.IsWeightedHomogeneous.induction_on.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R]
+  {σ : Type u_3} [AddCommMonoid M] {w : σ → M} {m : M}
+  {motive : (p : MvPolynomial σ R) → MvPolynomial.IsWeightedHomogeneous w p m → Prop} (zero : motive 0 ⋯)
+  (add :
+    ∀ (p q : MvPolynomial σ R) (hp : MvPolynomial.IsWeightedHomogeneous w p m)
+      (hq : MvPolynomial.IsWeightedHomogeneous w q m), motive p hp → motive q hq → motive (p + q) ⋯)
+  (monomial : ∀ (d : σ →₀ ℕ) (r : R) (hr : (Finsupp.weight w) d = m), motive ((MvPolynomial.monomial d) r) ⋯)
+  {p : MvPolynomial σ R} (hp : MvPolynomial.IsWeightedHomogeneous w p m) : motive p hp
+MvPolynomial.IsWeightedHomogeneous.mul.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3}
+  [AddCommMonoid M] {φ ψ : MvPolynomial σ R} {m n : M} {w : σ → M} (hφ : MvPolynomial.IsWeightedHomogeneous w φ m)
+  (hψ : MvPolynomial.IsWeightedHomogeneous w ψ n) : MvPolynomial.IsWeightedHomogeneous w (φ * ψ) (m + n)
+MvPolynomial.IsWeightedHomogeneous.prod.{u_1, u_2, u_3, u_4} {R : Type u_1} {M : Type u_2} [CommSemiring R]
+  {σ : Type u_3} [AddCommMonoid M] {ι : Type u_4} (s : Finset ι) (φ : ι → MvPolynomial σ R) (n : ι → M) {w : σ → M} :
+  (∀ i ∈ s, MvPolynomial.IsWeightedHomogeneous w (φ i) (n i)) →
+    MvPolynomial.IsWeightedHomogeneous w (∏ i ∈ s, φ i) (∑ i ∈ s, n i)
+Polynomial.coeff_mul.{u} {R : Type u} [Semiring R] (p q : Polynomial R) (n : ℕ) :
+  (p * q).coeff n = ∑ x ∈ Finset.antidiagonal n, p.coeff x.1 * q.coeff x.2
+Polynomial.coeff_monomial_apply.{u} {R : Type u} {a : R} {m n : ℕ} [Semiring R] :
+  ((Polynomial.monomial n) a).coeff m = if n = m then a else 0
+Polynomial.lcoeff.{u} (R : Type u) [Semiring R] (n : ℕ) : Polynomial R →ₗ[R] R
+LinearMap.restrict.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} (f : M →ₛₗ[σ₁₂] M₂)
+  {p : Submodule R M} {q : Submodule R₂ M₂} (hf : ∀ x ∈ p, f x ∈ q) : ↥p →ₛₗ[σ₁₂] ↥q
+Matrix.det_apply.{v, u_2} {n : Type u_2} [DecidableEq n] [Fintype n] {R : Type v} [CommRing R] (M : Matrix n n R) :
+  M.det = ∑ σ, Equiv.Perm.sign σ • ∏ i, M (σ i) i
+Matrix.det_fin_zero.{v} {R : Type v} [CommRing R] {A : Matrix (Fin 0) (Fin 0) R} : A.det = 1
+Matrix.det_fin_one.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 1) (Fin 1) R) : A.det = A 0 0
+Matrix.det_fin_two.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 2) (Fin 2) R) : A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0
+YoungDiagram.card_ofPartition {n : ℕ} (p : n.Partition) : (YoungDiagram.ofPartition p).card = n
+YoungDiagram.rowLens_ofPartition_eq_sort_parts {n : ℕ} (p : n.Partition) :
+  (YoungDiagram.ofPartition p).rowLens = p.parts.sort fun x1 x2 => x1 ≥ x2
+YoungDiagram.sum_rowLens_eq_card (μ : YoungDiagram) : μ.rowLens.sum = μ.card
+YoungDiagram.card_transpose (μ : YoungDiagram) : μ.transpose.card = μ.card
+MvPolynomial.lcoeff.{u, u_1} (R : Type u) {σ : Type u_1} [CommSemiring R] (m : σ →₀ ℕ) : MvPolynomial σ R →ₗ[R] R
+MvPolynomial.coeff_monomial.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] [DecidableEq σ] (m n : σ →₀ ℕ)
+  (a : R) : ((MvPolynomial.monomial n) a).coeff m = if n = m then a else 0
+LaurentPolynomial.isUnit_T.{u_1} {R : Type u_1} [Semiring R] (n : ℤ) : IsUnit (LaurentPolynomial.T n)
+LaurentPolynomial.T_add.{u_1} {R : Type u_1} [Semiring R] (m n : ℤ) :
+  LaurentPolynomial.T (m + n) = LaurentPolynomial.T m * LaurentPolynomial.T n
+Submodule.span_le.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {s : Set M}
+  {p : Submodule R M} : Submodule.span R s ≤ p ↔ s ⊆ ↑p
+LinearMap.mem_ker.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂}
+  {y : M} : y ∈ f.ker ↔ f y = 0
+Submodule.mem_comap.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} {x : M}
+  {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R₂ M₂} : x ∈ Submodule.comap f p ↔ f x ∈ p

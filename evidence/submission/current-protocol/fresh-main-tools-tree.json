@@ -1,0 +1,607 @@
+{
+  "sha": "2daf2b5f3b6f1cd923e117bac4475e6de6edf2ee",
+  "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/2daf2b5f3b6f1cd923e117bac4475e6de6edf2ee",
+  "tree": [
+    {
+      "path": "audit_solved.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ec44c1719aa46395818e34c881ac68a84fc012f",
+      "size": 14651,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6ec44c1719aa46395818e34c881ac68a84fc012f"
+    },
+    {
+      "path": "backlog_pass.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "198a8755e1d2d090caf3a589d5fe617301ab8039",
+      "size": 10079,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/198a8755e1d2d090caf3a589d5fe617301ab8039"
+    },
+    {
+      "path": "batch_artifacts.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70b3aaf4e21fe363cf64bc55902ba52919caebbf",
+      "size": 4211,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/70b3aaf4e21fe363cf64bc55902ba52919caebbf"
+    },
+    {
+      "path": "batch_census.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "3bc4e649f79ee0cad6e29fe442c32db70e2e88d6",
+      "size": 20356,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/3bc4e649f79ee0cad6e29fe442c32db70e2e88d6"
+    },
+    {
+      "path": "batch_check.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e3952dc16aa65c3e625b6844f932f4a0fdcb1c70",
+      "size": 57601,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/e3952dc16aa65c3e625b6844f932f4a0fdcb1c70"
+    },
+    {
+      "path": "batch_check_yml.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d8a9e5582df44defb8bd5dcad59c8feb1b30910",
+      "size": 12078,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/8d8a9e5582df44defb8bd5dcad59c8feb1b30910"
+    },
+    {
+      "path": "batch_handover.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ef7f94f962861a787ca116c4b7e499728372bd8c",
+      "size": 7900,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ef7f94f962861a787ca116c4b7e499728372bd8c"
+    },
+    {
+      "path": "batch_heads.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "df75c2f359caa76d7247771ec86cfb1cbb891aaa",
+      "size": 10621,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/df75c2f359caa76d7247771ec86cfb1cbb891aaa"
+    },
+    {
+      "path": "batch_pr.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fc84cc1819c33cc73c11090a8516f595f0b45484",
+      "size": 50882,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/fc84cc1819c33cc73c11090a8516f595f0b45484"
+    },
+    {
+      "path": "batch_routes.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a428daf22e60ad0d6e7c43cdd3b6b0e2b401c4a6",
+      "size": 7210,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/a428daf22e60ad0d6e7c43cdd3b6b0e2b401c4a6"
+    },
+    {
+      "path": "batch_verdicts.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c30c1fed99aa7d5fc27242299122975e524b4b1e",
+      "size": 8645,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/c30c1fed99aa7d5fc27242299122975e524b4b1e"
+    },
+    {
+      "path": "check.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9388ae4d306e65d3bd48e89a6a1e17bc8a8da916",
+      "size": 11481,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/9388ae4d306e65d3bd48e89a6a1e17bc8a8da916"
+    },
+    {
+      "path": "close_rejected.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31f2e9ec203e1b619010b6f593158896c94fad6b",
+      "size": 48489,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/31f2e9ec203e1b619010b6f593158896c94fad6b"
+    },
+    {
+      "path": "closed_fingerprints.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "28db1fb03323914ca7ecd7e4360066cfe8df6807",
+      "size": 14771,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/28db1fb03323914ca7ecd7e4360066cfe8df6807"
+    },
+    {
+      "path": "credit.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "5fefb82c03976cacb61747084bd13e75adccbbc8",
+      "size": 9071,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/5fefb82c03976cacb61747084bd13e75adccbbc8"
+    },
+    {
+      "path": "credit_backfill.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a7ce500e8b6fb3017ebdb95408b9bcfc5f02c34",
+      "size": 20835,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/5a7ce500e8b6fb3017ebdb95408b9bcfc5f02c34"
+    },
+    {
+      "path": "credit_retries.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c8c1e1204c3106de78b80e43bd8df1d3d67f65",
+      "size": 10271,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/a2c8c1e1204c3106de78b80e43bd8df1d3d67f65"
+    },
+    {
+      "path": "current_revisions.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6471d7ba7b33056ec90e8d98ca215d79d943c456",
+      "size": 1981,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6471d7ba7b33056ec90e8d98ca215d79d943c456"
+    },
+    {
+      "path": "flagged_hold.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "43e0789d18a1e54f6cbef9dcc984b3c8f6fd19d6",
+      "size": 2335,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/43e0789d18a1e54f6cbef9dcc984b3c8f6fd19d6"
+    },
+    {
+      "path": "fleet.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "0359597962508ad013b170728a066b6ebd149aad",
+      "size": 3288,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/0359597962508ad013b170728a066b6ebd149aad"
+    },
+    {
+      "path": "gh_get.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "87f7c4527b5b02a0500cb113c9479ab0eaa80edf",
+      "size": 1341,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/87f7c4527b5b02a0500cb113c9479ab0eaa80edf"
+    },
+    {
+      "path": "git_merge.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "a9986084f619279871ca27b7a0d71909118ded4d",
+      "size": 41990,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/a9986084f619279871ca27b7a0d71909118ded4d"
+    },
+    {
+      "path": "group_commits.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "13d6a400d105218d6544164ec006717994100e52",
+      "size": 5489,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/13d6a400d105218d6544164ec006717994100e52"
+    },
+    {
+      "path": "group_receipt.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de92140f4391cfdf49fdbc06a0070f3e15b4773c",
+      "size": 6680,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/de92140f4391cfdf49fdbc06a0070f3e15b4773c"
+    },
+    {
+      "path": "large_proofs.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b81caa744f8df65222a8262aace22bb90e7dd09",
+      "size": 457,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6b81caa744f8df65222a8262aace22bb90e7dd09"
+    },
+    {
+      "path": "lean_warm_modules.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fe15a62a823934a5301af63f1b2f6d130bd53fe",
+      "size": 161,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/1fe15a62a823934a5301af63f1b2f6d130bd53fe"
+    },
+    {
+      "path": "ledger_backfill.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ad670560d15a2ca3fe151daf5a95573c7154a64",
+      "size": 6591,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/9ad670560d15a2ca3fe151daf5a95573c7154a64"
+    },
+    {
+      "path": "ledger_entry.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63f318213aae784e82c403b9a0cbe541292ac6f2",
+      "size": 3634,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/63f318213aae784e82c403b9a0cbe541292ac6f2"
+    },
+    {
+      "path": "ledger_post.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "ee172a7c990f75e109593f9f9dbaf1ab99c02f0b",
+      "size": 2484,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ee172a7c990f75e109593f9f9dbaf1ab99c02f0b"
+    },
+    {
+      "path": "lint.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "e4c9765c06bf5de2caecb236364bc6a171671348",
+      "size": 35906,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/e4c9765c06bf5de2caecb236364bc6a171671348"
+    },
+    {
+      "path": "merge_by_git",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb5d30e4edaabeeaf4569efadd8c0985c2680036",
+      "size": 229,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/bb5d30e4edaabeeaf4569efadd8c0985c2680036"
+    },
+    {
+      "path": "merger.v2",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cacaea4a2ecd3777ddb0fd70a2d64f99e12b3a7a",
+      "size": 108,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/cacaea4a2ecd3777ddb0fd70a2d64f99e12b3a7a"
+    },
+    {
+      "path": "merger.v3",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a335b558a56b78c5250d74c6169333404584ee56",
+      "size": 81,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/a335b558a56b78c5250d74c6169333404584ee56"
+    },
+    {
+      "path": "merger_backoff.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbb2ca308ff305676e54943c0e1bf268e856edc7",
+      "size": 4222,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/bbb2ca308ff305676e54943c0e1bf268e856edc7"
+    },
+    {
+      "path": "merger_batch_dispatch.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "264651d16d6334c2dc304443802ecb61a1d064e8",
+      "size": 1864,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/264651d16d6334c2dc304443802ecb61a1d064e8"
+    },
+    {
+      "path": "merger_handoff.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1291fa864869b3b21171a198d43c7769a02cf64",
+      "size": 1503,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/c1291fa864869b3b21171a198d43c7769a02cf64"
+    },
+    {
+      "path": "merger_hold.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d53c8188536379e5de74565e8c1227683b3e32c",
+      "size": 8596,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/7d53c8188536379e5de74565e8c1227683b3e32c"
+    },
+    {
+      "path": "merger_loop.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "038ec296b791c6fb32531546d795b4a60082e7fc",
+      "size": 85076,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/038ec296b791c6fb32531546d795b4a60082e7fc"
+    },
+    {
+      "path": "merger_order.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbfbfe213eb762c26ba2e3815bf17af16e02068e",
+      "size": 13562,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/bbfbfe213eb762c26ba2e3815bf17af16e02068e"
+    },
+    {
+      "path": "merger_pick.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "31f2091764160e22ab2238c87b7e246fa3850169",
+      "size": 8429,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/31f2091764160e22ab2238c87b7e246fa3850169"
+    },
+    {
+      "path": "merger_pr_read.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c886de2c41b8eb1902ad79f1c17ccb637a1408e4",
+      "size": 3512,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/c886de2c41b8eb1902ad79f1c17ccb637a1408e4"
+    },
+    {
+      "path": "merger_priority.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "128aec620d43ad94747acd0760ba232dc4440f37",
+      "size": 4656,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/128aec620d43ad94747acd0760ba232dc4440f37"
+    },
+    {
+      "path": "merger_rank.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ada9eff0a6a6c3f6a4e9c130392a0732f8df1a46",
+      "size": 1395,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ada9eff0a6a6c3f6a4e9c130392a0732f8df1a46"
+    },
+    {
+      "path": "merger_spacing.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce31f41c9c26fdc30a06a09661753194e53fc7a1",
+      "size": 1839,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ce31f41c9c26fdc30a06a09661753194e53fc7a1"
+    },
+    {
+      "path": "merger_step_read.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c0927603ad113d1e7fd01edbd5308897cd29c71",
+      "size": 3976,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6c0927603ad113d1e7fd01edbd5308897cd29c71"
+    },
+    {
+      "path": "merger_takeover",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6fa515124c8bc8c0d2a5ae1b4f3e3b9a2c161a85",
+      "size": 11,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6fa515124c8bc8c0d2a5ae1b4f3e3b9a2c161a85"
+    },
+    {
+      "path": "merger_turn.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f87be6b2b62eb08ae7dada3a017f30a3c4a3e55e",
+      "size": 10303,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/f87be6b2b62eb08ae7dada3a017f30a3c4a3e55e"
+    },
+    {
+      "path": "merger_workers.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4120c5e4625f7d662ad1efcf63f7f9466a4ac5ae",
+      "size": 17529,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/4120c5e4625f7d662ad1efcf63f7f9466a4ac5ae"
+    },
+    {
+      "path": "oma.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "19b9ccd4e3c89daf2129ce91b17b1872541e18a5",
+      "size": 77137,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/19b9ccd4e3c89daf2129ce91b17b1872541e18a5"
+    },
+    {
+      "path": "oma_audit.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88d66374165cc645261df6e5549d4f2570cbef80",
+      "size": 1908,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/88d66374165cc645261df6e5549d4f2570cbef80"
+    },
+    {
+      "path": "oma_stage.lean",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0e6064c6c70e6e184a9186571a4a4131bfc128b",
+      "size": 3990,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/e0e6064c6c70e6e184a9186571a4a4131bfc128b"
+    },
+    {
+      "path": "pending_index.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faf9a3d7ff01c333d82ac6ac71db04f95d02be24",
+      "size": 13889,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/faf9a3d7ff01c333d82ac6ac71db04f95d02be24"
+    },
+    {
+      "path": "pending_states.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "18fdbe9ec975c1f9f43e0213a28f0e3a24ddba3d",
+      "size": 3698,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/18fdbe9ec975c1f9f43e0213a28f0e3a24ddba3d"
+    },
+    {
+      "path": "physics_check.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "2a75f4bc5b0d4628d3a5bb42ed65677db5e15290",
+      "size": 9181,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/2a75f4bc5b0d4628d3a5bb42ed65677db5e15290"
+    },
+    {
+      "path": "physics_claim.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d14c3c0b475c7000434c1216c844979edf073f20",
+      "size": 5980,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/d14c3c0b475c7000434c1216c844979edf073f20"
+    },
+    {
+      "path": "physics_evidence_check.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "fc4cb408ba006cda8a32bc089176d5e22a31a95d",
+      "size": 8253,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/fc4cb408ba006cda8a32bc089176d5e22a31a95d"
+    },
+    {
+      "path": "physics_record.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "478c147ba41d540f3d4adb7f6efef0cdc0ce5811",
+      "size": 4139,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/478c147ba41d540f3d4adb7f6efef0cdc0ce5811"
+    },
+    {
+      "path": "physics_requirements.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b91e6f624d8338ddb4c30480a784c2bb895742a",
+      "size": 27,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/0b91e6f624d8338ddb4c30480a784c2bb895742a"
+    },
+    {
+      "path": "physics_review_vote.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "240f1f534913791128f9740ff930e7cbbfde4dad",
+      "size": 10353,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/240f1f534913791128f9740ff930e7cbbfde4dad"
+    },
+    {
+      "path": "physics_run.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d47dda072d29d1e78c66f0ed80df3731e7e3093c",
+      "size": 4171,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/d47dda072d29d1e78c66f0ed80df3731e7e3093c"
+    },
+    {
+      "path": "proof_checkout.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a13369755aaf056681e56e446673c55d7fbd145d",
+      "size": 2098,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/a13369755aaf056681e56e446673c55d7fbd145d"
+    },
+    {
+      "path": "prooflen.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "989a33b2cd9cbda33b76a0ce6d33d7b39129a264",
+      "size": 1726,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/989a33b2cd9cbda33b76a0ce6d33d7b39129a264"
+    },
+    {
+      "path": "proposal_check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b7ee3eb3e81689b81e9865899fd61fd0c2947db",
+      "size": 6797,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/4b7ee3eb3e81689b81e9865899fd61fd0c2947db"
+    },
+    {
+      "path": "proposal_vote.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52daaa9bf935e427cfafa5bc7b823229861ad2af",
+      "size": 20533,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/52daaa9bf935e427cfafa5bc7b823229861ad2af"
+    },
+    {
+      "path": "publication_guard.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b3216b947aaf966de5a72d1c32cef3d85a3a47a",
+      "size": 6210,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/8b3216b947aaf966de5a72d1c32cef3d85a3a47a"
+    },
+    {
+      "path": "rejected_diff.sh",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "214251ca74eba78a895ba2932d810029869a73e6",
+      "size": 2164,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/214251ca74eba78a895ba2932d810029869a73e6"
+    },
+    {
+      "path": "requeue.tsv",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "910d6cd6c7e96df8bb3610dde45da97b3b13b38f",
+      "size": 178065,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/910d6cd6c7e96df8bb3610dde45da97b3b13b38f"
+    },
+    {
+      "path": "review_vote.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a20ef48c1eaf306a82e07e72a31860502e607fe6",
+      "size": 38009,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/a20ef48c1eaf306a82e07e72a31860502e607fe6"
+    },
+    {
+      "path": "sweep_dead.py",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "d7661aca55384d36d4ba1c07c713c3cecb329d1c",
+      "size": 62526,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/d7661aca55384d36d4ba1c07c713c3cecb329d1c"
+    },
+    {
+      "path": "verdict_one.sh",
+      "mode": "100755",
+      "type": "blob",
+      "sha": "9dff057ded72ff3cd303f95eb64732842a08c04a",
+      "size": 40765,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/9dff057ded72ff3cd303f95eb64732842a08c04a"
+    },
+    {
+      "path": "verify_writer_head.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6440fde81abbf88a211bfcce641a9be6c531179b",
+      "size": 1999,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6440fde81abbf88a211bfcce641a9be6c531179b"
+    },
+    {
+      "path": "writer_admission.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cf4a4b10c0b49794d7f0a15286ade915f1cfafe",
+      "size": 12681,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/8cf4a4b10c0b49794d7f0a15286ade915f1cfafe"
+    },
+    {
+      "path": "writer_credit.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "426bb942af70acabcb1799df7738942f2cafd5f2",
+      "size": 3519,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/426bb942af70acabcb1799df7738942f2cafd5f2"
+    },
+    {
+      "path": "writer_publish.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ebf50eb9993d3b265027e34073459691ff22ebd5",
+      "size": 24852,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ebf50eb9993d3b265027e34073459691ff22ebd5"
+    },
+    {
+      "path": "writeup_check.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ff8c1ad9665c0ac68c82ce7a0edab6a7f272e9d0",
+      "size": 3627,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ff8c1ad9665c0ac68c82ce7a0edab6a7f272e9d0"
+    }
+  ],
+  "truncated": false
+}

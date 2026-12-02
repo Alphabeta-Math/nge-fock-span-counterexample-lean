@@ -1,0 +1,2 @@
+import FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities
+#print axioms CanonicalAllSizeSurplusAndDepthIdentities

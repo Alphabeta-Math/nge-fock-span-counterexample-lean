@@ -1,0 +1,3 @@
+NgeSubmission/Source.lean:144:21: error(lean.unknownIdentifier): Unknown constant `YoungDiagram.ofPartition`
+NgeSubmission/Source.lean:153:25: error(lean.unknownIdentifier): Unknown constant `YoungDiagram.ofPartition`
+NgeSubmission/Source.lean:176:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'LaurentPolynomial.T', which is 'noncomputable'

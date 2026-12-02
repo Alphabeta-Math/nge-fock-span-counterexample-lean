@@ -1,0 +1,132 @@
+{
+  "aggregate_olean_sha256": "b76c4468b949f6dba259ac01061c9afdf2928410fffa88a44129bd86f7532a6a",
+  "aggregate_source_sha256": "a5f394f4532d052bbc5b7397e18328413984208168166afcb32a2ccf332f0322",
+  "axioms": {
+    "ActualPrescribedMatchingVectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CanonicalAllSizeFockShiftIdentities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CanonicalAllSizeSurplusAndDepthIdentities": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CanonicalPaidPostorderConfigurationSampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CoefficientCertificateOfNoninvariance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ContractionsAndBraidImage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CreationPolynomialFockRealization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CreationPolynomialIndependence": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "EligibleLinearGroupDotLabel": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FourEndpointCrossinglessMatchings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FourEndpointMarkedCrossConfigurations": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "FullObstructionToTheConjecturedInheritedAction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "InheritedActionNecessaryCondition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ObstructionAtEveryNonzeroComplexSpecialization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ObstructionAtUnitSpecialization": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OrdinaryAdjunctionCupAndCap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "OriginalAllSizeInheritedTemperleyLiebConjectureRefutation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SpecifiedDegreeTwoBraidOperator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoAnnihilationContractionAndAlternatingSplit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoBoxCreationSchurIdentity": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TwoStrandGroupAlgebraProjectors": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "YoungParabolicGaussianSampling": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "-o",
+    ".lake/build/lib/lean/FockCounterexample.olean",
+    "FockCounterexample.lean"
+  ],
+  "exit_code": 0,
+  "log_sha256": "7f797f07b5d55f3da1533e4d76bea500d79c3d8164bc9f2c2bc2363936cf5de8",
+  "native_state_changed": false,
+  "native_step5_complete_claim": false,
+  "ok": true,
+  "snapshot_manifest_sha256": "7f4338b747637a40dca9b1b025bad771721db132036685b4abc31cd88cc79530",
+  "upstream_rebuild": false
+}

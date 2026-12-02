@@ -1,0 +1,2 @@
+import FockCounterexample.OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
+#print axioms OriginalAllSizeInheritedTemperleyLiebConjectureRefutation

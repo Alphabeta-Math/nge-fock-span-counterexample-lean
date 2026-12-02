@@ -1,0 +1,25 @@
+{
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "600s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "NgeSubmission/Disproof.lean",
+    "-o",
+    ".lake/build/lib/lean/NgeSubmission/Disproof.olean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/lefttosolve",
+  "started_at": "2026-12-02T10:08:20.914616+00:00",
+  "ended_at": "2026-12-02T10:10:48.997966+00:00",
+  "elapsed_seconds": 148.08364026599156,
+  "exit_code": 0,
+  "source_sha256": "deaf2faf09bccd562f426a01b28567e10e453f832e199381904d760f71c7b6ff",
+  "native_sources_unmodified": true,
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

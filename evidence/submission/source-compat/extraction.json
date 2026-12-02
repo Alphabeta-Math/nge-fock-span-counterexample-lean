@@ -1,0 +1,25 @@
+{
+  "endpoint": "OriginalAllSizeInheritedTemperleyLiebConjectureRefutation",
+  "accepted_type_sha256": "0f2a18ea3d00ae70ccf221f6e5b7614f70fa68e05990f874c10346d89f732ab2",
+  "accepted_type_characters": 8364,
+  "body_sha256": "3d2830a98bba5684f7c08f7b95e46bf52ff1889117992ade2f03650b8f5ff2bb",
+  "body_characters": 8053,
+  "method": "Exact UTF-8 substring from let delta through the end of the existential TL compatibility body; no reformatting of copied body. Surrounding universal context and local Mode/FullClaim binders are exported as definition parameters.",
+  "public_body_is_byte_exact": true,
+  "api_changes": [
+    {
+      "kind": "missing API backport",
+      "name": "YoungDiagram.ofPartition",
+      "from_mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+      "from_path": "Mathlib/Combinatorics/Enumerative/Partition/YoungDiagram.lean",
+      "from_lines": "35-38",
+      "method": "copied identical def body using existing older ofRowLens/sorted parts; accepted FullClaim substring remains unchanged"
+    },
+    {
+      "kind": "code generation annotation",
+      "name": "NgeSubmission.formalT",
+      "change": "noncomputable def, required because LaurentPolynomial.T is noncomputable; no value/formula change"
+    }
+  ],
+  "backport_upstream_file_sha256": "f8a4b228452e133dd44e0921330f3a6cbaa703552ef135707cda516b18851f12"
+}

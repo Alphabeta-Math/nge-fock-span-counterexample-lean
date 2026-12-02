@@ -1,0 +1,121 @@
+NgeSubmission/Disproof.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `sum_rowLens_eq_card`
+NgeSubmission/Disproof.lean:10:32: error: unsolved goals
+n : ℕ
+p : n.Partition
+⊢ (ofPartition p).card = n
+NgeSubmission/Disproof.lean:86:40: error: `simp` made no progress
+NgeSubmission/Disproof.lean:107:56: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`
+NgeSubmission/Disproof.lean:162:8: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`
+NgeSubmission/Disproof.lean:171:8: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:239:8: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`
+NgeSubmission/Disproof.lean:240:8: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:246:18: error(lean.unknownIdentifier): Unknown identifier `dite_eq_left`
+NgeSubmission/Disproof.lean:251:18: error(lean.unknownIdentifier): Unknown identifier `dite_eq_right`
+NgeSubmission/Disproof.lean:277:30: error: Type mismatch
+  Finset.mem_antidiagonal.mp ?m.66
+has type
+  ?m.63.1 ∈ ?m.58 ∧ ?m.63.2 ∈ ?m.59 ∧ ?m.63.1 + ?m.63.2 = ?m.62
+but is expected to have type
+  r.1 + r.2 = a
+NgeSubmission/Disproof.lean:277:57: error: Application type mismatch: The argument
+  hr
+has type
+  r ∈ HasAntidiagonal.antidiagonal a
+but is expected to have type
+  ?m.63 ∈ Finset.antidiagonal ?m.60 ?m.61 ?m.62
+in the application
+  Finset.mem_antidiagonal.mp hr
+NgeSubmission/Disproof.lean:348:24: error(lean.unknownIdentifier): Unknown identifier `ite_eq_left`
+NgeSubmission/Disproof.lean:375:22: error(lean.invalidField): Invalid field `sum_rowLens_eq_card`: The environment does not contain `YoungDiagram.sum_rowLens_eq_card`, so it is not possible to project the field `sum_rowLens_eq_card` from an expression
+  μ
+of type `YoungDiagram`
+NgeSubmission/Disproof.lean:489:6: error(lean.unknownIdentifier): Unknown constant `YoungDiagram.card_transpose`
+NgeSubmission/Disproof.lean:480:38: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+J : Type u_2
+t : Kˣ
+c : J → J → ℕ → K
+hc : ∀ (i j : J), c i j 0 = 1
+n : ℕ
+i : J
+f : Fock K J
+hf : f ∈ signedDegree K J ↑n
+m : ℕ
+a✝¹ : m ∈ range (n + 1)
+p : m.Partition
+a✝ : p ∈ univ
+μ : YoungDiagram := YoungDiagram.ofPartition p
+ha : (annihilate c i μ.transpose) f ∈ signedDegree K J (↑n - ↑μ.transpose.card)
+⊢ schur i (YoungDiagram.ofPartition p) * (annihilate c i (YoungDiagram.ofPartition p).transpose) f ∈ signedDegree K J ↑n
+NgeSubmission/Disproof.lean:519:27: error(lean.unknownIdentifier): Unknown identifier `dite_eq_right`
+NgeSubmission/Disproof.lean:520:24: error: Application type mismatch: The argument
+  c.property.left ↑a
+has type
+  ↑c (↑c ↑a) = ↑a
+but is expected to have type
+  ↑?m.133 = ↑?m.134
+in the application
+  Subtype.ext (c.property.left ↑a)
+NgeSubmission/Disproof.lean:519:47: warning: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, dite_eq_right hnot, and_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NgeSubmission/Disproof.lean:519:62: warning: This simp argument is unused:
+  and_true
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ite_true, dite_eq_right hnot, Prod.mk.injEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+NgeSubmission/Disproof.lean:749:29: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1756:6: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_mul_monomial`
+NgeSubmission/Disproof.lean:1754:87: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+⊢ (MvPolynomial.monomial (ex 0 1 1)) 1 * (MvPolynomial.monomial (ex 2 1 1)) 1 =
+    (MvPolynomial.monomial (ex 0 1 1 + ex 2 1 1)) 1
+NgeSubmission/Disproof.lean:1760:6: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_mul_monomial`
+NgeSubmission/Disproof.lean:1758:87: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+⊢ (MvPolynomial.monomial (ex 0 1 1)) 1 * (MvPolynomial.monomial (ex 1 1 1)) 1 =
+    (MvPolynomial.monomial (ex 0 1 1 + ex 1 1 1)) 1
+NgeSubmission/Disproof.lean:1764:6: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.monomial_mul_monomial`
+NgeSubmission/Disproof.lean:1762:87: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+⊢ (MvPolynomial.monomial (ex 1 1 1)) 1 * (MvPolynomial.monomial (ex 2 1 1)) 1 =
+    (MvPolynomial.monomial (ex 1 1 1 + ex 2 1 1)) 1
+NgeSubmission/Disproof.lean:1840:13: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1840:36: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1840:60: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1840:2: error: `simp` made no progress
+NgeSubmission/Disproof.lean:1845:13: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1845:36: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1843:54: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+t : Kˣ
+⊢ ↑t ^ 2 * ((if ex 0 1 1 + ex 1 1 1 = ex 1 2 1 then 1 else 0) + if ex 0 1 1 + ex 1 1 1 = ex 1 1 2 then 1 else 0) = 0
+NgeSubmission/Disproof.lean:1850:13: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1850:36: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1850:60: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1850:2: error: `simp` made no progress
+NgeSubmission/Disproof.lean:1855:13: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1855:36: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1853:52: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+t : Kˣ
+⊢ (↑t ^ 2 * (1 + if ex 1 2 1 = ex 1 1 2 then 1 else 0) - if ex 1 2 1 = ex 0 1 1 + ex 1 1 1 then ↑t else 0) = ↑t ^ 2
+NgeSubmission/Disproof.lean:1860:13: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1860:36: error(lean.unknownIdentifier): Unknown identifier `ite_eq_right`
+NgeSubmission/Disproof.lean:1858:55: error: unsolved goals
+K : Type u_1
+inst✝ : CommRing K
+t : Kˣ
+⊢ (↑t ^ 2 * ((if ex 1 1 2 = ex 1 2 1 then 1 else 0) + 1) - if ex 1 1 2 = ex 0 1 1 + ex 1 1 1 then ↑t else 0) = ↑t ^ 2

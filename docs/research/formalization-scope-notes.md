@@ -95,3 +95,7 @@ category. They do not give a functor identifying the two categories.
 Reuse any applicable verified owner proof rather than reauthoring it, but
 do not add a proof of the whole Mackey theorem or the whole owner library
 as an unnecessary dependency.
+
+## Step3 exports: timing clarification
+
+The public all-size source definitions and closed original predicate are required before delivery. Native Step3 returns only a Lean type/value, so a fully explicit local-let endpoint is valid there. Step4 support must expose equivalent public pure definitions without changing that reviewed endpoint. Rejecting the mathematical endpoint solely because globals are not already installed during type-only translation applies the delivery obligation too early. This clarification changes no mathematical claim or final export requirement and grants no proof or review credit. Two fresh reviews of the final endpoint remain required.

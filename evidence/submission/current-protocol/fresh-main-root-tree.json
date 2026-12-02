@@ -1,0 +1,254 @@
+{
+  "sha": "c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "tree": [
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6554736197ba9c2a310ac6ec98809ed9bc3749ad",
+      "size": 338,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6554736197ba9c2a310ac6ec98809ed9bc3749ad"
+    },
+    {
+      "path": ".github",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "bf4656a90b14cde663b16930d1afe88c2e970d23",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/bf4656a90b14cde663b16930d1afe88c2e970d23"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bd5cdcd1f0d0066a27e1bfa06915eda51e1355c8",
+      "size": 155,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/bd5cdcd1f0d0066a27e1bfa06915eda51e1355c8"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8c4bf281fbe17f719d4fd2115425866d5ad4855",
+      "size": 3874,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/d8c4bf281fbe17f719d4fd2115425866d5ad4855"
+    },
+    {
+      "path": "CONTRIBUTING_AGENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "228cc50c53b5296ba6ca69d9d7fd5c90efa884f2",
+      "size": 425,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/228cc50c53b5296ba6ca69d9d7fd5c90efa884f2"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "size": 11358,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    {
+      "path": "NOTICE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "beec8fdffac2c6d8cf70589cb7cd1011a4a9fe2a",
+      "size": 1415,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/beec8fdffac2c6d8cf70589cb7cd1011a4a9fe2a"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ddd216ef1cacf6c2b5077f9019f5fcb67d09f20",
+      "size": 12549,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/4ddd216ef1cacf6c2b5077f9019f5fcb67d09f20"
+    },
+    {
+      "path": "SECURITY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ffc6e4b99b444a3e92a5315d8637ededb58886f7",
+      "size": 1028,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/ffc6e4b99b444a3e92a5315d8637ededb58886f7"
+    },
+    {
+      "path": "VERIFY.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21d43dbbcb590678d0759e0e69676040b9d73ea0",
+      "size": 9671,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/21d43dbbcb590678d0759e0e69676040b9d73ea0"
+    },
+    {
+      "path": "app",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "d691385b1ad44f9a5c934d4ac3ada69fae3dea30",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/d691385b1ad44f9a5c934d4ac3ada69fae3dea30"
+    },
+    {
+      "path": "cloudflare.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f2dc24011d16a6a25781f4b6ec26d2aa19b55c7",
+      "size": 2631,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/5f2dc24011d16a6a25781f4b6ec26d2aa19b55c7"
+    },
+    {
+      "path": "components",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "1f08a7e1be4d95038791d36fec5352f4b374dbad",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/1f08a7e1be4d95038791d36fec5352f4b374dbad"
+    },
+    {
+      "path": "content",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "67e80ca6425c04719163cd5bdbb1ad16048fc9b3",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/67e80ca6425c04719163cd5bdbb1ad16048fc9b3"
+    },
+    {
+      "path": "data",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "aec07a153dc3cad64bddac60b64af57a3fb79aff",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/aec07a153dc3cad64bddac60b64af57a3fb79aff"
+    },
+    {
+      "path": "docs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "befe1e50d8e2985241dada8148d29dce1203691f",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/befe1e50d8e2985241dada8148d29dce1203691f"
+    },
+    {
+      "path": "lib",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2019728b371125ab709e5673a6fc4e4739dff742",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/2019728b371125ab709e5673a6fc4e4739dff742"
+    },
+    {
+      "path": "next.config.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "419c6c7ae695a4bb2b7ed63732041c83d421ce25",
+      "size": 652,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/419c6c7ae695a4bb2b7ed63732041c83d421ce25"
+    },
+    {
+      "path": "package-lock.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54d2ae6fa63946d7fed16f1f23c97a89564ed230",
+      "size": 136678,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/54d2ae6fa63946d7fed16f1f23c97a89564ed230"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fce287031973118c4b8197181b6d868a3be983b7",
+      "size": 1384,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/fce287031973118c4b8197181b6d868a3be983b7"
+    },
+    {
+      "path": "proofs",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "b1192c92578c9a7b46f86e574c267475467b48b3",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/b1192c92578c9a7b46f86e574c267475467b48b3"
+    },
+    {
+      "path": "public",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "66a347111b1511ef5dc0edcdbd7f2288b80393c3",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/66a347111b1511ef5dc0edcdbd7f2288b80393c3"
+    },
+    {
+      "path": "reductions",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "afac9508f81ba544dc7ad67b479f3deef45d580b",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/afac9508f81ba544dc7ad67b479f3deef45d580b"
+    },
+    {
+      "path": "scripts",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "5cfcde6135d0c743e936b6a342651b3c59332daf",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/5cfcde6135d0c743e936b6a342651b3c59332daf"
+    },
+    {
+      "path": "statements",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "3277a964659cec041963022d6e00abf86c8146a5",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/3277a964659cec041963022d6e00abf86c8146a5"
+    },
+    {
+      "path": "supabase",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "490922633db0e4b6cc7d143f06ff4ae71f8e2ca4",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/490922633db0e4b6cc7d143f06ff4ae71f8e2ca4"
+    },
+    {
+      "path": "tests",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "725b2a55f15c447c4e2fb6a733edfd3f991ec014",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/725b2a55f15c447c4e2fb6a733edfd3f991ec014"
+    },
+    {
+      "path": "tools",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "2daf2b5f3b6f1cd923e117bac4475e6de6edf2ee",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/2daf2b5f3b6f1cd923e117bac4475e6de6edf2ee"
+    },
+    {
+      "path": "tsconfig.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f32c25b46105212888c519be892c1b35cc6f34d9",
+      "size": 768,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/f32c25b46105212888c519be892c1b35cc6f34d9"
+    },
+    {
+      "path": "types",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "9ded86090a68b1c49dda45f41abcff30c4d2c816",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/9ded86090a68b1c49dda45f41abcff30c4d2c816"
+    },
+    {
+      "path": "vercel.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6cb7aedc7cd19cfad9062806e803cd36406e972d",
+      "size": 86,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/6cb7aedc7cd19cfad9062806e803cd36406e972d"
+    },
+    {
+      "path": "vite.config.ts",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "037332477e2d4cf2ec9fe8972ce831d5d5b7b9e0",
+      "size": 835,
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/blobs/037332477e2d4cf2ec9fe8972ce831d5d5b7b9e0"
+    },
+    {
+      "path": "worker",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7e024495a2db6e0e575b39fc185b6ee1291b0b39",
+      "url": "https://api.github.com/repos/lefttosolve2/open-math-agents/git/trees/7e024495a2db6e0e575b39fc185b6ee1291b0b39"
+    }
+  ],
+  "truncated": false
+}

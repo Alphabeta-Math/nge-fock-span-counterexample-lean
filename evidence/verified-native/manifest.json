@@ -1,0 +1,2349 @@
+{
+  "aggregate_source_sha256": "a5f394f4532d052bbc5b7397e18328413984208168166afcb32a2ccf332f0322",
+  "archive_sha256": "747ce7aaebc1057fa18d186bf0d6b793d311833a7cf8002411e4f8e1d4f421b1",
+  "coordinator_receipt": "evidence/proof-coordinator-62fe699f-34b3-4f4c-adcc-505bb45f2189.json",
+  "coordinator_session": "01a2359e-0737-7862-b366-85d9390db56b",
+  "deferCloseout": true,
+  "files": {
+    ".lake/build/lib/lean/FockCounterexample/ActualPrescribedMatchingVectors.olean": {
+      "bytes": 451144,
+      "role": "artifact",
+      "sha256": "25888b4d3d05a4adf5197536f1e2b22fc347f22882be087314cac70290a877b1",
+      "target": ".lake/build/lib/lean/FockCounterexample/ActualPrescribedMatchingVectors.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeFockShiftIdentities.olean": {
+      "bytes": 1558880,
+      "role": "artifact",
+      "sha256": "3de83bd512c134aac9cf13562ca5b0c1af89cdddbab8665d8b3ef8983b7120fa",
+      "target": ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeFockShiftIdentities.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.olean": {
+      "bytes": 984648,
+      "role": "artifact",
+      "sha256": "6414ed5112c71154d9a2287be7f8f87c737c5675f336bd86ed6b249f99d6c36f",
+      "target": ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/CanonicalPaidPostorderConfigurationSampling.olean": {
+      "bytes": 2669736,
+      "role": "artifact",
+      "sha256": "09f32ee49ea87d532ca6110f32f974638b951213eccf857762ee286619cdf90b",
+      "target": ".lake/build/lib/lean/FockCounterexample/CanonicalPaidPostorderConfigurationSampling.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/CoefficientCertificateOfNoninvariance.olean": {
+      "bytes": 777280,
+      "role": "artifact",
+      "sha256": "0c0cdf0e8871512652c082fa179d931c023a7794d2584e2846e9bba54bd82ccb",
+      "target": ".lake/build/lib/lean/FockCounterexample/CoefficientCertificateOfNoninvariance.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/ContractionsAndBraidImage.olean": {
+      "bytes": 378376,
+      "role": "artifact",
+      "sha256": "4a071c35b32f9172843577deeb4f42547bff2b93eb84bd655a7138aac5bdd268",
+      "target": ".lake/build/lib/lean/FockCounterexample/ContractionsAndBraidImage.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/CreationPolynomialFockRealization.olean": {
+      "bytes": 1003216,
+      "role": "artifact",
+      "sha256": "b8d6ef2d86cb3c733be3f7cea7f75493efa2da6c95334fd9bb1fcfb11d94daee",
+      "target": ".lake/build/lib/lean/FockCounterexample/CreationPolynomialFockRealization.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/CreationPolynomialIndependence.olean": {
+      "bytes": 1149656,
+      "role": "artifact",
+      "sha256": "06eeb6c6a88fc5be5b4619c502a83fc6795db9d221f96810f17af3e056cc5ae3",
+      "target": ".lake/build/lib/lean/FockCounterexample/CreationPolynomialIndependence.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/EligibleLinearGroupDotLabel.olean": {
+      "bytes": 298480,
+      "role": "artifact",
+      "sha256": "b6904cc75c24d636088ed5687ad6fb878fee29b7a0b41bfcf81fae67d797afdf",
+      "target": ".lake/build/lib/lean/FockCounterexample/EligibleLinearGroupDotLabel.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/FourEndpointCrossinglessMatchings.olean": {
+      "bytes": 345368,
+      "role": "artifact",
+      "sha256": "49cfd69480065f87b0b146377c10881a19f8bdc3262b590428e680c0a59b644c",
+      "target": ".lake/build/lib/lean/FockCounterexample/FourEndpointCrossinglessMatchings.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/FourEndpointMarkedCrossConfigurations.olean": {
+      "bytes": 811360,
+      "role": "artifact",
+      "sha256": "1a71935a57c9c454997fe93b299ef8ca982afc5bf94c41038229ab96025f29fd",
+      "target": ".lake/build/lib/lean/FockCounterexample/FourEndpointMarkedCrossConfigurations.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/FullObstructionToTheConjecturedInheritedAction.olean": {
+      "bytes": 568136,
+      "role": "artifact",
+      "sha256": "84640e33fd24c69915fa7e4d8919f18f37d78af80d53a9a9da220b5c7c1a8f61",
+      "target": ".lake/build/lib/lean/FockCounterexample/FullObstructionToTheConjecturedInheritedAction.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/InheritedActionNecessaryCondition.olean": {
+      "bytes": 143776,
+      "role": "artifact",
+      "sha256": "a49ec82c87c93fb7fd268a8d90a533aa9c6bb7459f040fc853a86137fd929df4",
+      "target": ".lake/build/lib/lean/FockCounterexample/InheritedActionNecessaryCondition.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.olean": {
+      "bytes": 804104,
+      "role": "artifact",
+      "sha256": "541326fbc5cb4154da1ff8131d969c95bea9190dd608341e5181d6016964dbe4",
+      "target": ".lake/build/lib/lean/FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/ObstructionAtUnitSpecialization.olean": {
+      "bytes": 649848,
+      "role": "artifact",
+      "sha256": "63a3fad8d98273cdcd786bd1f0f85173f1a126c906ff0bbc8ad32e5a7c678571",
+      "target": ".lake/build/lib/lean/FockCounterexample/ObstructionAtUnitSpecialization.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/OrdinaryAdjunctionCupAndCap.olean": {
+      "bytes": 146584,
+      "role": "artifact",
+      "sha256": "f679f21a98a47de20ba81baa4fe5ee41ed18ed52258333a39fdb39de45d914ed",
+      "target": ".lake/build/lib/lean/FockCounterexample/OrdinaryAdjunctionCupAndCap.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.olean": {
+      "bytes": 4754816,
+      "role": "artifact",
+      "sha256": "622615c4bded6c68688301fc70fa09933b9fec1628efcc4cf70c0110aaffc1cf",
+      "target": ".lake/build/lib/lean/FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/SpecifiedDegreeTwoBraidOperator.olean": {
+      "bytes": 494760,
+      "role": "artifact",
+      "sha256": "b91bc4f73be0c8b74e71e611bc844634846fa1bccbbeda8a9295c63863e08681",
+      "target": ".lake/build/lib/lean/FockCounterexample/SpecifiedDegreeTwoBraidOperator.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.olean": {
+      "bytes": 360360,
+      "role": "artifact",
+      "sha256": "e88a1b7474b89f33581727fcc1b1cb9dc2e7d915b9c4e0c17fe0ca92e9c9f53e",
+      "target": ".lake/build/lib/lean/FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/TwoBoxCreationSchurIdentity.olean": {
+      "bytes": 159816,
+      "role": "artifact",
+      "sha256": "1542e89ffcdb6a2b5eb59e0176c72212b10f9907cdb36cb52331712ea969f9b6",
+      "target": ".lake/build/lib/lean/FockCounterexample/TwoBoxCreationSchurIdentity.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/TwoStrandGroupAlgebraProjectors.olean": {
+      "bytes": 995984,
+      "role": "artifact",
+      "sha256": "b315b619926aef9684391c7ee3b0a091857490ad1fbd808c155bf2216c0ae967",
+      "target": ".lake/build/lib/lean/FockCounterexample/TwoStrandGroupAlgebraProjectors.olean"
+    },
+    ".lake/build/lib/lean/FockCounterexample/YoungParabolicGaussianSampling.olean": {
+      "bytes": 2552736,
+      "role": "artifact",
+      "sha256": "56bbabddfd028abe99c422dadd9afd6a151b99f7d277fe671a5aa5a1696af4c3",
+      "target": ".lake/build/lib/lean/FockCounterexample/YoungParabolicGaussianSampling.olean"
+    },
+    "generated/FockCounterexample.lean": {
+      "bytes": 2634,
+      "role": "root_template",
+      "sha256": "a5f394f4532d052bbc5b7397e18328413984208168166afcb32a2ccf332f0322"
+    },
+    "metadata/evidence/ActualPrescribedMatchingVectors-compile.json": {
+      "bytes": 1295,
+      "role": "metadata",
+      "sha256": "fdcccb8ca1374be2855331363ad88ba9a39e974276aedb4467a5a8a51ea913dd",
+      "target": "evidence/ActualPrescribedMatchingVectors-compile.json"
+    },
+    "metadata/evidence/CanonicalAllSizeFockShiftIdentities-compile.json": {
+      "bytes": 1311,
+      "role": "metadata",
+      "sha256": "7ee50629a9689730aa54a1268ec1091ee6d11f6f622679de0ad3ee04cde04fcf",
+      "target": "evidence/CanonicalAllSizeFockShiftIdentities-compile.json"
+    },
+    "metadata/evidence/CanonicalAllSizeSurplusAndDepthIdentities-compile.json": {
+      "bytes": 1335,
+      "role": "metadata",
+      "sha256": "b4e3fa62d0e22e60644ec941a574337403b54e4205e431dbcd9882b7241ebd0a",
+      "target": "evidence/CanonicalAllSizeSurplusAndDepthIdentities-compile.json"
+    },
+    "metadata/evidence/CanonicalPaidPostorderConfigurationSampling-compile.json": {
+      "bytes": 1343,
+      "role": "metadata",
+      "sha256": "856b25f24ac65a9adbaac574d3f2b4fdac932284d673410bde88aa71803aa96c",
+      "target": "evidence/CanonicalPaidPostorderConfigurationSampling-compile.json"
+    },
+    "metadata/evidence/CoefficientCertificateOfNoninvariance-compile.json": {
+      "bytes": 1319,
+      "role": "metadata",
+      "sha256": "fb997b410e51eac0a866b8d2fcf6945d80f9c648c7dea7acf1030ca7974ddf65",
+      "target": "evidence/CoefficientCertificateOfNoninvariance-compile.json"
+    },
+    "metadata/evidence/ContractionsAndBraidImage-compile.json": {
+      "bytes": 1271,
+      "role": "metadata",
+      "sha256": "d639653e6848a747f8add77b18b54d0b098844a786283f1c580a28fae1819366",
+      "target": "evidence/ContractionsAndBraidImage-compile.json"
+    },
+    "metadata/evidence/CreationPolynomialFockRealization-compile.json": {
+      "bytes": 1303,
+      "role": "metadata",
+      "sha256": "9e6087950dde694a4787ae76f3676050575109de80bd5f68f44da862b5617841",
+      "target": "evidence/CreationPolynomialFockRealization-compile.json"
+    },
+    "metadata/evidence/CreationPolynomialIndependence-compile.json": {
+      "bytes": 1291,
+      "role": "metadata",
+      "sha256": "8831b93698ae834e05ad2ca921ccc4d36b8a8861a4ff0e5b7ec80980d97a4311",
+      "target": "evidence/CreationPolynomialIndependence-compile.json"
+    },
+    "metadata/evidence/EligibleLinearGroupDotLabel-compile.json": {
+      "bytes": 1279,
+      "role": "metadata",
+      "sha256": "07faa8cf77e331f51be6c926acdc2b9852b53fe573eff521748f4a593e4c569b",
+      "target": "evidence/EligibleLinearGroupDotLabel-compile.json"
+    },
+    "metadata/evidence/FourEndpointCrossinglessMatchings-compile.json": {
+      "bytes": 1303,
+      "role": "metadata",
+      "sha256": "422df52eb5c8aafd8a5b1a6714bec39857746cfc984aea983dc22010e1951c1d",
+      "target": "evidence/FourEndpointCrossinglessMatchings-compile.json"
+    },
+    "metadata/evidence/FourEndpointMarkedCrossConfigurations-compile.json": {
+      "bytes": 1319,
+      "role": "metadata",
+      "sha256": "19094f2461f1c17bcc6425fac20b0b91f63db5716634eb31d4677399bd46cb38",
+      "target": "evidence/FourEndpointMarkedCrossConfigurations-compile.json"
+    },
+    "metadata/evidence/FullObstructionToTheConjecturedInheritedAction-compile.json": {
+      "bytes": 1355,
+      "role": "metadata",
+      "sha256": "ec99603b48ca0d836185882e406deb38a4ff4f0affc3a564ef174e4989d8513b",
+      "target": "evidence/FullObstructionToTheConjecturedInheritedAction-compile.json"
+    },
+    "metadata/evidence/InheritedActionNecessaryCondition-compile.json": {
+      "bytes": 1303,
+      "role": "metadata",
+      "sha256": "6576a69046aefe0644e608bac78e617ee0692e621f7186cb19ad84d8f00f87d9",
+      "target": "evidence/InheritedActionNecessaryCondition-compile.json"
+    },
+    "metadata/evidence/ObstructionAtEveryNonzeroComplexSpecialization-compile.json": {
+      "bytes": 1754,
+      "role": "metadata",
+      "sha256": "16146c8e045515ac32d10627fdbc6a810d933f65a99df348f1cdacda2d036370",
+      "target": "evidence/ObstructionAtEveryNonzeroComplexSpecialization-compile.json"
+    },
+    "metadata/evidence/ObstructionAtUnitSpecialization-compile.json": {
+      "bytes": 1295,
+      "role": "metadata",
+      "sha256": "a8627bfcd960cda0c9b4b8ad33f4463dc97a045e0bf1fdfe3b837ae668d7becf",
+      "target": "evidence/ObstructionAtUnitSpecialization-compile.json"
+    },
+    "metadata/evidence/OrdinaryAdjunctionCupAndCap-compile.json": {
+      "bytes": 1279,
+      "role": "metadata",
+      "sha256": "f12d2babb73a105f2373846178fef959e565015b5201e27325707fa8bbadfc13",
+      "target": "evidence/OrdinaryAdjunctionCupAndCap-compile.json"
+    },
+    "metadata/evidence/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation-compile.json": {
+      "bytes": 1909,
+      "role": "metadata",
+      "sha256": "8149fcb16b0726ebf3de2dd6358f1aa7942b26f09c4a3ee4a813f7b61da32534",
+      "target": "evidence/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation-compile.json"
+    },
+    "metadata/evidence/SpecifiedDegreeTwoBraidOperator-compile.json": {
+      "bytes": 1295,
+      "role": "metadata",
+      "sha256": "badbee9036d12c103496d9893eb572f303fe022e6e105515a263ad4d4cc35507",
+      "target": "evidence/SpecifiedDegreeTwoBraidOperator-compile.json"
+    },
+    "metadata/evidence/TwoAnnihilationContractionAndAlternatingSplit-compile.json": {
+      "bytes": 1351,
+      "role": "metadata",
+      "sha256": "89c38e7a35481fbff53b6733ff291bc6ef59d41931cd4e97abe187fba9f79cb5",
+      "target": "evidence/TwoAnnihilationContractionAndAlternatingSplit-compile.json"
+    },
+    "metadata/evidence/TwoBoxCreationSchurIdentity-compile.json": {
+      "bytes": 1279,
+      "role": "metadata",
+      "sha256": "76a9d279d5689e5f61d0a659e65094c3d132263ada9ac9379f7b0355f122617e",
+      "target": "evidence/TwoBoxCreationSchurIdentity-compile.json"
+    },
+    "metadata/evidence/TwoStrandGroupAlgebraProjectors-compile.json": {
+      "bytes": 1295,
+      "role": "metadata",
+      "sha256": "2a947a8532a22f40fb54b689c77e91f6bef78bba394f890b4982c9942d4d056b",
+      "target": "evidence/TwoStrandGroupAlgebraProjectors-compile.json"
+    },
+    "metadata/evidence/YoungParabolicGaussianSampling-compile.json": {
+      "bytes": 1291,
+      "role": "metadata",
+      "sha256": "49562b54ff77fecef2e89857a1adc4efce8c4a925a98507f27c8b50013631fe6",
+      "target": "evidence/YoungParabolicGaussianSampling-compile.json"
+    },
+    "metadata/evidence/proof-coordinator-62fe699f-34b3-4f4c-adcc-505bb45f2189.json": {
+      "bytes": 611589,
+      "role": "metadata",
+      "sha256": "a1c15fa55c37ea2c60c4bbefcd4b3968fd1c0286fe63a27a42d8f821e505e17b",
+      "target": "evidence/proof-coordinator-62fe699f-34b3-4f4c-adcc-505bb45f2189.json"
+    },
+    "metadata/lake-manifest.json": {
+      "bytes": 3561,
+      "role": "metadata",
+      "sha256": "294f91f5a2df49348009e5bc57fdc8157b206679947c23facd43ee3e36965d13",
+      "target": "lake-manifest.json"
+    },
+    "metadata/lakefile.toml": {
+      "bytes": 401,
+      "role": "metadata",
+      "sha256": "f25286eaead08892509562353ef369391ae91f0b506f9507aef17cfc887f5cdd",
+      "target": "lakefile.toml"
+    },
+    "metadata/lean-toolchain": {
+      "bytes": 29,
+      "role": "metadata",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "target": "lean-toolchain"
+    },
+    "metadata/proof-graph.json": {
+      "bytes": 155600,
+      "role": "metadata",
+      "sha256": "5d0563c2bed62483c6907d13f416700f5db4280affa8ab95d352c2c96a496942",
+      "target": "proof-graph.json"
+    },
+    "metadata/state.json": {
+      "bytes": 922459,
+      "role": "metadata",
+      "sha256": "c499f612b9221d6f31b5657149285e43fa74ec5cd2df0b36e6e2fa30c0c2519c",
+      "target": "state.json"
+    },
+    "sources/FockCounterexample/ActualPrescribedMatchingVectors.lean": {
+      "bytes": 12288,
+      "role": "source",
+      "sha256": "359237a84c4a6adbbc5a99cd26d4e0e51d7641153753da1ecb423d109fbfbfdd",
+      "target": "FockCounterexample/ActualPrescribedMatchingVectors.lean"
+    },
+    "sources/FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean": {
+      "bytes": 33984,
+      "role": "source",
+      "sha256": "4d585a3eb119f9bc0224e858be9730ca31a0e1b0b5a8d0420c6ff866bb88096c",
+      "target": "FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean"
+    },
+    "sources/FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean": {
+      "bytes": 23157,
+      "role": "source",
+      "sha256": "4b6b974a7d7fff213839cc63f431708feb2b9fb875a197b7e4469fd205b4809e",
+      "target": "FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean"
+    },
+    "sources/FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean": {
+      "bytes": 75235,
+      "role": "source",
+      "sha256": "9ed54a426c176fc1e1eb021cb8ddd09413031cb76fa4f4d0f1d385a9eea1acdf",
+      "target": "FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean"
+    },
+    "sources/FockCounterexample/CoefficientCertificateOfNoninvariance.lean": {
+      "bytes": 16670,
+      "role": "source",
+      "sha256": "abc9945e0c917ceeca7b348c1ad38b51b84eb1f217e647138e1bfe01e4062bfa",
+      "target": "FockCounterexample/CoefficientCertificateOfNoninvariance.lean"
+    },
+    "sources/FockCounterexample/ContractionsAndBraidImage.lean": {
+      "bytes": 11679,
+      "role": "source",
+      "sha256": "b6adc71550cbaef9f59f213d5efc31e1ab3ffe8b00cffe2815156addee286160",
+      "target": "FockCounterexample/ContractionsAndBraidImage.lean"
+    },
+    "sources/FockCounterexample/CreationPolynomialFockRealization.lean": {
+      "bytes": 8012,
+      "role": "source",
+      "sha256": "b422acae94cee79e81cabf69a49da1067e07f56eb4028b32a05e66d8db773217",
+      "target": "FockCounterexample/CreationPolynomialFockRealization.lean"
+    },
+    "sources/FockCounterexample/CreationPolynomialIndependence.lean": {
+      "bytes": 9138,
+      "role": "source",
+      "sha256": "4c0e2aff0d2f862799e5c2ad91a8546029eb2903fc078b64af5b0de0eec8b02d",
+      "target": "FockCounterexample/CreationPolynomialIndependence.lean"
+    },
+    "sources/FockCounterexample/EligibleLinearGroupDotLabel.lean": {
+      "bytes": 5335,
+      "role": "source",
+      "sha256": "4563ac414a103d08f67cf560a61850637d78c06246e916f84774634e7a4ccfce",
+      "target": "FockCounterexample/EligibleLinearGroupDotLabel.lean"
+    },
+    "sources/FockCounterexample/FourEndpointCrossinglessMatchings.lean": {
+      "bytes": 4312,
+      "role": "source",
+      "sha256": "180c376e7cfa749857dc8dc6ed5a7067245cc53e3d23379b54e79b610b27b04c",
+      "target": "FockCounterexample/FourEndpointCrossinglessMatchings.lean"
+    },
+    "sources/FockCounterexample/FourEndpointMarkedCrossConfigurations.lean": {
+      "bytes": 17517,
+      "role": "source",
+      "sha256": "b2a6a9024013be951efe48c2e898e2b1ac4252d3f497a42eeb8a9a8319c099d9",
+      "target": "FockCounterexample/FourEndpointMarkedCrossConfigurations.lean"
+    },
+    "sources/FockCounterexample/FullObstructionToTheConjecturedInheritedAction.lean": {
+      "bytes": 15385,
+      "role": "source",
+      "sha256": "404fa29e19a9b233472f7cc9387f1f939e3121eec8f23720b9eddfdcda6709b7",
+      "target": "FockCounterexample/FullObstructionToTheConjecturedInheritedAction.lean"
+    },
+    "sources/FockCounterexample/InheritedActionNecessaryCondition.lean": {
+      "bytes": 4618,
+      "role": "source",
+      "sha256": "a9eacc6e27e9784efc39b6734c5f5543641bb93fbf0be9af4e2f227fd3edee2d",
+      "target": "FockCounterexample/InheritedActionNecessaryCondition.lean"
+    },
+    "sources/FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.lean": {
+      "bytes": 21674,
+      "role": "source",
+      "sha256": "477ed31d8a4cbceb6a70acc8909bc11f0884e0e722ee7b67b364310fff2297c8",
+      "target": "FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.lean"
+    },
+    "sources/FockCounterexample/ObstructionAtUnitSpecialization.lean": {
+      "bytes": 16152,
+      "role": "source",
+      "sha256": "06b99cb52a3f7672890070a0a8239c84c0505d33bc4365a2b99848a61b26705b",
+      "target": "FockCounterexample/ObstructionAtUnitSpecialization.lean"
+    },
+    "sources/FockCounterexample/OrdinaryAdjunctionCupAndCap.lean": {
+      "bytes": 4780,
+      "role": "source",
+      "sha256": "ded0a97698d1dc1556c709ef938ea6cc26905afdbaf313f33a4f71bfa13fd7d9",
+      "target": "FockCounterexample/OrdinaryAdjunctionCupAndCap.lean"
+    },
+    "sources/FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean": {
+      "bytes": 90982,
+      "role": "source",
+      "sha256": "d86a4edce8772a1ca31c54c850fb30e2166787c247c649e6f320ca9914eee908",
+      "target": "FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean"
+    },
+    "sources/FockCounterexample/SpecifiedDegreeTwoBraidOperator.lean": {
+      "bytes": 12096,
+      "role": "source",
+      "sha256": "62fdac94ae280b95e97ae2d0ec5b7082a8363b088042c2b538120abcf131ebc4",
+      "target": "FockCounterexample/SpecifiedDegreeTwoBraidOperator.lean"
+    },
+    "sources/FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.lean": {
+      "bytes": 7126,
+      "role": "source",
+      "sha256": "2f19b2f9bb12d77e43b58bc57ef004638f707698271f0cfe346e6f9f293537df",
+      "target": "FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.lean"
+    },
+    "sources/FockCounterexample/TwoBoxCreationSchurIdentity.lean": {
+      "bytes": 3231,
+      "role": "source",
+      "sha256": "25811dfadf54b0e39c6eba5ec457f95057c77b0d85efde01f1548304390a41eb",
+      "target": "FockCounterexample/TwoBoxCreationSchurIdentity.lean"
+    },
+    "sources/FockCounterexample/TwoStrandGroupAlgebraProjectors.lean": {
+      "bytes": 14667,
+      "role": "source",
+      "sha256": "86f184f515e12b6c38a814533df1e0377b0373bbda3b7382051d010cf040fec9",
+      "target": "FockCounterexample/TwoStrandGroupAlgebraProjectors.lean"
+    },
+    "sources/FockCounterexample/YoungParabolicGaussianSampling.lean": {
+      "bytes": 47472,
+      "role": "source",
+      "sha256": "0fd58e5041e0d584ccfc01aeb904024562ba7d22ca9b3508192220582131ec50",
+      "target": "FockCounterexample/YoungParabolicGaussianSampling.lean"
+    }
+  },
+  "format": 1,
+  "kind": "verifiedStep4-artifact-snapshot",
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "local_import_closure": [
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/CreationPolynomialFockRealization.olean"
+      ],
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Laurent",
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Data.PNat.Basic",
+        "Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous",
+        "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "module": "FockCounterexample.CreationPolynomialFockRealization",
+      "source": "FockCounterexample/CreationPolynomialFockRealization.lean",
+      "source_sha256": "b422acae94cee79e81cabf69a49da1067e07f56eb4028b32a05e66d8db773217"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/EligibleLinearGroupDotLabel.olean"
+      ],
+      "imports": [
+        "Mathlib.Basic.Complex.Basic",
+        "MackeyDiagrams.AlgebraDot"
+      ],
+      "module": "FockCounterexample.EligibleLinearGroupDotLabel",
+      "source": "FockCounterexample/EligibleLinearGroupDotLabel.lean",
+      "source_sha256": "4563ac414a103d08f67cf560a61850637d78c06246e916f84774634e7a4ccfce"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/OrdinaryAdjunctionCupAndCap.olean"
+      ],
+      "imports": [
+        "Mathlib.Basic.Complex.Basic",
+        "MackeyDiagrams.AlgebraDot"
+      ],
+      "module": "FockCounterexample.OrdinaryAdjunctionCupAndCap",
+      "source": "FockCounterexample/OrdinaryAdjunctionCupAndCap.lean",
+      "source_sha256": "ded0a97698d1dc1556c709ef938ea6cc26905afdbaf313f33a4f71bfa13fd7d9"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/InheritedActionNecessaryCondition.olean"
+      ],
+      "imports": [
+        "FockCounterexample.CreationPolynomialFockRealization"
+      ],
+      "module": "FockCounterexample.InheritedActionNecessaryCondition",
+      "source": "FockCounterexample/InheritedActionNecessaryCondition.lean",
+      "source_sha256": "a9eacc6e27e9784efc39b6734c5f5543641bb93fbf0be9af4e2f227fd3edee2d"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/TwoBoxCreationSchurIdentity.olean"
+      ],
+      "imports": [
+        "Mathlib.RingTheory.PowerSeries.Inverse",
+        "FockCounterexample.CreationPolynomialFockRealization"
+      ],
+      "module": "FockCounterexample.TwoBoxCreationSchurIdentity",
+      "source": "FockCounterexample/TwoBoxCreationSchurIdentity.lean",
+      "source_sha256": "25811dfadf54b0e39c6eba5ec457f95057c77b0d85efde01f1548304390a41eb"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/TwoStrandGroupAlgebraProjectors.olean"
+      ],
+      "imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.MonoidAlgebra.Basic",
+        "Mathlib.Data.Fintype.Perm",
+        "Mathlib.Tactic.Module",
+        "MackeyDiagrams.AlgebraDot",
+        "FockCounterexample.EligibleLinearGroupDotLabel"
+      ],
+      "module": "FockCounterexample.TwoStrandGroupAlgebraProjectors",
+      "source": "FockCounterexample/TwoStrandGroupAlgebraProjectors.lean",
+      "source_sha256": "86f184f515e12b6c38a814533df1e0377b0373bbda3b7382051d010cf040fec9"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/FourEndpointCrossinglessMatchings.olean"
+      ],
+      "imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Matching",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "module": "FockCounterexample.FourEndpointCrossinglessMatchings",
+      "source": "FockCounterexample/FourEndpointCrossinglessMatchings.lean",
+      "source_sha256": "180c376e7cfa749857dc8dc6ed5a7067245cc53e3d23379b54e79b610b27b04c"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/FourEndpointMarkedCrossConfigurations.olean"
+      ],
+      "imports": [
+        "FockCounterexample.FourEndpointCrossinglessMatchings",
+        "FockCounterexample.TwoBoxCreationSchurIdentity"
+      ],
+      "module": "FockCounterexample.FourEndpointMarkedCrossConfigurations",
+      "source": "FockCounterexample/FourEndpointMarkedCrossConfigurations.lean",
+      "source_sha256": "b2a6a9024013be951efe48c2e898e2b1ac4252d3f497a42eeb8a9a8319c099d9"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/ActualPrescribedMatchingVectors.olean"
+      ],
+      "imports": [
+        "FockCounterexample.FourEndpointCrossinglessMatchings",
+        "FockCounterexample.FourEndpointMarkedCrossConfigurations",
+        "FockCounterexample.CreationPolynomialFockRealization"
+      ],
+      "module": "FockCounterexample.ActualPrescribedMatchingVectors",
+      "source": "FockCounterexample/ActualPrescribedMatchingVectors.lean",
+      "source_sha256": "359237a84c4a6adbbc5a99cd26d4e0e51d7641153753da1ecb423d109fbfbfdd"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/SpecifiedDegreeTwoBraidOperator.olean"
+      ],
+      "imports": [
+        "FockCounterexample.CreationPolynomialFockRealization",
+        "FockCounterexample.TwoBoxCreationSchurIdentity"
+      ],
+      "module": "FockCounterexample.SpecifiedDegreeTwoBraidOperator",
+      "source": "FockCounterexample/SpecifiedDegreeTwoBraidOperator.lean",
+      "source_sha256": "62fdac94ae280b95e97ae2d0ec5b7082a8363b088042c2b538120abcf131ebc4"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.olean"
+      ],
+      "imports": [
+        "FockCounterexample.SpecifiedDegreeTwoBraidOperator",
+        "FockCounterexample.OrdinaryAdjunctionCupAndCap"
+      ],
+      "module": "FockCounterexample.TwoAnnihilationContractionAndAlternatingSplit",
+      "source": "FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.lean",
+      "source_sha256": "2f19b2f9bb12d77e43b58bc57ef004638f707698271f0cfe346e6f9f293537df"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/ContractionsAndBraidImage.olean"
+      ],
+      "imports": [
+        "FockCounterexample.SpecifiedDegreeTwoBraidOperator",
+        "FockCounterexample.TwoAnnihilationContractionAndAlternatingSplit",
+        "FockCounterexample.ActualPrescribedMatchingVectors"
+      ],
+      "module": "FockCounterexample.ContractionsAndBraidImage",
+      "source": "FockCounterexample/ContractionsAndBraidImage.lean",
+      "source_sha256": "b6adc71550cbaef9f59f213d5efc31e1ab3ffe8b00cffe2815156addee286160"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/CreationPolynomialIndependence.olean"
+      ],
+      "imports": [
+        "Mathlib.FieldTheory.RatFunc.Basic",
+        "FockCounterexample.CreationPolynomialFockRealization",
+        "FockCounterexample.TwoBoxCreationSchurIdentity"
+      ],
+      "module": "FockCounterexample.CreationPolynomialIndependence",
+      "source": "FockCounterexample/CreationPolynomialIndependence.lean",
+      "source_sha256": "4c0e2aff0d2f862799e5c2ad91a8546029eb2903fc078b64af5b0de0eec8b02d"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/CoefficientCertificateOfNoninvariance.olean"
+      ],
+      "imports": [
+        "Mathlib.FieldTheory.RatFunc.AsPolynomial",
+        "FockCounterexample.ActualPrescribedMatchingVectors",
+        "FockCounterexample.ContractionsAndBraidImage",
+        "FockCounterexample.CreationPolynomialIndependence",
+        "FockCounterexample.TwoBoxCreationSchurIdentity"
+      ],
+      "module": "FockCounterexample.CoefficientCertificateOfNoninvariance",
+      "source": "FockCounterexample/CoefficientCertificateOfNoninvariance.lean",
+      "source_sha256": "abc9945e0c917ceeca7b348c1ad38b51b84eb1f217e647138e1bfe01e4062bfa"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/FullObstructionToTheConjecturedInheritedAction.olean"
+      ],
+      "imports": [
+        "FockCounterexample.InheritedActionNecessaryCondition",
+        "FockCounterexample.ActualPrescribedMatchingVectors",
+        "FockCounterexample.CoefficientCertificateOfNoninvariance"
+      ],
+      "module": "FockCounterexample.FullObstructionToTheConjecturedInheritedAction",
+      "source": "FockCounterexample/FullObstructionToTheConjecturedInheritedAction.lean",
+      "source_sha256": "404fa29e19a9b233472f7cc9387f1f939e3121eec8f23720b9eddfdcda6709b7"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.olean"
+      ],
+      "imports": [
+        "Mathlib.RingTheory.TensorProduct.MvPolynomial",
+        "FockCounterexample.ActualPrescribedMatchingVectors",
+        "FockCounterexample.ContractionsAndBraidImage",
+        "FockCounterexample.CoefficientCertificateOfNoninvariance"
+      ],
+      "module": "FockCounterexample.ObstructionAtEveryNonzeroComplexSpecialization",
+      "source": "FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.lean",
+      "source_sha256": "477ed31d8a4cbceb6a70acc8909bc11f0884e0e722ee7b67b364310fff2297c8"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/ObstructionAtUnitSpecialization.olean"
+      ],
+      "imports": [
+        "FockCounterexample.ObstructionAtEveryNonzeroComplexSpecialization",
+        "FockCounterexample.ActualPrescribedMatchingVectors",
+        "FockCounterexample.ContractionsAndBraidImage"
+      ],
+      "module": "FockCounterexample.ObstructionAtUnitSpecialization",
+      "source": "FockCounterexample/ObstructionAtUnitSpecialization.lean",
+      "source_sha256": "06b99cb52a3f7672890070a0a8239c84c0505d33bc4365a2b99848a61b26705b"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.olean"
+      ],
+      "imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Matching",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Fintype.Prod"
+      ],
+      "module": "FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities",
+      "source": "FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean",
+      "source_sha256": "4b6b974a7d7fff213839cc63f431708feb2b9fb875a197b7e4469fd205b4809e"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/YoungParabolicGaussianSampling.olean"
+      ],
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Eval.Defs",
+        "Mathlib.Algebra.Pointwise.Stabilizer",
+        "Mathlib.GroupTheory.Perm.Finite",
+        "Mathlib.Data.Fintype.Perm",
+        "Proofs.OneSidedTableauCosetRepresentatives",
+        "FockCounterexample.EligibleLinearGroupDotLabel"
+      ],
+      "module": "FockCounterexample.YoungParabolicGaussianSampling",
+      "source": "FockCounterexample/YoungParabolicGaussianSampling.lean",
+      "source_sha256": "0fd58e5041e0d584ccfc01aeb904024562ba7d22ca9b3508192220582131ec50"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/CanonicalPaidPostorderConfigurationSampling.olean"
+      ],
+      "imports": [
+        "FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities",
+        "FockCounterexample.YoungParabolicGaussianSampling"
+      ],
+      "module": "FockCounterexample.CanonicalPaidPostorderConfigurationSampling",
+      "source": "FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean",
+      "source_sha256": "9ed54a426c176fc1e1eb021cb8ddd09413031cb76fa4f4d0f1d385a9eea1acdf"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeFockShiftIdentities.olean"
+      ],
+      "imports": [
+        "Mathlib.Basic.Complex.Basic",
+        "Mathlib.Data.PNat.Basic",
+        "Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous",
+        "Mathlib.Algebra.Polynomial.AlgebraMap",
+        "Mathlib.Algebra.Polynomial.Coeff",
+        "Mathlib.Algebra.Ring.Units",
+        "Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram",
+        "Mathlib.LinearAlgebra.Matrix.Determinant.Basic"
+      ],
+      "module": "FockCounterexample.CanonicalAllSizeFockShiftIdentities",
+      "source": "FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean",
+      "source_sha256": "4d585a3eb119f9bc0224e858be9730ca31a0e1b0b5a8d0420c6ff866bb88096c"
+    },
+    {
+      "artifacts": [
+        ".lake/build/lib/lean/FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.olean"
+      ],
+      "imports": [
+        "Mathlib.Algebra.Polynomial.Laurent",
+        "FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities",
+        "FockCounterexample.YoungParabolicGaussianSampling",
+        "FockCounterexample.CanonicalPaidPostorderConfigurationSampling",
+        "FockCounterexample.CanonicalAllSizeFockShiftIdentities",
+        "FockCounterexample.FourEndpointCrossinglessMatchings"
+      ],
+      "module": "FockCounterexample.OriginalAllSizeInheritedTemperleyLiebConjectureRefutation",
+      "source": "FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean",
+      "source_sha256": "d86a4edce8772a1ca31c54c850fb30e2166787c247c649e6f320ca9914eee908"
+    }
+  ],
+  "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "native_records": [
+    {
+      "id": "CreationPolynomialFockRealization",
+      "module": "FockCounterexample.CreationPolynomialFockRealization",
+      "olean_sha256": "b8d6ef2d86cb3c733be3f7cea7f75493efa2da6c95334fd9bb1fcfb11d94daee",
+      "receipt": "evidence/CreationPolynomialFockRealization-compile.json",
+      "receipt_sha256": "9e6087950dde694a4787ae76f3676050575109de80bd5f68f44da862b5617841",
+      "source": "FockCounterexample/CreationPolynomialFockRealization.lean",
+      "source_sha256": "b422acae94cee79e81cabf69a49da1067e07f56eb4028b32a05e66d8db773217"
+    },
+    {
+      "id": "EligibleLinearGroupDotLabel",
+      "module": "FockCounterexample.EligibleLinearGroupDotLabel",
+      "olean_sha256": "b6904cc75c24d636088ed5687ad6fb878fee29b7a0b41bfcf81fae67d797afdf",
+      "receipt": "evidence/EligibleLinearGroupDotLabel-compile.json",
+      "receipt_sha256": "07faa8cf77e331f51be6c926acdc2b9852b53fe573eff521748f4a593e4c569b",
+      "source": "FockCounterexample/EligibleLinearGroupDotLabel.lean",
+      "source_sha256": "4563ac414a103d08f67cf560a61850637d78c06246e916f84774634e7a4ccfce"
+    },
+    {
+      "id": "OrdinaryAdjunctionCupAndCap",
+      "module": "FockCounterexample.OrdinaryAdjunctionCupAndCap",
+      "olean_sha256": "f679f21a98a47de20ba81baa4fe5ee41ed18ed52258333a39fdb39de45d914ed",
+      "receipt": "evidence/OrdinaryAdjunctionCupAndCap-compile.json",
+      "receipt_sha256": "f12d2babb73a105f2373846178fef959e565015b5201e27325707fa8bbadfc13",
+      "source": "FockCounterexample/OrdinaryAdjunctionCupAndCap.lean",
+      "source_sha256": "ded0a97698d1dc1556c709ef938ea6cc26905afdbaf313f33a4f71bfa13fd7d9"
+    },
+    {
+      "id": "InheritedActionNecessaryCondition",
+      "module": "FockCounterexample.InheritedActionNecessaryCondition",
+      "olean_sha256": "a49ec82c87c93fb7fd268a8d90a533aa9c6bb7459f040fc853a86137fd929df4",
+      "receipt": "evidence/InheritedActionNecessaryCondition-compile.json",
+      "receipt_sha256": "6576a69046aefe0644e608bac78e617ee0692e621f7186cb19ad84d8f00f87d9",
+      "source": "FockCounterexample/InheritedActionNecessaryCondition.lean",
+      "source_sha256": "a9eacc6e27e9784efc39b6734c5f5543641bb93fbf0be9af4e2f227fd3edee2d"
+    },
+    {
+      "id": "TwoBoxCreationSchurIdentity",
+      "module": "FockCounterexample.TwoBoxCreationSchurIdentity",
+      "olean_sha256": "1542e89ffcdb6a2b5eb59e0176c72212b10f9907cdb36cb52331712ea969f9b6",
+      "receipt": "evidence/TwoBoxCreationSchurIdentity-compile.json",
+      "receipt_sha256": "76a9d279d5689e5f61d0a659e65094c3d132263ada9ac9379f7b0355f122617e",
+      "source": "FockCounterexample/TwoBoxCreationSchurIdentity.lean",
+      "source_sha256": "25811dfadf54b0e39c6eba5ec457f95057c77b0d85efde01f1548304390a41eb"
+    },
+    {
+      "id": "TwoStrandGroupAlgebraProjectors",
+      "module": "FockCounterexample.TwoStrandGroupAlgebraProjectors",
+      "olean_sha256": "b315b619926aef9684391c7ee3b0a091857490ad1fbd808c155bf2216c0ae967",
+      "receipt": "evidence/TwoStrandGroupAlgebraProjectors-compile.json",
+      "receipt_sha256": "2a947a8532a22f40fb54b689c77e91f6bef78bba394f890b4982c9942d4d056b",
+      "source": "FockCounterexample/TwoStrandGroupAlgebraProjectors.lean",
+      "source_sha256": "86f184f515e12b6c38a814533df1e0377b0373bbda3b7382051d010cf040fec9"
+    },
+    {
+      "id": "FourEndpointCrossinglessMatchings",
+      "module": "FockCounterexample.FourEndpointCrossinglessMatchings",
+      "olean_sha256": "49cfd69480065f87b0b146377c10881a19f8bdc3262b590428e680c0a59b644c",
+      "receipt": "evidence/FourEndpointCrossinglessMatchings-compile.json",
+      "receipt_sha256": "422df52eb5c8aafd8a5b1a6714bec39857746cfc984aea983dc22010e1951c1d",
+      "source": "FockCounterexample/FourEndpointCrossinglessMatchings.lean",
+      "source_sha256": "180c376e7cfa749857dc8dc6ed5a7067245cc53e3d23379b54e79b610b27b04c"
+    },
+    {
+      "id": "FourEndpointMarkedCrossConfigurations",
+      "module": "FockCounterexample.FourEndpointMarkedCrossConfigurations",
+      "olean_sha256": "1a71935a57c9c454997fe93b299ef8ca982afc5bf94c41038229ab96025f29fd",
+      "receipt": "evidence/FourEndpointMarkedCrossConfigurations-compile.json",
+      "receipt_sha256": "19094f2461f1c17bcc6425fac20b0b91f63db5716634eb31d4677399bd46cb38",
+      "source": "FockCounterexample/FourEndpointMarkedCrossConfigurations.lean",
+      "source_sha256": "b2a6a9024013be951efe48c2e898e2b1ac4252d3f497a42eeb8a9a8319c099d9"
+    },
+    {
+      "id": "ActualPrescribedMatchingVectors",
+      "module": "FockCounterexample.ActualPrescribedMatchingVectors",
+      "olean_sha256": "25888b4d3d05a4adf5197536f1e2b22fc347f22882be087314cac70290a877b1",
+      "receipt": "evidence/ActualPrescribedMatchingVectors-compile.json",
+      "receipt_sha256": "fdcccb8ca1374be2855331363ad88ba9a39e974276aedb4467a5a8a51ea913dd",
+      "source": "FockCounterexample/ActualPrescribedMatchingVectors.lean",
+      "source_sha256": "359237a84c4a6adbbc5a99cd26d4e0e51d7641153753da1ecb423d109fbfbfdd"
+    },
+    {
+      "id": "SpecifiedDegreeTwoBraidOperator",
+      "module": "FockCounterexample.SpecifiedDegreeTwoBraidOperator",
+      "olean_sha256": "b91bc4f73be0c8b74e71e611bc844634846fa1bccbbeda8a9295c63863e08681",
+      "receipt": "evidence/SpecifiedDegreeTwoBraidOperator-compile.json",
+      "receipt_sha256": "badbee9036d12c103496d9893eb572f303fe022e6e105515a263ad4d4cc35507",
+      "source": "FockCounterexample/SpecifiedDegreeTwoBraidOperator.lean",
+      "source_sha256": "62fdac94ae280b95e97ae2d0ec5b7082a8363b088042c2b538120abcf131ebc4"
+    },
+    {
+      "id": "TwoAnnihilationContractionAndAlternatingSplit",
+      "module": "FockCounterexample.TwoAnnihilationContractionAndAlternatingSplit",
+      "olean_sha256": "e88a1b7474b89f33581727fcc1b1cb9dc2e7d915b9c4e0c17fe0ca92e9c9f53e",
+      "receipt": "evidence/TwoAnnihilationContractionAndAlternatingSplit-compile.json",
+      "receipt_sha256": "89c38e7a35481fbff53b6733ff291bc6ef59d41931cd4e97abe187fba9f79cb5",
+      "source": "FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.lean",
+      "source_sha256": "2f19b2f9bb12d77e43b58bc57ef004638f707698271f0cfe346e6f9f293537df"
+    },
+    {
+      "id": "ContractionsAndBraidImage",
+      "module": "FockCounterexample.ContractionsAndBraidImage",
+      "olean_sha256": "4a071c35b32f9172843577deeb4f42547bff2b93eb84bd655a7138aac5bdd268",
+      "receipt": "evidence/ContractionsAndBraidImage-compile.json",
+      "receipt_sha256": "d639653e6848a747f8add77b18b54d0b098844a786283f1c580a28fae1819366",
+      "source": "FockCounterexample/ContractionsAndBraidImage.lean",
+      "source_sha256": "b6adc71550cbaef9f59f213d5efc31e1ab3ffe8b00cffe2815156addee286160"
+    },
+    {
+      "id": "CreationPolynomialIndependence",
+      "module": "FockCounterexample.CreationPolynomialIndependence",
+      "olean_sha256": "06eeb6c6a88fc5be5b4619c502a83fc6795db9d221f96810f17af3e056cc5ae3",
+      "receipt": "evidence/CreationPolynomialIndependence-compile.json",
+      "receipt_sha256": "8831b93698ae834e05ad2ca921ccc4d36b8a8861a4ff0e5b7ec80980d97a4311",
+      "source": "FockCounterexample/CreationPolynomialIndependence.lean",
+      "source_sha256": "4c0e2aff0d2f862799e5c2ad91a8546029eb2903fc078b64af5b0de0eec8b02d"
+    },
+    {
+      "id": "CoefficientCertificateOfNoninvariance",
+      "module": "FockCounterexample.CoefficientCertificateOfNoninvariance",
+      "olean_sha256": "0c0cdf0e8871512652c082fa179d931c023a7794d2584e2846e9bba54bd82ccb",
+      "receipt": "evidence/CoefficientCertificateOfNoninvariance-compile.json",
+      "receipt_sha256": "fb997b410e51eac0a866b8d2fcf6945d80f9c648c7dea7acf1030ca7974ddf65",
+      "source": "FockCounterexample/CoefficientCertificateOfNoninvariance.lean",
+      "source_sha256": "abc9945e0c917ceeca7b348c1ad38b51b84eb1f217e647138e1bfe01e4062bfa"
+    },
+    {
+      "id": "FullObstructionToTheConjecturedInheritedAction",
+      "module": "FockCounterexample.FullObstructionToTheConjecturedInheritedAction",
+      "olean_sha256": "84640e33fd24c69915fa7e4d8919f18f37d78af80d53a9a9da220b5c7c1a8f61",
+      "receipt": "evidence/FullObstructionToTheConjecturedInheritedAction-compile.json",
+      "receipt_sha256": "ec99603b48ca0d836185882e406deb38a4ff4f0affc3a564ef174e4989d8513b",
+      "source": "FockCounterexample/FullObstructionToTheConjecturedInheritedAction.lean",
+      "source_sha256": "404fa29e19a9b233472f7cc9387f1f939e3121eec8f23720b9eddfdcda6709b7"
+    },
+    {
+      "id": "ObstructionAtEveryNonzeroComplexSpecialization",
+      "module": "FockCounterexample.ObstructionAtEveryNonzeroComplexSpecialization",
+      "olean_sha256": "541326fbc5cb4154da1ff8131d969c95bea9190dd608341e5181d6016964dbe4",
+      "receipt": "evidence/ObstructionAtEveryNonzeroComplexSpecialization-compile.json",
+      "receipt_sha256": "16146c8e045515ac32d10627fdbc6a810d933f65a99df348f1cdacda2d036370",
+      "source": "FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.lean",
+      "source_sha256": "477ed31d8a4cbceb6a70acc8909bc11f0884e0e722ee7b67b364310fff2297c8"
+    },
+    {
+      "id": "ObstructionAtUnitSpecialization",
+      "module": "FockCounterexample.ObstructionAtUnitSpecialization",
+      "olean_sha256": "63a3fad8d98273cdcd786bd1f0f85173f1a126c906ff0bbc8ad32e5a7c678571",
+      "receipt": "evidence/ObstructionAtUnitSpecialization-compile.json",
+      "receipt_sha256": "a8627bfcd960cda0c9b4b8ad33f4463dc97a045e0bf1fdfe3b837ae668d7becf",
+      "source": "FockCounterexample/ObstructionAtUnitSpecialization.lean",
+      "source_sha256": "06b99cb52a3f7672890070a0a8239c84c0505d33bc4365a2b99848a61b26705b"
+    },
+    {
+      "id": "CanonicalAllSizeSurplusAndDepthIdentities",
+      "module": "FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities",
+      "olean_sha256": "6414ed5112c71154d9a2287be7f8f87c737c5675f336bd86ed6b249f99d6c36f",
+      "receipt": "evidence/CanonicalAllSizeSurplusAndDepthIdentities-compile.json",
+      "receipt_sha256": "b4e3fa62d0e22e60644ec941a574337403b54e4205e431dbcd9882b7241ebd0a",
+      "source": "FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean",
+      "source_sha256": "4b6b974a7d7fff213839cc63f431708feb2b9fb875a197b7e4469fd205b4809e"
+    },
+    {
+      "id": "YoungParabolicGaussianSampling",
+      "module": "FockCounterexample.YoungParabolicGaussianSampling",
+      "olean_sha256": "56bbabddfd028abe99c422dadd9afd6a151b99f7d277fe671a5aa5a1696af4c3",
+      "receipt": "evidence/YoungParabolicGaussianSampling-compile.json",
+      "receipt_sha256": "49562b54ff77fecef2e89857a1adc4efce8c4a925a98507f27c8b50013631fe6",
+      "source": "FockCounterexample/YoungParabolicGaussianSampling.lean",
+      "source_sha256": "0fd58e5041e0d584ccfc01aeb904024562ba7d22ca9b3508192220582131ec50"
+    },
+    {
+      "id": "CanonicalPaidPostorderConfigurationSampling",
+      "module": "FockCounterexample.CanonicalPaidPostorderConfigurationSampling",
+      "olean_sha256": "09f32ee49ea87d532ca6110f32f974638b951213eccf857762ee286619cdf90b",
+      "receipt": "evidence/CanonicalPaidPostorderConfigurationSampling-compile.json",
+      "receipt_sha256": "856b25f24ac65a9adbaac574d3f2b4fdac932284d673410bde88aa71803aa96c",
+      "source": "FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean",
+      "source_sha256": "9ed54a426c176fc1e1eb021cb8ddd09413031cb76fa4f4d0f1d385a9eea1acdf"
+    },
+    {
+      "id": "CanonicalAllSizeFockShiftIdentities",
+      "module": "FockCounterexample.CanonicalAllSizeFockShiftIdentities",
+      "olean_sha256": "3de83bd512c134aac9cf13562ca5b0c1af89cdddbab8665d8b3ef8983b7120fa",
+      "receipt": "evidence/CanonicalAllSizeFockShiftIdentities-compile.json",
+      "receipt_sha256": "7ee50629a9689730aa54a1268ec1091ee6d11f6f622679de0ad3ee04cde04fcf",
+      "source": "FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean",
+      "source_sha256": "4d585a3eb119f9bc0224e858be9730ca31a0e1b0b5a8d0420c6ff866bb88096c"
+    },
+    {
+      "id": "OriginalAllSizeInheritedTemperleyLiebConjectureRefutation",
+      "module": "FockCounterexample.OriginalAllSizeInheritedTemperleyLiebConjectureRefutation",
+      "olean_sha256": "622615c4bded6c68688301fc70fa09933b9fec1628efcc4cf70c0110aaffc1cf",
+      "receipt": "evidence/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation-compile.json",
+      "receipt_sha256": "8149fcb16b0726ebf3de2dd6358f1aa7942b26f09c4a3ee4a813f7b61da32534",
+      "source": "FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean",
+      "source_sha256": "d86a4edce8772a1ca31c54c850fb30e2166787c247c649e6f320ca9914eee908"
+    }
+  ],
+  "owners": [
+    {
+      "archive": "evidence/owner-reuse/compiled-closure.tar.gz",
+      "archive_sha256": "152fdee22b83f55411d9a4263fd37bbdfd8b3a5bcc1c42945859e6b4e0446077",
+      "checksum_file": "evidence/owner-reuse/compiled-closure.sha256",
+      "checksum_sha256": "124b169a0424eb51ef29a97be55807e8caebc9d87e04e9043d78bc05bdc5971a",
+      "entries": {
+        ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.ilean": {
+          "sha256": "1cecff2b3e9507621aa05779c8e887f42469c4ad630ffcd05aa76b2ab7a8e831",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.olean": {
+          "sha256": "54bf98c71aa4057d571b4ef84a366595557e4c79e6cbee81188c517c727efa2a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Associator.ilean": {
+          "sha256": "eb65ddfe4b40a0ae4eaf48f91e37354df202be1f5ef8a04084eaaa6387a4bdb3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Associator.olean": {
+          "sha256": "f555ebaf6489d36cc5af839bd4de463303c300b81f23129a279ab494ef4cc586",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Biset.ilean": {
+          "sha256": "987c2d303df26f7970b33c10d19b8ab6445aec4c15bd84f20d6612a993281c94",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Biset.olean": {
+          "sha256": "b67dae267e2b408f732b588f897b196d95af6794260eca2917f4a9f9ae2f583f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Diagram.ilean": {
+          "sha256": "7e752fcf49aedfe87891ea768ee1f8a369601308c0aa8bc7f2c3b1c65948be03",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Diagram.olean": {
+          "sha256": "47224a5b8953c46572123d150e94dc84a458eddeb93e70f813b7d5e5162e87ec",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Dot.ilean": {
+          "sha256": "c4e0218b984095b7f93f5036a64cc60864c55e74606cf7ac047f296482c3ac82",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Dot.olean": {
+          "sha256": "92803853248d9da687837698cdd85c7528b2a5bf7d1b3f5dcd4d4619928bef6b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Embedding.ilean": {
+          "sha256": "a48bdbfb0b7e4654d557398ab2d9b01d474c10bc3df4c69ce78c2cffebc95461",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Embedding.olean": {
+          "sha256": "823cca1321a38370613bba2678e0fea17dc57b12f42cfe5f472c6fdd402a71a1",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Generators.ilean": {
+          "sha256": "283ccf0a340257b5f95c56efb2c349ca4db729f04aa97e0a336c56bcdff9e9ff",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Generators.olean": {
+          "sha256": "2a5b6a66f847e107ae2f5e66728d7d5a78e755f44ece90d8fc4a4b6013557f29",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Identities.ilean": {
+          "sha256": "0534f25365b8c3709bb6b51d35279b59c0a9bf3e5b130f508c86f31f6de279ec",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Identities.olean": {
+          "sha256": "f657dde72a1f015c793b4a415d4c4eede70acde94179f1b5982eb6b6ea47689a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Linear.ilean": {
+          "sha256": "37672db33b7a371dc57152b8c449221d18fbc823cab4e807b11ddd722e97d2f9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Linear.olean": {
+          "sha256": "8417fc43954595ac131e0fc55b41345c2806540fe6a70271ab4d1d96793f3d3d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/LinearDots.ilean": {
+          "sha256": "5d7320d88f8be70a9c0e6b0c2aff44413b3f04cbb8e12de3f868c3bacd5cc7a4",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/LinearDots.olean": {
+          "sha256": "f8cb3816045db3d9f059138441ac8b7f583f220a15f4e4f22359a9037d68bd56",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Mixed.ilean": {
+          "sha256": "0cc2ce9f114ab1173ce8e5c310686701ac2161cdf588d087799f213b98bb0199",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Mixed.olean": {
+          "sha256": "ba34bf713ccd3febc584ecd8b3b2dad7a22a2732219c2455943de1d4e6800816",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Trace.ilean": {
+          "sha256": "e84d2d171ae9de4835bab64286072bccb5ecf4c006a84b818972827caffe9fcc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Trace.olean": {
+          "sha256": "78513adc24ca13102f087a63fc48086c994c58417186d8072cbee33fbeede69a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Transfer.ilean": {
+          "sha256": "a5efb9472ff917a069e74c879143c4a2430756abd498be625b41d791ced1915b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Transfer.olean": {
+          "sha256": "fbfb7053b656c4d6305d9ded79528e9313b9d802de89932fc43c8c5b3b3feca0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.olean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Unitors.ilean": {
+          "sha256": "74b7557d9c9105dc4eb85ac9dbac200f2841bb58c8e9d0cd45c3c170ecf9dd31",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.ilean"
+        },
+        ".lake/build/lib/lean/MackeyDiagrams/Unitors.olean": {
+          "sha256": "9294229973e500503f383c892e0b9f5f787f54d559e0569c13dc0512b3f1425e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.olean"
+        }
+      },
+      "folder": "owner-reuse",
+      "manifest_sha256": "e9bc85c6077085612a4945060c40b434fbbd81db905776e2401f1301b7e83440",
+      "modules": {
+        "MackeyDiagrams.AlgebraDot": "vendor/mackey-core/MackeyDiagrams/AlgebraDot.lean",
+        "MackeyDiagrams.Associator": "vendor/mackey-core/MackeyDiagrams/Associator.lean",
+        "MackeyDiagrams.Biset": "vendor/mackey-core/MackeyDiagrams/Biset.lean",
+        "MackeyDiagrams.Diagram": "vendor/mackey-core/MackeyDiagrams/Diagram.lean",
+        "MackeyDiagrams.Dot": "vendor/mackey-core/MackeyDiagrams/Dot.lean",
+        "MackeyDiagrams.Embedding": "vendor/mackey-core/MackeyDiagrams/Embedding.lean",
+        "MackeyDiagrams.Generators": "vendor/mackey-core/MackeyDiagrams/Generators.lean",
+        "MackeyDiagrams.Identities": "vendor/mackey-core/MackeyDiagrams/Identities.lean",
+        "MackeyDiagrams.Linear": "vendor/mackey-core/MackeyDiagrams/Linear.lean",
+        "MackeyDiagrams.LinearDots": "vendor/mackey-core/MackeyDiagrams/LinearDots.lean",
+        "MackeyDiagrams.Mixed": "vendor/mackey-core/MackeyDiagrams/Mixed.lean",
+        "MackeyDiagrams.Trace": "vendor/mackey-core/MackeyDiagrams/Trace.lean",
+        "MackeyDiagrams.Transfer": "vendor/mackey-core/MackeyDiagrams/Transfer.lean",
+        "MackeyDiagrams.Unitors": "vendor/mackey-core/MackeyDiagrams/Unitors.lean"
+      }
+    },
+    {
+      "archive": "evidence/owner-tableau-reuse/compiled-closure.tar.gz",
+      "archive_sha256": "4d200c6e477d3e863edb08894cb4030a00ca5d8d500bad22117a7f70fb65df73",
+      "checksum_file": "evidence/owner-tableau-reuse/compiled-closure.tar.gz.sha256",
+      "checksum_sha256": "1065cbc61793a5c92c7d4838022c3206d45eccddd38b44ec5666e24f54067ba0",
+      "entries": {
+        "MackeyDiagrams.ilean": {
+          "sha256": "f1204cb1d1b7da5300db34886a136bdc82789061017f16f13ebfe0b329413009",
+          "target": ".lake/build/lib/lean/MackeyDiagrams.ilean"
+        },
+        "MackeyDiagrams.ilean.hash": {
+          "sha256": "c4cd984e91bd4c866536430edec90fb1ce3976beeca42c9f99abd9b68753df6a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams.ilean.hash"
+        },
+        "MackeyDiagrams.olean": {
+          "sha256": "c7ef7381d23b594b4610f69c0abf46bf9be4a2a04b7e8e945398a3b979716c2c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams.olean"
+        },
+        "MackeyDiagrams.olean.hash": {
+          "sha256": "daaa71907a5b4c0bc533c9769c819412dd41c29ddca693eaa1f295f01af9108f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams.olean.hash"
+        },
+        "MackeyDiagrams.trace": {
+          "sha256": "0f4da72b91cca74b785baf7b0ef099c59ac02e91c3f100535648abc6aa0c2b7a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams.trace"
+        },
+        "MackeyDiagrams/AlgebraDot.ilean": {
+          "sha256": "1cecff2b3e9507621aa05779c8e887f42469c4ad630ffcd05aa76b2ab7a8e831",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.ilean"
+        },
+        "MackeyDiagrams/AlgebraDot.ilean.hash": {
+          "sha256": "ca2a5122ac316a42f612473fe380878d6929b4b7c135b3101294415ebc65e381",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.ilean.hash"
+        },
+        "MackeyDiagrams/AlgebraDot.olean": {
+          "sha256": "54bf98c71aa4057d571b4ef84a366595557e4c79e6cbee81188c517c727efa2a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.olean"
+        },
+        "MackeyDiagrams/AlgebraDot.olean.hash": {
+          "sha256": "71f965e112f87e91adc2c491c1b4afcee2163953cbc5fefc53dba7be2786497f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.olean.hash"
+        },
+        "MackeyDiagrams/AlgebraDot.trace": {
+          "sha256": "3747ee20ac07390ce8da506d984583f4a325f433001164b678bf8d0a025ce683",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/AlgebraDot.trace"
+        },
+        "MackeyDiagrams/Associator.ilean": {
+          "sha256": "eb65ddfe4b40a0ae4eaf48f91e37354df202be1f5ef8a04084eaaa6387a4bdb3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.ilean"
+        },
+        "MackeyDiagrams/Associator.ilean.hash": {
+          "sha256": "b89b74941e6386f4d989121786faaec3f39d3ddb281b98640b2fc3fa8e94c7e6",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.ilean.hash"
+        },
+        "MackeyDiagrams/Associator.olean": {
+          "sha256": "f555ebaf6489d36cc5af839bd4de463303c300b81f23129a279ab494ef4cc586",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.olean"
+        },
+        "MackeyDiagrams/Associator.olean.hash": {
+          "sha256": "e790454e12ffcdcad48b4c3e1faae035114fd2549955c3fd8dad0e39bd196fd4",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.olean.hash"
+        },
+        "MackeyDiagrams/Associator.trace": {
+          "sha256": "21d1c818cc66eb35fab64b468a11cbfe57b982e2a37cac57f7d9ad0f730eb835",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Associator.trace"
+        },
+        "MackeyDiagrams/Balanced.ilean": {
+          "sha256": "ce4ec157cc92cb71ca2f32ec0320dec12670c435ba4b2133130dfb3597526a36",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Balanced.ilean"
+        },
+        "MackeyDiagrams/Balanced.ilean.hash": {
+          "sha256": "b3f431226a912a810fd7bc4f9466235253b03c931702be655aa2a330fda21fdf",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Balanced.ilean.hash"
+        },
+        "MackeyDiagrams/Balanced.olean": {
+          "sha256": "5cbf1117080861e26c4fef869cf8cbfdb8a99881d208c36d9d5ddad9684bad77",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Balanced.olean"
+        },
+        "MackeyDiagrams/Balanced.olean.hash": {
+          "sha256": "9a1c34e42bfebb2232f5fe03214daba10ee4645c62bdbcd25eeffb91f68868fa",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Balanced.olean.hash"
+        },
+        "MackeyDiagrams/Balanced.trace": {
+          "sha256": "90f31d9193123bbc13429fda624fa9f2707f07f97a571a13cd8f173b77d4219d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Balanced.trace"
+        },
+        "MackeyDiagrams/BentVertices.ilean": {
+          "sha256": "bc9a1b06e3d717bbf219aeecc34d13a7722e4f05a4de501b9b760fe100cd33c9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BentVertices.ilean"
+        },
+        "MackeyDiagrams/BentVertices.ilean.hash": {
+          "sha256": "786027f2e1247bb8959b87992925a0eb08663cc8b4b1b259f73a014fbbaa75ba",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BentVertices.ilean.hash"
+        },
+        "MackeyDiagrams/BentVertices.olean": {
+          "sha256": "5fafefd960b55782530092189face67aa59dce601225e260417b796e707e970a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BentVertices.olean"
+        },
+        "MackeyDiagrams/BentVertices.olean.hash": {
+          "sha256": "e764c0badb7ae567360f6f83e55044bab6b9842d2ea76f178a5b8d9a2eb3ac5e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BentVertices.olean.hash"
+        },
+        "MackeyDiagrams/BentVertices.trace": {
+          "sha256": "99fe58174bef430bcf00553727289765afa32a2be4b64a1adb89eec574a9632f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BentVertices.trace"
+        },
+        "MackeyDiagrams/Biset.ilean": {
+          "sha256": "987c2d303df26f7970b33c10d19b8ab6445aec4c15bd84f20d6612a993281c94",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.ilean"
+        },
+        "MackeyDiagrams/Biset.ilean.hash": {
+          "sha256": "79d9f450467029773043ac96d7dc6f2173829f3587bffbc07c11d28550efbe87",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.ilean.hash"
+        },
+        "MackeyDiagrams/Biset.olean": {
+          "sha256": "b67dae267e2b408f732b588f897b196d95af6794260eca2917f4a9f9ae2f583f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.olean"
+        },
+        "MackeyDiagrams/Biset.olean.hash": {
+          "sha256": "b5995d3e01f82ebcf9b1dbc19108c8c50f46554a1878ff10a64743766b61749f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.olean.hash"
+        },
+        "MackeyDiagrams/Biset.trace": {
+          "sha256": "6b59bf00b5c9b8b0a747a0b3a99909e65c0bd871f356fc86b4607357cd45080d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Biset.trace"
+        },
+        "MackeyDiagrams/BlockAlgebra.ilean": {
+          "sha256": "c57f48bf6ba3e6bed4724830207cf19897d39e84b5770ae1d439d0567feb0872",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BlockAlgebra.ilean"
+        },
+        "MackeyDiagrams/BlockAlgebra.ilean.hash": {
+          "sha256": "1e614c3db51e49ab3e8bf8695cfedca2e139197fd7822538bf40100657c5a2cc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BlockAlgebra.ilean.hash"
+        },
+        "MackeyDiagrams/BlockAlgebra.olean": {
+          "sha256": "649f57e0a77d2502d5fb9a4e84b5c89f2328382d44b8052e423e68c7f8ec903d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BlockAlgebra.olean"
+        },
+        "MackeyDiagrams/BlockAlgebra.olean.hash": {
+          "sha256": "c7ca437a170162ba4f4bdc3a365aab85254d6b1e927058b9d5909236a53929c2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BlockAlgebra.olean.hash"
+        },
+        "MackeyDiagrams/BlockAlgebra.trace": {
+          "sha256": "9cafa12bfa88d77d56174a06d61b4c516a845782b0d881ce3bc5fbfeb5ae660c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BlockAlgebra.trace"
+        },
+        "MackeyDiagrams/Boundary.ilean": {
+          "sha256": "d034dc86849726ae69b44707ebc52a49144564e0cb1df004c6441caf2b44b47c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Boundary.ilean"
+        },
+        "MackeyDiagrams/Boundary.ilean.hash": {
+          "sha256": "207cb0db5f6f88cfe7ec592633136d7926e833e36de001c72dfeadd0be2a0a9a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Boundary.ilean.hash"
+        },
+        "MackeyDiagrams/Boundary.olean": {
+          "sha256": "9a684e92bedf13b8db727f1e3f74d11ae03542dbe6ab4e09e093b3204954502b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Boundary.olean"
+        },
+        "MackeyDiagrams/Boundary.olean.hash": {
+          "sha256": "71eb248a5abb88a4430b308f813cd0e12d4c7ea5aa3b64ebf9144936a9650a3d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Boundary.olean.hash"
+        },
+        "MackeyDiagrams/Boundary.trace": {
+          "sha256": "e66d2b9f5fe30095132920281efbd890baa59bee81966209c5ebf6a991b00ff2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Boundary.trace"
+        },
+        "MackeyDiagrams/BoundaryEvaluation.ilean": {
+          "sha256": "d2f1c99d5f6933a6b18f9885ac58af60f7e33094ba28d07345eea3c59b5589b8",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BoundaryEvaluation.ilean"
+        },
+        "MackeyDiagrams/BoundaryEvaluation.ilean.hash": {
+          "sha256": "9a2099b551285a924406d07c24b9a39bce5ff63fd2c0610d570a307636e6449f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BoundaryEvaluation.ilean.hash"
+        },
+        "MackeyDiagrams/BoundaryEvaluation.olean": {
+          "sha256": "1335e2d7894b8379b3078ba6a9d382df247c19d687b4976246cf9e47319a61e2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BoundaryEvaluation.olean"
+        },
+        "MackeyDiagrams/BoundaryEvaluation.olean.hash": {
+          "sha256": "b9ef725752f015a72fb6b0acbf41b7462ab8aa8b4e58b27312ca19202f57d20e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BoundaryEvaluation.olean.hash"
+        },
+        "MackeyDiagrams/BoundaryEvaluation.trace": {
+          "sha256": "42b63003cd79e47fe7a4bfac1fb5798d898f344995fd604a13b428ac95da1e87",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/BoundaryEvaluation.trace"
+        },
+        "MackeyDiagrams/CupCapIdentities.ilean": {
+          "sha256": "5160cc0de19437d03dcea0d72face52e0f0e3041b6cf125a239737a4cc0c9b1f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/CupCapIdentities.ilean"
+        },
+        "MackeyDiagrams/CupCapIdentities.ilean.hash": {
+          "sha256": "e51c05378ad147c27e047b6fac45e409721544378187d33034e9516a07ed30cb",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/CupCapIdentities.ilean.hash"
+        },
+        "MackeyDiagrams/CupCapIdentities.olean": {
+          "sha256": "ba03c60654c19563673c4f272085d90763a744173cd88cea743f81a98bf97bba",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/CupCapIdentities.olean"
+        },
+        "MackeyDiagrams/CupCapIdentities.olean.hash": {
+          "sha256": "e8a3549d779b9a9f8299cf8f8506d4af3e418ee97a684e57b7c6271fbee65c17",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/CupCapIdentities.olean.hash"
+        },
+        "MackeyDiagrams/CupCapIdentities.trace": {
+          "sha256": "8cb205e78d29cd91d484f358ddf452473696701ec9b80cf6390461d75d50a65a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/CupCapIdentities.trace"
+        },
+        "MackeyDiagrams/Diagram.ilean": {
+          "sha256": "7e752fcf49aedfe87891ea768ee1f8a369601308c0aa8bc7f2c3b1c65948be03",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.ilean"
+        },
+        "MackeyDiagrams/Diagram.ilean.hash": {
+          "sha256": "8eb2fe2a0adfbd58d10e027e34f641b3aa8c2d2206cb803d4d44a109342e5d5c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.ilean.hash"
+        },
+        "MackeyDiagrams/Diagram.olean": {
+          "sha256": "47224a5b8953c46572123d150e94dc84a458eddeb93e70f813b7d5e5162e87ec",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.olean"
+        },
+        "MackeyDiagrams/Diagram.olean.hash": {
+          "sha256": "ff8800c50727e86acc0ff8fa0acf5d281d1529df6dfaf2abd92a7914fbfc9e43",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.olean.hash"
+        },
+        "MackeyDiagrams/Diagram.trace": {
+          "sha256": "2b104e864666e93231b0d5c51e53f72b18aaad291020a0e5531e648bd84bc850",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Diagram.trace"
+        },
+        "MackeyDiagrams/DiagramAlgebra.ilean": {
+          "sha256": "d503f78fde7db3578fac3b5eacc9c647fd375ee663c50d87dc5b0a985ae9d1b0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramAlgebra.ilean"
+        },
+        "MackeyDiagrams/DiagramAlgebra.ilean.hash": {
+          "sha256": "770b982f6856d174b4f96bf4423b6262869b327cab956551ad876a3d99275de3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramAlgebra.ilean.hash"
+        },
+        "MackeyDiagrams/DiagramAlgebra.olean": {
+          "sha256": "084969f204c9a3d36e7db74a5bbfb099aeebb3651a49c815f4807a2f8e7b183f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramAlgebra.olean"
+        },
+        "MackeyDiagrams/DiagramAlgebra.olean.hash": {
+          "sha256": "6a36e90217a3982b72efc9ce5a3dca2d2df507684307478b4589f29ddb373fdc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramAlgebra.olean.hash"
+        },
+        "MackeyDiagrams/DiagramAlgebra.trace": {
+          "sha256": "af55b93900b79f5e3a73638cdd918df3e9c130a9985b800080f0bcc5a9e21ae0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramAlgebra.trace"
+        },
+        "MackeyDiagrams/DiagramComposition.ilean": {
+          "sha256": "74e8f7a70e1eef61ea867c6593981f747542bf7584e29de7e57cbf802ab672b5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramComposition.ilean"
+        },
+        "MackeyDiagrams/DiagramComposition.ilean.hash": {
+          "sha256": "24d8a728cfb345d10a8dc3d91eda85afa857aba8881cb73e8ae04e0cb4c721f6",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramComposition.ilean.hash"
+        },
+        "MackeyDiagrams/DiagramComposition.olean": {
+          "sha256": "5c6bcf1ae38a4452ee94b8e2a64f593041ee12f9205f0ca50e85ce8efb361e80",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramComposition.olean"
+        },
+        "MackeyDiagrams/DiagramComposition.olean.hash": {
+          "sha256": "8cfa5b9c937557750e0e70a6e055a6ebbb7796a1bf5c884e9ba7a58cb7b798b7",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramComposition.olean.hash"
+        },
+        "MackeyDiagrams/DiagramComposition.trace": {
+          "sha256": "1423699c50117adb285dfe003b30ba1fc419b005ba9b232a28ed3e474241bd41",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramComposition.trace"
+        },
+        "MackeyDiagrams/DiagramVectorSpace.ilean": {
+          "sha256": "72a4ed4d1b55a8563e193c7acfd57819e46833c86536ecf37cf4c6f57b8f3c57",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramVectorSpace.ilean"
+        },
+        "MackeyDiagrams/DiagramVectorSpace.ilean.hash": {
+          "sha256": "5ce9718b43bcc9094dddc9e74a19acd99b293e4ef575aca9351fc98943cf39ef",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramVectorSpace.ilean.hash"
+        },
+        "MackeyDiagrams/DiagramVectorSpace.olean": {
+          "sha256": "af2f33c3fe87358ab1ce88c8a230a60ff27224ec8eca44ab3ef6178d274844b4",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramVectorSpace.olean"
+        },
+        "MackeyDiagrams/DiagramVectorSpace.olean.hash": {
+          "sha256": "ad8674a914ab659adb3fe42b8d1a62992a584b6334248a23f8691136e6e24a32",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramVectorSpace.olean.hash"
+        },
+        "MackeyDiagrams/DiagramVectorSpace.trace": {
+          "sha256": "b54939eeaab6d6eb38a66fbafd9b0d37dd7d302f2bf19744e6a82390e6786aba",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DiagramVectorSpace.trace"
+        },
+        "MackeyDiagrams/Dot.ilean": {
+          "sha256": "c4e0218b984095b7f93f5036a64cc60864c55e74606cf7ac047f296482c3ac82",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.ilean"
+        },
+        "MackeyDiagrams/Dot.ilean.hash": {
+          "sha256": "1fee9e8a6aa8b6403c51363791327704b14673d27dd8f93e8b71b074cdda7153",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.ilean.hash"
+        },
+        "MackeyDiagrams/Dot.olean": {
+          "sha256": "92803853248d9da687837698cdd85c7528b2a5bf7d1b3f5dcd4d4619928bef6b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.olean"
+        },
+        "MackeyDiagrams/Dot.olean.hash": {
+          "sha256": "80efce09a3febfe33d5a35e1cdfc53cb18dfdd5a8c38176e13f2ee3e0f5c4bf0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.olean.hash"
+        },
+        "MackeyDiagrams/Dot.trace": {
+          "sha256": "770315df67f184ade6ad7d7029e26465e53c49397b58999fd31c2f101c4567b2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Dot.trace"
+        },
+        "MackeyDiagrams/DotChain.ilean": {
+          "sha256": "7e0cc92192d8a96a8fceaa69414ff19afc6883c5ce6eae3ddbeadcb4dd99951c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotChain.ilean"
+        },
+        "MackeyDiagrams/DotChain.ilean.hash": {
+          "sha256": "bdac71df2d55bc1793dbc3a8db2a6764c2f5086dd48f09d5e4e4002b5e6463dd",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotChain.ilean.hash"
+        },
+        "MackeyDiagrams/DotChain.olean": {
+          "sha256": "26a7ab71d7dace6a4281e04de606b80f171582e565fc86b40bb990d1428cf7e7",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotChain.olean"
+        },
+        "MackeyDiagrams/DotChain.olean.hash": {
+          "sha256": "bfd19da89b2a0d2326c55342e85059a135e70e920bcae05a12487addb3fc1e8a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotChain.olean.hash"
+        },
+        "MackeyDiagrams/DotChain.trace": {
+          "sha256": "5351f860c3e67b8dee15c6ce3c73d7de3e6c34b4b7acc90153ab57111ede013c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotChain.trace"
+        },
+        "MackeyDiagrams/DotLabels.ilean": {
+          "sha256": "35d421b18ddf5c27276d397d33d21c7ae491c54ecbf716fdf92113b6c4097e96",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotLabels.ilean"
+        },
+        "MackeyDiagrams/DotLabels.ilean.hash": {
+          "sha256": "354c9a8f68b286ae6eba90fce06cfb1a834ac9bab0f0f6823751596d218c1ceb",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotLabels.ilean.hash"
+        },
+        "MackeyDiagrams/DotLabels.olean": {
+          "sha256": "9f962486ce22a47f2c31728767eb7dbb590cc6a561910cf0e6abd96c38520040",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotLabels.olean"
+        },
+        "MackeyDiagrams/DotLabels.olean.hash": {
+          "sha256": "d4d18fb44731fca0c27b606aebe26bd4b658054e1b5221245e5c45ffb3a5148b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotLabels.olean.hash"
+        },
+        "MackeyDiagrams/DotLabels.trace": {
+          "sha256": "1f24a597b63e4f9c931b44a18f495b6b7e4ccab3fcea0d12fd78959484b52053",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotLabels.trace"
+        },
+        "MackeyDiagrams/DotSlideObstruction.ilean": {
+          "sha256": "71d97325435a0f07e5f25b5ef9e3790a46b8867b16d0f2417445021168383426",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotSlideObstruction.ilean"
+        },
+        "MackeyDiagrams/DotSlideObstruction.ilean.hash": {
+          "sha256": "da0e74b86cbedbb07449665a5346aaa2690fb6427a2852d3559a2ba1afc58998",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotSlideObstruction.ilean.hash"
+        },
+        "MackeyDiagrams/DotSlideObstruction.olean": {
+          "sha256": "da92cbba191cff540618980c7ad4cd310d8e58fefcf496e9132545d0ecc6b2b7",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotSlideObstruction.olean"
+        },
+        "MackeyDiagrams/DotSlideObstruction.olean.hash": {
+          "sha256": "eec752c9407cb1f78c3d011869189eea1ec64036bf5fc2096ce0fbb3c15ee349",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotSlideObstruction.olean.hash"
+        },
+        "MackeyDiagrams/DotSlideObstruction.trace": {
+          "sha256": "4294a5fb6f37e7006dc16d3a8458459d1df2b1a2957726654c454b1dd7abaaa5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DotSlideObstruction.trace"
+        },
+        "MackeyDiagrams/DrawingShape.ilean": {
+          "sha256": "96ca74742823d76d555cdb81df646e781dddd10a0f757a42162a722efcef73d5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DrawingShape.ilean"
+        },
+        "MackeyDiagrams/DrawingShape.ilean.hash": {
+          "sha256": "e8a10f5f9d03fa369b7fa67a108b87dc8e531782855cf9c2d96c232e80e2fde5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DrawingShape.ilean.hash"
+        },
+        "MackeyDiagrams/DrawingShape.olean": {
+          "sha256": "37513dfd8e167af3d431ced4726282089a6c13de44933329f8d8f47c9686dc0d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DrawingShape.olean"
+        },
+        "MackeyDiagrams/DrawingShape.olean.hash": {
+          "sha256": "4ffad116b49fd69467d067544558f69a0598aacb8f4e43bafd0e12c092428a50",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DrawingShape.olean.hash"
+        },
+        "MackeyDiagrams/DrawingShape.trace": {
+          "sha256": "4e82e5ee6cb85a89d19e0b07a89aa2f63b3d6453d7a378ed9e59ba0571227375",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/DrawingShape.trace"
+        },
+        "MackeyDiagrams/Embedding.ilean": {
+          "sha256": "a48bdbfb0b7e4654d557398ab2d9b01d474c10bc3df4c69ce78c2cffebc95461",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.ilean"
+        },
+        "MackeyDiagrams/Embedding.ilean.hash": {
+          "sha256": "dbc9b5007ce28743a972025800437a0ad56288075684acde22bb7e9fbc788b2b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.ilean.hash"
+        },
+        "MackeyDiagrams/Embedding.olean": {
+          "sha256": "823cca1321a38370613bba2678e0fea17dc57b12f42cfe5f472c6fdd402a71a1",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.olean"
+        },
+        "MackeyDiagrams/Embedding.olean.hash": {
+          "sha256": "defd0d68a95cbcbb8efeda0761fd2569c5d1b9e8af9403eaad15617030f17955",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.olean.hash"
+        },
+        "MackeyDiagrams/Embedding.trace": {
+          "sha256": "cb0bad07f85e3b6ad6371a2d6a2a0cecfaff7317cc8e78adb27bad9864cd640e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Embedding.trace"
+        },
+        "MackeyDiagrams/Generators.ilean": {
+          "sha256": "283ccf0a340257b5f95c56efb2c349ca4db729f04aa97e0a336c56bcdff9e9ff",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.ilean"
+        },
+        "MackeyDiagrams/Generators.ilean.hash": {
+          "sha256": "199dec425b313a12aba7807afbf95e9faeebcdcf2b2f2cfd87a16dd65b3b8b6e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.ilean.hash"
+        },
+        "MackeyDiagrams/Generators.olean": {
+          "sha256": "2a5b6a66f847e107ae2f5e66728d7d5a78e755f44ece90d8fc4a4b6013557f29",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.olean"
+        },
+        "MackeyDiagrams/Generators.olean.hash": {
+          "sha256": "4b6cf2efd3030dca3350c9d51a9277f41446a15a59212df574f77ab00d5411ad",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.olean.hash"
+        },
+        "MackeyDiagrams/Generators.trace": {
+          "sha256": "2172d66bc02732b9c63637110393dbe610cf03ea25c0a00dfb8f56e9287c5b2f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Generators.trace"
+        },
+        "MackeyDiagrams/HorizontalComposition.ilean": {
+          "sha256": "c62726680f3bdb5f25c974518e824b594b0783018ac7de2747252505fce16c29",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/HorizontalComposition.ilean"
+        },
+        "MackeyDiagrams/HorizontalComposition.ilean.hash": {
+          "sha256": "f274227480de963c99beb7032383935d8da07b6b42b27cecf362aad3daddd952",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/HorizontalComposition.ilean.hash"
+        },
+        "MackeyDiagrams/HorizontalComposition.olean": {
+          "sha256": "6ae9108b8b360c364d39eade8108c644c6cdcd3e4085322aba3ce72aeb63f1ce",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/HorizontalComposition.olean"
+        },
+        "MackeyDiagrams/HorizontalComposition.olean.hash": {
+          "sha256": "ff695200f0f2816a9fc95eefd7cf6290caf42bd845dc08bac7abdef2eea3c6f8",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/HorizontalComposition.olean.hash"
+        },
+        "MackeyDiagrams/HorizontalComposition.trace": {
+          "sha256": "1bd54b67295e4a7c87dd49ae3de316db4d8d0577aff3ba27040693c29b5d8c7d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/HorizontalComposition.trace"
+        },
+        "MackeyDiagrams/Identities.ilean": {
+          "sha256": "0534f25365b8c3709bb6b51d35279b59c0a9bf3e5b130f508c86f31f6de279ec",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.ilean"
+        },
+        "MackeyDiagrams/Identities.ilean.hash": {
+          "sha256": "3f8782b9f63f3e0b944587f293b37c5eaaa74ee10bc8a7838a5433b744599eb0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.ilean.hash"
+        },
+        "MackeyDiagrams/Identities.olean": {
+          "sha256": "f657dde72a1f015c793b4a415d4c4eede70acde94179f1b5982eb6b6ea47689a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.olean"
+        },
+        "MackeyDiagrams/Identities.olean.hash": {
+          "sha256": "bdeb0624219e5a8bfcd4bcd93b3b902155e629690d0266b977bdf7bcc5287880",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.olean.hash"
+        },
+        "MackeyDiagrams/Identities.trace": {
+          "sha256": "f48baa128b2ccc89c29e49389679778b735766e4c84e61cb8d4f63269cfbdd0f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Identities.trace"
+        },
+        "MackeyDiagrams/IndexedDrawing.ilean": {
+          "sha256": "5d252b2f396477af3061d376731d5f5cec7fc3ed7dac00755d930e0e916ab415",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedDrawing.ilean"
+        },
+        "MackeyDiagrams/IndexedDrawing.ilean.hash": {
+          "sha256": "740eb11549020325158fa755fa5c342689df4610e34f7185ed99bd1feb473774",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedDrawing.ilean.hash"
+        },
+        "MackeyDiagrams/IndexedDrawing.olean": {
+          "sha256": "e415c24a686e3f87b3b535bb83575f494b6b6a6fe7551a8727466c5c5e1ea307",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedDrawing.olean"
+        },
+        "MackeyDiagrams/IndexedDrawing.olean.hash": {
+          "sha256": "602313897ef5afef5b04b88ceafbf63c04246c080611de9e4372f6d27c221cca",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedDrawing.olean.hash"
+        },
+        "MackeyDiagrams/IndexedDrawing.trace": {
+          "sha256": "16defb2221d0c07e78b3b0a3097e5609be92fad50c87eba8c16952b4c4fc4461",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedDrawing.trace"
+        },
+        "MackeyDiagrams/IndexedQuotient.ilean": {
+          "sha256": "10160f76c33efac11b989dcb1a49f5866c748510cb1604c1117b74310ecff4b9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedQuotient.ilean"
+        },
+        "MackeyDiagrams/IndexedQuotient.ilean.hash": {
+          "sha256": "5e1f5bcd6ea28af4601abc7da45a8d10618e63081177c01593bacf28bf0d7b36",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedQuotient.ilean.hash"
+        },
+        "MackeyDiagrams/IndexedQuotient.olean": {
+          "sha256": "de4add56ae223a8fec30bb128af63f4d661255e16658c953aaf768661bc85022",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedQuotient.olean"
+        },
+        "MackeyDiagrams/IndexedQuotient.olean.hash": {
+          "sha256": "0e48d4c08a4b3f85939b67a75dc77e8915cd319108012b2969b30aa0c09e2a7b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedQuotient.olean.hash"
+        },
+        "MackeyDiagrams/IndexedQuotient.trace": {
+          "sha256": "a6d42ad825f4ac57f439bbbbdea43868b1b5f1a48e97b5e0c1f054e058b132ad",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/IndexedQuotient.trace"
+        },
+        "MackeyDiagrams/LanguageChecks.ilean": {
+          "sha256": "e7974d336be84d0ddf733653885605cf015864eecdf6649e02e9d9166daf909a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LanguageChecks.ilean"
+        },
+        "MackeyDiagrams/LanguageChecks.ilean.hash": {
+          "sha256": "6b232c1364985e20bd7b40856dea4f719de2edd02e571057cdb630f773abaafa",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LanguageChecks.ilean.hash"
+        },
+        "MackeyDiagrams/LanguageChecks.olean": {
+          "sha256": "aa68ee83815205eb7b753f0bbcf880d0cee8b8ae86b20f4950ff91d9966a13a5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LanguageChecks.olean"
+        },
+        "MackeyDiagrams/LanguageChecks.olean.hash": {
+          "sha256": "17f26b602be190e61c5551918ea6d9467cff100acacf42f03252d27c645a53a1",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LanguageChecks.olean.hash"
+        },
+        "MackeyDiagrams/LanguageChecks.trace": {
+          "sha256": "f050df612ae00c15d98e256c12388080b807bed472aebb78cffa6a1dde7919a2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LanguageChecks.trace"
+        },
+        "MackeyDiagrams/Linear.ilean": {
+          "sha256": "37672db33b7a371dc57152b8c449221d18fbc823cab4e807b11ddd722e97d2f9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.ilean"
+        },
+        "MackeyDiagrams/Linear.ilean.hash": {
+          "sha256": "473ab678cca3c3069831a49ed9ba08c585a1265ba71b819a297bf71f88f8d4e8",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.ilean.hash"
+        },
+        "MackeyDiagrams/Linear.olean": {
+          "sha256": "8417fc43954595ac131e0fc55b41345c2806540fe6a70271ab4d1d96793f3d3d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.olean"
+        },
+        "MackeyDiagrams/Linear.olean.hash": {
+          "sha256": "ec40fbbb15e8771ad3f32007882b6c1c419be237076cc369e6ed2f26deef0a9e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.olean.hash"
+        },
+        "MackeyDiagrams/Linear.trace": {
+          "sha256": "bec241c660158c665d0b9861b3123fff701e7f9a506c339fbcf15151400c2b39",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Linear.trace"
+        },
+        "MackeyDiagrams/LinearDotComposition.ilean": {
+          "sha256": "8d92f0ccf1e940cab40ebba1ac7ec8dde990183e2ea2f296f8f6247fcc5647d5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDotComposition.ilean"
+        },
+        "MackeyDiagrams/LinearDotComposition.ilean.hash": {
+          "sha256": "31da517dfe547bf93a4bcc9fc8ebabf1fc80457e2494a289bed0c5394e4d31ee",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDotComposition.ilean.hash"
+        },
+        "MackeyDiagrams/LinearDotComposition.olean": {
+          "sha256": "8aaddedc744a1ab89828a573741ccf2c366980fa489315eddb32953dbe5af012",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDotComposition.olean"
+        },
+        "MackeyDiagrams/LinearDotComposition.olean.hash": {
+          "sha256": "b9a1a1225d1518931378656a38fc39bc28d54a46b5695114e5ba812c7aebf025",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDotComposition.olean.hash"
+        },
+        "MackeyDiagrams/LinearDotComposition.trace": {
+          "sha256": "436157113177a73dd4e1871b46fc69fab2eca2e05536973e36f0ca1fd7b655ac",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDotComposition.trace"
+        },
+        "MackeyDiagrams/LinearDots.ilean": {
+          "sha256": "5d7320d88f8be70a9c0e6b0c2aff44413b3f04cbb8e12de3f868c3bacd5cc7a4",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.ilean"
+        },
+        "MackeyDiagrams/LinearDots.ilean.hash": {
+          "sha256": "68df5bc12c7e9f715b38c8170854008e58eb65af7d0da9ed63ffceb02d286528",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.ilean.hash"
+        },
+        "MackeyDiagrams/LinearDots.olean": {
+          "sha256": "f8cb3816045db3d9f059138441ac8b7f583f220a15f4e4f22359a9037d68bd56",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.olean"
+        },
+        "MackeyDiagrams/LinearDots.olean.hash": {
+          "sha256": "53135d1c7fb1d7f924e6899c3b3862d9df2ab31cd9d3bef36487defc9d2f3283",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.olean.hash"
+        },
+        "MackeyDiagrams/LinearDots.trace": {
+          "sha256": "74ebb8c73ed6613b8223a19f305d266d0566e84de8a669fa476a92aa3c588b42",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/LinearDots.trace"
+        },
+        "MackeyDiagrams/MackeyDirectSum.ilean": {
+          "sha256": "a5cd1d8b5c2fe491c97434881511d261029eda76146eaebbe16cac20548da0d7",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyDirectSum.ilean"
+        },
+        "MackeyDiagrams/MackeyDirectSum.ilean.hash": {
+          "sha256": "73359a1e5e57db1b66c5f542d81efb0cce0fa008a05838cf457a447119e80fb0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyDirectSum.ilean.hash"
+        },
+        "MackeyDiagrams/MackeyDirectSum.olean": {
+          "sha256": "d1e6d01da5393fbc9bc49221fff087dcd5193fd74e42c66106fc92b21b9e6e7f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyDirectSum.olean"
+        },
+        "MackeyDiagrams/MackeyDirectSum.olean.hash": {
+          "sha256": "4d85cdf2768630636e21de868cc75c49eeffeb95b5b35d12d0987f901965adb2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyDirectSum.olean.hash"
+        },
+        "MackeyDiagrams/MackeyDirectSum.trace": {
+          "sha256": "0c7020d689a0e0ebc16e439c3f0877131be95317fe0b84c319b544ff975d48a5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyDirectSum.trace"
+        },
+        "MackeyDiagrams/MackeyOrthogonality.ilean": {
+          "sha256": "c5140565f805d954a2c32bb165c3096e12a8cafb1e673cd0951e11e05d8023d7",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyOrthogonality.ilean"
+        },
+        "MackeyDiagrams/MackeyOrthogonality.ilean.hash": {
+          "sha256": "e434569330411ecb1a58c512e65d86ae249d9f5d4aa149bd46753e917b7c5469",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyOrthogonality.ilean.hash"
+        },
+        "MackeyDiagrams/MackeyOrthogonality.olean": {
+          "sha256": "2a1b36bdf32abd1a132d543e50bd878b89f726a7c845999d9c21f3768c0db2f7",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyOrthogonality.olean"
+        },
+        "MackeyDiagrams/MackeyOrthogonality.olean.hash": {
+          "sha256": "083067ea2c55f9ece728f37827aae21f343c115bad915b1fbfe0194f1035bc50",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyOrthogonality.olean.hash"
+        },
+        "MackeyDiagrams/MackeyOrthogonality.trace": {
+          "sha256": "44e0dee265c7416245dc9925390d17904477ec1748df56e60a6905bfc22101c3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeyOrthogonality.trace"
+        },
+        "MackeyDiagrams/MackeySummand.ilean": {
+          "sha256": "5808f5edbcf38af8c9e577f3ea085749d76e671d98c8b3349b9e68c53b1b9651",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeySummand.ilean"
+        },
+        "MackeyDiagrams/MackeySummand.ilean.hash": {
+          "sha256": "9a1c5a6f974649f7e620cb24b176f3ecbf8e2f29bb07292838fd648b8a71723b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeySummand.ilean.hash"
+        },
+        "MackeyDiagrams/MackeySummand.olean": {
+          "sha256": "68c9b47dfb4b0a45d8c0aae132e16b5c41505b5b89894e7296636eadc99c830a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeySummand.olean"
+        },
+        "MackeyDiagrams/MackeySummand.olean.hash": {
+          "sha256": "3a7e2dac47990f0f4d7e334dd655e736df589514482edde60ccf4c17de892484",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeySummand.olean.hash"
+        },
+        "MackeyDiagrams/MackeySummand.trace": {
+          "sha256": "50b1e93ae9d24014b028231bdadc0cd18c0e1ccc2af3d92b0805204980cdc0cd",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MackeySummand.trace"
+        },
+        "MackeyDiagrams/Mixed.ilean": {
+          "sha256": "0cc2ce9f114ab1173ce8e5c310686701ac2161cdf588d087799f213b98bb0199",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.ilean"
+        },
+        "MackeyDiagrams/Mixed.ilean.hash": {
+          "sha256": "390b9aea6a44914f736e84dfb4b123430a1729084ca581f40ca8af960158d35d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.ilean.hash"
+        },
+        "MackeyDiagrams/Mixed.olean": {
+          "sha256": "ba34bf713ccd3febc584ecd8b3b2dad7a22a2732219c2455943de1d4e6800816",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.olean"
+        },
+        "MackeyDiagrams/Mixed.olean.hash": {
+          "sha256": "5e8b4ee40661fa0fbedf5941648a15dcdd81f51d97452805b79002b0a97c8866",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.olean.hash"
+        },
+        "MackeyDiagrams/Mixed.trace": {
+          "sha256": "484be9799e51f06a8faf13d043181026f53ec3b48fd5a0ecf1e3ccc736ef8b08",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Mixed.trace"
+        },
+        "MackeyDiagrams/MixedIdentities.ilean": {
+          "sha256": "bb8066fda4d7e5c286895e1041921930c4ce77e43701240a036e0f8a8c9e0a9f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedIdentities.ilean"
+        },
+        "MackeyDiagrams/MixedIdentities.ilean.hash": {
+          "sha256": "05bbc3298680685a15f69e07b5901ef2ace6c91bd94d5e36b71047616b581a41",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedIdentities.ilean.hash"
+        },
+        "MackeyDiagrams/MixedIdentities.olean": {
+          "sha256": "e1db08e735fb5541bea350ec25213eb8b4d66f82b01dad698e8fbc874edff8bc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedIdentities.olean"
+        },
+        "MackeyDiagrams/MixedIdentities.olean.hash": {
+          "sha256": "b86a5528d58e1b66cf8950a24b0cecb65efa4a2d9857daeac755b48bba68399d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedIdentities.olean.hash"
+        },
+        "MackeyDiagrams/MixedIdentities.trace": {
+          "sha256": "0b5af54967d1852dadf1045cdb28dc33852672021d9777a11fa4fb670bdf4905",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedIdentities.trace"
+        },
+        "MackeyDiagrams/MixedProjectionExpansion.ilean": {
+          "sha256": "6b6c79a1cba6063bf063702f20f997529096804e6d1648eab3b7952390ff8a4e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedProjectionExpansion.ilean"
+        },
+        "MackeyDiagrams/MixedProjectionExpansion.ilean.hash": {
+          "sha256": "15fc3083546544ef5fada7d054d16ce3e5d9dd1a2596dc7a51d06b5ca3fb9494",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedProjectionExpansion.ilean.hash"
+        },
+        "MackeyDiagrams/MixedProjectionExpansion.olean": {
+          "sha256": "950f82894cc7d4f7b49cb98ccc79eb66ad228a98202073caa20d135e67a5ea63",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedProjectionExpansion.olean"
+        },
+        "MackeyDiagrams/MixedProjectionExpansion.olean.hash": {
+          "sha256": "91cb85ca923a7208fdbf4eae5243c947619937292839da66e66f66b92dc834dd",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedProjectionExpansion.olean.hash"
+        },
+        "MackeyDiagrams/MixedProjectionExpansion.trace": {
+          "sha256": "afd789ac47aee74345001e863ba7e3295f8b1244f9f9ec600e3d0383eb5c2fae",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/MixedProjectionExpansion.trace"
+        },
+        "MackeyDiagrams/OrdinaryCupTrace.ilean": {
+          "sha256": "60de2d96335008fd19acd85b5895f58bfc3c79f1451d2d0c28823f7c715fac3c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/OrdinaryCupTrace.ilean"
+        },
+        "MackeyDiagrams/OrdinaryCupTrace.ilean.hash": {
+          "sha256": "180b40f8f6df44271b3d9357655b8ba79efe2ab532784017d616a83cff42fcb2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/OrdinaryCupTrace.ilean.hash"
+        },
+        "MackeyDiagrams/OrdinaryCupTrace.olean": {
+          "sha256": "838e41e0b231bee4281b16992b8ee080d0ecb74ba5351c821e8ab2fc0110ae11",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/OrdinaryCupTrace.olean"
+        },
+        "MackeyDiagrams/OrdinaryCupTrace.olean.hash": {
+          "sha256": "489d0706a6c07c9d918a178e17ae641f9bcc3094819f1a2da5335e2faf7b17b9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/OrdinaryCupTrace.olean.hash"
+        },
+        "MackeyDiagrams/OrdinaryCupTrace.trace": {
+          "sha256": "9a8e5fe84fbd8eff76c14498b473e78c7704716e207cd4680b3706a0645f3f83",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/OrdinaryCupTrace.trace"
+        },
+        "MackeyDiagrams/Parallel.ilean": {
+          "sha256": "a27fc994f1c7678bf37af41bf28d6ccf1607df22247e8e2d1bebf26378ab31de",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Parallel.ilean"
+        },
+        "MackeyDiagrams/Parallel.ilean.hash": {
+          "sha256": "e77da7d9862a392c32049c66f1461c2d59839bb69588713d522616e837530bea",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Parallel.ilean.hash"
+        },
+        "MackeyDiagrams/Parallel.olean": {
+          "sha256": "910fbdf9ce4d0c9a222190666df48c3ee5f79d7605d72ef96934e0afeb7c81a5",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Parallel.olean"
+        },
+        "MackeyDiagrams/Parallel.olean.hash": {
+          "sha256": "523e633436223ea3275f863c40ce22f0160314fac06d1c11e5f7e4347af2714e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Parallel.olean.hash"
+        },
+        "MackeyDiagrams/Parallel.trace": {
+          "sha256": "f24acff889ff045c878ff351621fee5c43d8f93a1632386f434ac8e180bc01d3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Parallel.trace"
+        },
+        "MackeyDiagrams/ParallelComposition.ilean": {
+          "sha256": "a9789bf8347935b9527025562a787c3261b8e4b268bb9d7c9820fcd2bcd6f115",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelComposition.ilean"
+        },
+        "MackeyDiagrams/ParallelComposition.ilean.hash": {
+          "sha256": "4836997daa3eb7f13bd7080e5fcb44866675f6b9300bc569c535ea32ea420e0e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelComposition.ilean.hash"
+        },
+        "MackeyDiagrams/ParallelComposition.olean": {
+          "sha256": "ce9501a3ab2918c1aa5a38fd633d0958aa34db2d44435d9525fc5dbe17a66e37",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelComposition.olean"
+        },
+        "MackeyDiagrams/ParallelComposition.olean.hash": {
+          "sha256": "130dd6170521aa7cc76a5d94ef49948b5118799a15119a2aa61d3b6f3faeff6f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelComposition.olean.hash"
+        },
+        "MackeyDiagrams/ParallelComposition.trace": {
+          "sha256": "4d3acf4e3b01c891ae01992737e8c2131cde8dd41420ca092b46eb0b050f9312",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelComposition.trace"
+        },
+        "MackeyDiagrams/ParallelDotChain.ilean": {
+          "sha256": "970b7774aff11ecb1eeb1166c88d14f319b3e0c5e91da43e561ebad7ef8b6fb4",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDotChain.ilean"
+        },
+        "MackeyDiagrams/ParallelDotChain.ilean.hash": {
+          "sha256": "4a900062cf64b6c3a46866d5de9f34a7899b996bd2f8e9ad63ec614786a1191f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDotChain.ilean.hash"
+        },
+        "MackeyDiagrams/ParallelDotChain.olean": {
+          "sha256": "e55fed353eb69de7b10298b23e4a67d44846266472359496bf2b0a2694fdd0c3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDotChain.olean"
+        },
+        "MackeyDiagrams/ParallelDotChain.olean.hash": {
+          "sha256": "0e18f8829d6b3a6ceeb80766a7fcc3463ea5c93185f437ebf9ce057a847e0d46",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDotChain.olean.hash"
+        },
+        "MackeyDiagrams/ParallelDotChain.trace": {
+          "sha256": "3b7999b895ab37f2808e0d9dcb27cd3aaf1bcc3d07dd46c65f626b96db70e6ad",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDotChain.trace"
+        },
+        "MackeyDiagrams/ParallelDown.ilean": {
+          "sha256": "ad2e533d452a4d37b98eee39d81ecab0583845cc4688110afcbf4e189e443801",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDown.ilean"
+        },
+        "MackeyDiagrams/ParallelDown.ilean.hash": {
+          "sha256": "c2a56978c307f70cbc772ebc52a37b3d18b8668b2e7a1be5e41ab7321857589d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDown.ilean.hash"
+        },
+        "MackeyDiagrams/ParallelDown.olean": {
+          "sha256": "4cd7b0477d0bacbe55df6386966c7338c22248dfa53f3a6be5eb478a80103937",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDown.olean"
+        },
+        "MackeyDiagrams/ParallelDown.olean.hash": {
+          "sha256": "9b1510a620fc4903858ccf8385f7b4ee39abf65768d841802cf4e87636dba29b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDown.olean.hash"
+        },
+        "MackeyDiagrams/ParallelDown.trace": {
+          "sha256": "243687213e799c7377f6e13f5c984a997ffad2afe9f9f612a2cf1c6d066194b9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelDown.trace"
+        },
+        "MackeyDiagrams/ParallelUnit.ilean": {
+          "sha256": "adb25d84ae5568253458bf32dfa4d29ef2aaad68d016481b817045b254b4dacf",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelUnit.ilean"
+        },
+        "MackeyDiagrams/ParallelUnit.ilean.hash": {
+          "sha256": "356e446d5409a15d40ae351f60128653589b8b8b501506a5a0595df4ef2aca1e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelUnit.ilean.hash"
+        },
+        "MackeyDiagrams/ParallelUnit.olean": {
+          "sha256": "ee74a7500ef9a966de20efad2bbedfc4d0a3eaa86d51668ecf13d207b75a5520",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelUnit.olean"
+        },
+        "MackeyDiagrams/ParallelUnit.olean.hash": {
+          "sha256": "4b07a648bb2ea5c0cc85b64f021328b7f018ff98b2081430aa2be9b49182aecd",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelUnit.olean.hash"
+        },
+        "MackeyDiagrams/ParallelUnit.trace": {
+          "sha256": "5b929bdefb54eaf5f453f24a6e1118c8887cbce43b3809ca8255dc0c1646e114",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ParallelUnit.trace"
+        },
+        "MackeyDiagrams/PlanarShape.ilean": {
+          "sha256": "901e9e596b6d8ef1455676223243d0ac5d2a372cdb6c6c149f868cd33d75b4ae",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PlanarShape.ilean"
+        },
+        "MackeyDiagrams/PlanarShape.ilean.hash": {
+          "sha256": "1a219d16256d4a4d52ca0e6b5edd4dd1719e6a5aaf304802f559459a7b390c88",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PlanarShape.ilean.hash"
+        },
+        "MackeyDiagrams/PlanarShape.olean": {
+          "sha256": "ba8a3a3df6d537659f788bea403d9eb428bcf264cdf24ec176e060348aad8f6a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PlanarShape.olean"
+        },
+        "MackeyDiagrams/PlanarShape.olean.hash": {
+          "sha256": "0a8b85452f532801e918440be474efc6d7b49d86a9a25241bec070fd83cf1216",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PlanarShape.olean.hash"
+        },
+        "MackeyDiagrams/PlanarShape.trace": {
+          "sha256": "c9f805c577ae6874054f023bf6637e6fd53944676e5569b26fff17501f0b1f1b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PlanarShape.trace"
+        },
+        "MackeyDiagrams/PointwiseIndexedBimodule.ilean": {
+          "sha256": "603545280d96aec67c9f2b460efe74cbd5ee3b693686d85578333438e1b2d5e3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedBimodule.ilean"
+        },
+        "MackeyDiagrams/PointwiseIndexedBimodule.ilean.hash": {
+          "sha256": "34c681d054184b9c988890cdc01448a0c8ee916ea350b43789b9ce77ed6cf957",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedBimodule.ilean.hash"
+        },
+        "MackeyDiagrams/PointwiseIndexedBimodule.olean": {
+          "sha256": "7a3d6b65e36b090ed826965cc904aaa63fbc559e7b18ef843fb746e77b74dca1",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedBimodule.olean"
+        },
+        "MackeyDiagrams/PointwiseIndexedBimodule.olean.hash": {
+          "sha256": "c32694796966c8a050db23b28df104e6278fb39a296ff851bf7827863e4b4291",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedBimodule.olean.hash"
+        },
+        "MackeyDiagrams/PointwiseIndexedBimodule.trace": {
+          "sha256": "e1da4809ad3d257e497bff6185b03d9bbd48529a93716702c235086b5a35c7bc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedBimodule.trace"
+        },
+        "MackeyDiagrams/PointwiseIndexedDrawing.ilean": {
+          "sha256": "e60d94dc11496e944ed446e039131f4c82b939778b01d37c3fead35eb30ff7bf",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedDrawing.ilean"
+        },
+        "MackeyDiagrams/PointwiseIndexedDrawing.ilean.hash": {
+          "sha256": "b5fd7ba670c2ea6367fe23974fa52c20d0aa902f6fc76945c549d6a0ed86bc06",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedDrawing.ilean.hash"
+        },
+        "MackeyDiagrams/PointwiseIndexedDrawing.olean": {
+          "sha256": "208a49d90355fc51699ad266dbcd6c6d2d66c95b90630c54537bd6c03dd1edda",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedDrawing.olean"
+        },
+        "MackeyDiagrams/PointwiseIndexedDrawing.olean.hash": {
+          "sha256": "9e3c01ffaf49ca9430ed7331040bb240790f67fb9c28b8e6edbce300aace98cd",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedDrawing.olean.hash"
+        },
+        "MackeyDiagrams/PointwiseIndexedDrawing.trace": {
+          "sha256": "378346f8668973017e7edfcee8dbf8c2190c12585c14447aa7efd36e2af2679a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/PointwiseIndexedDrawing.trace"
+        },
+        "MackeyDiagrams/ProjectionDotChain.ilean": {
+          "sha256": "b5e5548ff67afecce97a65d2e6130a57b8347a97d0f908479ec4bf1ad5b5e1a2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionDotChain.ilean"
+        },
+        "MackeyDiagrams/ProjectionDotChain.ilean.hash": {
+          "sha256": "b2737df32d15c3fb613ffff5bb9b6d96194717897c26120fda8b5fc107d09ec9",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionDotChain.ilean.hash"
+        },
+        "MackeyDiagrams/ProjectionDotChain.olean": {
+          "sha256": "8463d0449d4575d19c266fcae7f1eda09de409d3390ca5604463f6c0c9b3c001",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionDotChain.olean"
+        },
+        "MackeyDiagrams/ProjectionDotChain.olean.hash": {
+          "sha256": "485a6b67268dbd431c12de6aa7a342bf3c4d84a0cd289237464dbdf54d41ddde",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionDotChain.olean.hash"
+        },
+        "MackeyDiagrams/ProjectionDotChain.trace": {
+          "sha256": "834a0c6b508fa278dab018b707413cc1649d9ae31e2f1066510aac41f6b1cb44",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionDotChain.trace"
+        },
+        "MackeyDiagrams/ProjectionFiber.ilean": {
+          "sha256": "641cee134986646cfdaa47cc07f99bf0c1f01162a777d7e1a26517239a5fbb6e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionFiber.ilean"
+        },
+        "MackeyDiagrams/ProjectionFiber.ilean.hash": {
+          "sha256": "b399b8007ea48b6562379eca5dd3af376feb975f51032e434f408d716a7ac053",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionFiber.ilean.hash"
+        },
+        "MackeyDiagrams/ProjectionFiber.olean": {
+          "sha256": "36c67673565a88f84adcc3c0bd22b57240823eb2731f7654a2de8a68be79472a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionFiber.olean"
+        },
+        "MackeyDiagrams/ProjectionFiber.olean.hash": {
+          "sha256": "6b148b0e168df4e5302501382d5b643fd71cd7187e2162156103fb2dd38223bf",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionFiber.olean.hash"
+        },
+        "MackeyDiagrams/ProjectionFiber.trace": {
+          "sha256": "fb57259314c2980d0714449dbbdefce7be099fe738adf3cee8cdf3ae20045d01",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ProjectionFiber.trace"
+        },
+        "MackeyDiagrams/Replacement.ilean": {
+          "sha256": "7ab641d9a87defdbd8da8438ca4094dc5e4b2df3d798e631cdb7547670b83360",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Replacement.ilean"
+        },
+        "MackeyDiagrams/Replacement.ilean.hash": {
+          "sha256": "dfec6e9022889431358e643d41f34e82300b972b0ec466aa11e8b32165931945",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Replacement.ilean.hash"
+        },
+        "MackeyDiagrams/Replacement.olean": {
+          "sha256": "466744bd5f83decc82c28f70b50a4031ab291a26b34d19198cb7c0d527f621e3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Replacement.olean"
+        },
+        "MackeyDiagrams/Replacement.olean.hash": {
+          "sha256": "dd13bdeb909d0365fb9121b79b11bee52581b033c2a61ddef6a2732e2615a399",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Replacement.olean.hash"
+        },
+        "MackeyDiagrams/Replacement.trace": {
+          "sha256": "b829eb31c36f590e9412a93e33de6a78eaebe94abba180760bcca9c865b63b55",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Replacement.trace"
+        },
+        "MackeyDiagrams/RightCurlLabels.ilean": {
+          "sha256": "c9b6f955dc204460326d8a756f1ca16d7fe0512c0ffae43fb2c83617bb5a4707",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/RightCurlLabels.ilean"
+        },
+        "MackeyDiagrams/RightCurlLabels.ilean.hash": {
+          "sha256": "42a82995df01eb1fbb56da1cf7e07ccde1fc27a7497f6d9db71e2551f96f5531",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/RightCurlLabels.ilean.hash"
+        },
+        "MackeyDiagrams/RightCurlLabels.olean": {
+          "sha256": "837c0ece0ce560bc2502234f9d1f5679b1019906a337e53797f5a2a68fa853be",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/RightCurlLabels.olean"
+        },
+        "MackeyDiagrams/RightCurlLabels.olean.hash": {
+          "sha256": "598d8f84cb0a1f1c8b339f8863db014551c5549e6ece8cd6d8a3849f3d24417d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/RightCurlLabels.olean.hash"
+        },
+        "MackeyDiagrams/RightCurlLabels.trace": {
+          "sha256": "8c30e66987b1da1faab096b239268c7b152cee492b5e7badba52f55683567460",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/RightCurlLabels.trace"
+        },
+        "MackeyDiagrams/ScopedCup.ilean": {
+          "sha256": "f951a3ee8141c36cc5e950bdb693ad2723e5dddcefc45ec65a214b8e5de69b84",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCup.ilean"
+        },
+        "MackeyDiagrams/ScopedCup.ilean.hash": {
+          "sha256": "fb6d715c8d521e45037ad3f208b37579496d3c27892d489612e42aee8292a957",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCup.ilean.hash"
+        },
+        "MackeyDiagrams/ScopedCup.olean": {
+          "sha256": "4b7f371ea2f66efc0d0e0446f2f3da7cde17dfbf785d38789705ce288cb5f231",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCup.olean"
+        },
+        "MackeyDiagrams/ScopedCup.olean.hash": {
+          "sha256": "4830ff7c37338e439d7eca9deaa179646340c2b42d90245f06d38adeb9677671",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCup.olean.hash"
+        },
+        "MackeyDiagrams/ScopedCup.trace": {
+          "sha256": "dd8ef05ae527d9c9a8a95fff29dbb31c7465ce5c192002460db540cca6f971e2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCup.trace"
+        },
+        "MackeyDiagrams/ScopedCupEquivariance.ilean": {
+          "sha256": "9b52df958fdb1cb96bbd53c13e7f578755a52b2eb262d1ca3089216e18a19d48",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupEquivariance.ilean"
+        },
+        "MackeyDiagrams/ScopedCupEquivariance.ilean.hash": {
+          "sha256": "bd58eb1ea87eb282ad309a383641495b775be100d38eb3ddca1808579e626718",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupEquivariance.ilean.hash"
+        },
+        "MackeyDiagrams/ScopedCupEquivariance.olean": {
+          "sha256": "496ee4812522913fe19a1a9988f8dfbf1821c7dbb5916973e277494d9118be07",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupEquivariance.olean"
+        },
+        "MackeyDiagrams/ScopedCupEquivariance.olean.hash": {
+          "sha256": "0b59e16c67e21dd751ea6a710bae5b02c3e2502752d2563cdd121524f9d29600",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupEquivariance.olean.hash"
+        },
+        "MackeyDiagrams/ScopedCupEquivariance.trace": {
+          "sha256": "af15b933b2cb3c75aabc07a6f62ac2b5286d35fe3b3924124b06441fd14159aa",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupEquivariance.trace"
+        },
+        "MackeyDiagrams/ScopedCupFinite.ilean": {
+          "sha256": "f8275a80fe1fdb1dc085a3fcb28142bb8e3047de33e375736b011465f80fe6ff",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupFinite.ilean"
+        },
+        "MackeyDiagrams/ScopedCupFinite.ilean.hash": {
+          "sha256": "46a63c60284e8b0c44dba7f00fb4a92ebd96088fe60386d583bcbbe08766021b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupFinite.ilean.hash"
+        },
+        "MackeyDiagrams/ScopedCupFinite.olean": {
+          "sha256": "352514ee6aab1af958d605c47c8c42f0d361c06ea048ee343286b7608d7df52f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupFinite.olean"
+        },
+        "MackeyDiagrams/ScopedCupFinite.olean.hash": {
+          "sha256": "9097c415caa09ea6577f59ecbefa118826a7077c58820ab317bc2dfc8c6a0304",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupFinite.olean.hash"
+        },
+        "MackeyDiagrams/ScopedCupFinite.trace": {
+          "sha256": "88dbb72180d588163a052ebd7295f517f3c6c2abad4775781c72b19cccecd106",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/ScopedCupFinite.trace"
+        },
+        "MackeyDiagrams/StructuralBasis.ilean": {
+          "sha256": "ea4606d41cd7a3f85873d8132c77a8a0dcbdf67a35e215e557c6ebc0cbcb4eb3",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/StructuralBasis.ilean"
+        },
+        "MackeyDiagrams/StructuralBasis.ilean.hash": {
+          "sha256": "d6c7273b3d3bcb8116bcbefcb4dbdbb90404bd2d05bbd1c59db2625d5b8321e6",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/StructuralBasis.ilean.hash"
+        },
+        "MackeyDiagrams/StructuralBasis.olean": {
+          "sha256": "b11e7d1ad1e9f7370170e376cc255301e2be19b595977d7990c1dccb775aa903",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/StructuralBasis.olean"
+        },
+        "MackeyDiagrams/StructuralBasis.olean.hash": {
+          "sha256": "f5dcd69192eeba65dda3ab7b54ed02a497adba6de020f3c97dafdc1bc14d75e2",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/StructuralBasis.olean.hash"
+        },
+        "MackeyDiagrams/StructuralBasis.trace": {
+          "sha256": "7f6e7634fa566c1e95e71729300eedb90698f3b80ae7dd5d3444596abf74eabe",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/StructuralBasis.trace"
+        },
+        "MackeyDiagrams/Trace.ilean": {
+          "sha256": "e84d2d171ae9de4835bab64286072bccb5ecf4c006a84b818972827caffe9fcc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.ilean"
+        },
+        "MackeyDiagrams/Trace.ilean.hash": {
+          "sha256": "eb4d9e1f76bb237c012834ba709d8580498a3d2b942fbadcab1c44f4bb169408",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.ilean.hash"
+        },
+        "MackeyDiagrams/Trace.olean": {
+          "sha256": "78513adc24ca13102f087a63fc48086c994c58417186d8072cbee33fbeede69a",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.olean"
+        },
+        "MackeyDiagrams/Trace.olean.hash": {
+          "sha256": "8ca09d16981572fe8eba138b3b6df4bdade09ca05ddb37070c106bebc920bfcd",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.olean.hash"
+        },
+        "MackeyDiagrams/Trace.trace": {
+          "sha256": "1004e8ec5448e62201648dc0b8d74e5e6cdd2bda02954edf6562a6bae151319f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trace.trace"
+        },
+        "MackeyDiagrams/Transfer.ilean": {
+          "sha256": "a5efb9472ff917a069e74c879143c4a2430756abd498be625b41d791ced1915b",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.ilean"
+        },
+        "MackeyDiagrams/Transfer.ilean.hash": {
+          "sha256": "d9112aa7b3cb9617b8848ab79ef2b89c66150dd06a1ad5e24743dce32cddab75",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.ilean.hash"
+        },
+        "MackeyDiagrams/Transfer.olean": {
+          "sha256": "fbfb7053b656c4d6305d9ded79528e9313b9d802de89932fc43c8c5b3b3feca0",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.olean"
+        },
+        "MackeyDiagrams/Transfer.olean.hash": {
+          "sha256": "b008a57660525a067b281bc240e15eaa5a253b1e3c404ddd56eff2407108ac5c",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.olean.hash"
+        },
+        "MackeyDiagrams/Transfer.trace": {
+          "sha256": "237526aeb77697857a3b62517852555c083a1b618eb7f009920f0933ed734230",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Transfer.trace"
+        },
+        "MackeyDiagrams/Trivalent.ilean": {
+          "sha256": "9414bf889894cd073488ec845ed5571333e7d71c3c2d1c59b5ef76cc747eb9dc",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trivalent.ilean"
+        },
+        "MackeyDiagrams/Trivalent.ilean.hash": {
+          "sha256": "ac0be26ff8b47b87bac58c9e05f5f034dc503cd2a78ee597cd97f884b3f6f34f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trivalent.ilean.hash"
+        },
+        "MackeyDiagrams/Trivalent.olean": {
+          "sha256": "64a0cfacb9f8930568e89007d9bde193c3a9ba4defdc1208017a32a4ad095c76",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trivalent.olean"
+        },
+        "MackeyDiagrams/Trivalent.olean.hash": {
+          "sha256": "1db910ba82df39fe9f4640848469bd2b28c65a887f65ba1c13ba62f68884a28d",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trivalent.olean.hash"
+        },
+        "MackeyDiagrams/Trivalent.trace": {
+          "sha256": "9558f00e798955603b0d883a2d09c38fff865cc5c279b5231c0ad3365d22a4c4",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Trivalent.trace"
+        },
+        "MackeyDiagrams/Unitors.ilean": {
+          "sha256": "74b7557d9c9105dc4eb85ac9dbac200f2841bb58c8e9d0cd45c3c170ecf9dd31",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.ilean"
+        },
+        "MackeyDiagrams/Unitors.ilean.hash": {
+          "sha256": "40a0f36dd844ae61088ad584ae96a6bc02b6a4577b358afe79f3b0b7961c439f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.ilean.hash"
+        },
+        "MackeyDiagrams/Unitors.olean": {
+          "sha256": "9294229973e500503f383c892e0b9f5f787f54d559e0569c13dc0512b3f1425e",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.olean"
+        },
+        "MackeyDiagrams/Unitors.olean.hash": {
+          "sha256": "7eb9c6fa1df0fda6330ac21e92a1dc46922ae70c04bfd527574ab75309d9ce7f",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.olean.hash"
+        },
+        "MackeyDiagrams/Unitors.trace": {
+          "sha256": "c4c1aab455485e6ff94881a70b94e8b697c7eec25b0b5bb7d8a735c0c02a9093",
+          "target": ".lake/build/lib/lean/MackeyDiagrams/Unitors.trace"
+        },
+        "Proofs/FiniteParabolicIntersectionBlocks.ilean": {
+          "sha256": "e895f68bcd82a6bf03a737dbc85d293c7b74b652f6f7a60b1ef8af47492c6985",
+          "target": ".lake/build/lib/lean/Proofs/FiniteParabolicIntersectionBlocks.ilean"
+        },
+        "Proofs/FiniteParabolicIntersectionBlocks.ilean.hash": {
+          "sha256": "93442c227de6aba4153745150fc7bf131c8c63c530d19a695bbf5676bb621985",
+          "target": ".lake/build/lib/lean/Proofs/FiniteParabolicIntersectionBlocks.ilean.hash"
+        },
+        "Proofs/FiniteParabolicIntersectionBlocks.olean": {
+          "sha256": "36da8d3ebd99309d1544dcedc3ea3a559c1ea1fa7ba944cc0a85210e37a0b222",
+          "target": ".lake/build/lib/lean/Proofs/FiniteParabolicIntersectionBlocks.olean"
+        },
+        "Proofs/FiniteParabolicIntersectionBlocks.olean.hash": {
+          "sha256": "43d92c9ef79f8b7112ee655862aec6bb39c9d5fe2080bd7d9cbdd5cdf6c6add9",
+          "target": ".lake/build/lib/lean/Proofs/FiniteParabolicIntersectionBlocks.olean.hash"
+        },
+        "Proofs/FiniteParabolicIntersectionBlocks.trace": {
+          "sha256": "e5a06105c6712a348331f3da48d461bb9c9934f95283c6cfafe329a0284dfa9a",
+          "target": ".lake/build/lib/lean/Proofs/FiniteParabolicIntersectionBlocks.trace"
+        },
+        "Proofs/OneSidedTableauCosetRepresentatives.ilean": {
+          "sha256": "2c345c8f254f0ea60cce089343d17dd881cdf78091285d79d3e27dc8e6a93d15",
+          "target": ".lake/build/lib/lean/Proofs/OneSidedTableauCosetRepresentatives.ilean"
+        },
+        "Proofs/OneSidedTableauCosetRepresentatives.ilean.hash": {
+          "sha256": "90503706ddb8daad7bbc4ec4fd3e2e58f3e2253bf9ca959dd748693b08a13d33",
+          "target": ".lake/build/lib/lean/Proofs/OneSidedTableauCosetRepresentatives.ilean.hash"
+        },
+        "Proofs/OneSidedTableauCosetRepresentatives.olean": {
+          "sha256": "63e947683e11c38d971913ab69289cdfa2bfb0d4c6d1e5e595976d580e74e689",
+          "target": ".lake/build/lib/lean/Proofs/OneSidedTableauCosetRepresentatives.olean"
+        },
+        "Proofs/OneSidedTableauCosetRepresentatives.olean.hash": {
+          "sha256": "14eebd929d12ea827c0d6b1787d194aead3040bba33b50ea41debacf5053d80a",
+          "target": ".lake/build/lib/lean/Proofs/OneSidedTableauCosetRepresentatives.olean.hash"
+        },
+        "Proofs/OneSidedTableauCosetRepresentatives.trace": {
+          "sha256": "a3856ec6eda4a329f5ca718a7cb5278f788f26bf94debe6f14e1097fb5c2e885",
+          "target": ".lake/build/lib/lean/Proofs/OneSidedTableauCosetRepresentatives.trace"
+        },
+        "Proofs/ParabolicDoubleCosetRepresentatives.ilean": {
+          "sha256": "f6c89a511cdbad04c896075470cb913402f25a25bf9d2d2478942e698e30fa5d",
+          "target": ".lake/build/lib/lean/Proofs/ParabolicDoubleCosetRepresentatives.ilean"
+        },
+        "Proofs/ParabolicDoubleCosetRepresentatives.ilean.hash": {
+          "sha256": "8d8af9e4dbe3c87f69aeb0953062c8bcd1f8c42a1d0041cb30bab2b57abacf40",
+          "target": ".lake/build/lib/lean/Proofs/ParabolicDoubleCosetRepresentatives.ilean.hash"
+        },
+        "Proofs/ParabolicDoubleCosetRepresentatives.olean": {
+          "sha256": "0e3e233fe26813fe0ceb09f5f83c4b59053324c119bcafb934c399efd7e7d650",
+          "target": ".lake/build/lib/lean/Proofs/ParabolicDoubleCosetRepresentatives.olean"
+        },
+        "Proofs/ParabolicDoubleCosetRepresentatives.olean.hash": {
+          "sha256": "36490249f976e6af5dab419183bfe4109218ab5af965e407ad6f9dd81785ef2e",
+          "target": ".lake/build/lib/lean/Proofs/ParabolicDoubleCosetRepresentatives.olean.hash"
+        },
+        "Proofs/ParabolicDoubleCosetRepresentatives.trace": {
+          "sha256": "107f3a15a0b0d7ed49ef9796b98d79112bce69612725888ce67794a075d07138",
+          "target": ".lake/build/lib/lean/Proofs/ParabolicDoubleCosetRepresentatives.trace"
+        }
+      },
+      "folder": "owner-tableau-reuse",
+      "manifest_sha256": "599e93d6300c4026522883cc7ae002bbc964b9e029c519cda71e65ada0e6ada4",
+      "modules": {
+        "MackeyDiagrams": "vendor/mackey-core/MackeyDiagrams.lean",
+        "MackeyDiagrams.AlgebraDot": "vendor/mackey-core/MackeyDiagrams/AlgebraDot.lean",
+        "MackeyDiagrams.Associator": "vendor/mackey-core/MackeyDiagrams/Associator.lean",
+        "MackeyDiagrams.Balanced": "vendor/mackey-core/MackeyDiagrams/Balanced.lean",
+        "MackeyDiagrams.BentVertices": "vendor/mackey-core/MackeyDiagrams/BentVertices.lean",
+        "MackeyDiagrams.Biset": "vendor/mackey-core/MackeyDiagrams/Biset.lean",
+        "MackeyDiagrams.BlockAlgebra": "vendor/mackey-core/MackeyDiagrams/BlockAlgebra.lean",
+        "MackeyDiagrams.Boundary": "vendor/mackey-core/MackeyDiagrams/Boundary.lean",
+        "MackeyDiagrams.BoundaryEvaluation": "vendor/mackey-core/MackeyDiagrams/BoundaryEvaluation.lean",
+        "MackeyDiagrams.CupCapIdentities": "vendor/mackey-core/MackeyDiagrams/CupCapIdentities.lean",
+        "MackeyDiagrams.Diagram": "vendor/mackey-core/MackeyDiagrams/Diagram.lean",
+        "MackeyDiagrams.DiagramAlgebra": "vendor/mackey-core/MackeyDiagrams/DiagramAlgebra.lean",
+        "MackeyDiagrams.DiagramComposition": "vendor/mackey-core/MackeyDiagrams/DiagramComposition.lean",
+        "MackeyDiagrams.DiagramVectorSpace": "vendor/mackey-core/MackeyDiagrams/DiagramVectorSpace.lean",
+        "MackeyDiagrams.Dot": "vendor/mackey-core/MackeyDiagrams/Dot.lean",
+        "MackeyDiagrams.DotChain": "vendor/mackey-core/MackeyDiagrams/DotChain.lean",
+        "MackeyDiagrams.DotLabels": "vendor/mackey-core/MackeyDiagrams/DotLabels.lean",
+        "MackeyDiagrams.DotSlideObstruction": "vendor/mackey-core/MackeyDiagrams/DotSlideObstruction.lean",
+        "MackeyDiagrams.DrawingShape": "vendor/mackey-core/MackeyDiagrams/DrawingShape.lean",
+        "MackeyDiagrams.Embedding": "vendor/mackey-core/MackeyDiagrams/Embedding.lean",
+        "MackeyDiagrams.Generators": "vendor/mackey-core/MackeyDiagrams/Generators.lean",
+        "MackeyDiagrams.HorizontalComposition": "vendor/mackey-core/MackeyDiagrams/HorizontalComposition.lean",
+        "MackeyDiagrams.Identities": "vendor/mackey-core/MackeyDiagrams/Identities.lean",
+        "MackeyDiagrams.IndexedDrawing": "vendor/mackey-core/MackeyDiagrams/IndexedDrawing.lean",
+        "MackeyDiagrams.IndexedQuotient": "vendor/mackey-core/MackeyDiagrams/IndexedQuotient.lean",
+        "MackeyDiagrams.LanguageChecks": "vendor/mackey-core/MackeyDiagrams/LanguageChecks.lean",
+        "MackeyDiagrams.Linear": "vendor/mackey-core/MackeyDiagrams/Linear.lean",
+        "MackeyDiagrams.LinearDotComposition": "vendor/mackey-core/MackeyDiagrams/LinearDotComposition.lean",
+        "MackeyDiagrams.LinearDots": "vendor/mackey-core/MackeyDiagrams/LinearDots.lean",
+        "MackeyDiagrams.MackeyDirectSum": "vendor/mackey-core/MackeyDiagrams/MackeyDirectSum.lean",
+        "MackeyDiagrams.MackeyOrthogonality": "vendor/mackey-core/MackeyDiagrams/MackeyOrthogonality.lean",
+        "MackeyDiagrams.MackeySummand": "vendor/mackey-core/MackeyDiagrams/MackeySummand.lean",
+        "MackeyDiagrams.Mixed": "vendor/mackey-core/MackeyDiagrams/Mixed.lean",
+        "MackeyDiagrams.MixedIdentities": "vendor/mackey-core/MackeyDiagrams/MixedIdentities.lean",
+        "MackeyDiagrams.MixedProjectionExpansion": "vendor/mackey-core/MackeyDiagrams/MixedProjectionExpansion.lean",
+        "MackeyDiagrams.OrdinaryCupTrace": "vendor/mackey-core/MackeyDiagrams/OrdinaryCupTrace.lean",
+        "MackeyDiagrams.Parallel": "vendor/mackey-core/MackeyDiagrams/Parallel.lean",
+        "MackeyDiagrams.ParallelComposition": "vendor/mackey-core/MackeyDiagrams/ParallelComposition.lean",
+        "MackeyDiagrams.ParallelDotChain": "vendor/mackey-core/MackeyDiagrams/ParallelDotChain.lean",
+        "MackeyDiagrams.ParallelDown": "vendor/mackey-core/MackeyDiagrams/ParallelDown.lean",
+        "MackeyDiagrams.ParallelUnit": "vendor/mackey-core/MackeyDiagrams/ParallelUnit.lean",
+        "MackeyDiagrams.PlanarShape": "vendor/mackey-core/MackeyDiagrams/PlanarShape.lean",
+        "MackeyDiagrams.PointwiseIndexedBimodule": "vendor/mackey-core/MackeyDiagrams/PointwiseIndexedBimodule.lean",
+        "MackeyDiagrams.PointwiseIndexedDrawing": "vendor/mackey-core/MackeyDiagrams/PointwiseIndexedDrawing.lean",
+        "MackeyDiagrams.ProjectionDotChain": "vendor/mackey-core/MackeyDiagrams/ProjectionDotChain.lean",
+        "MackeyDiagrams.ProjectionFiber": "vendor/mackey-core/MackeyDiagrams/ProjectionFiber.lean",
+        "MackeyDiagrams.Replacement": "vendor/mackey-core/MackeyDiagrams/Replacement.lean",
+        "MackeyDiagrams.RightCurlLabels": "vendor/mackey-core/MackeyDiagrams/RightCurlLabels.lean",
+        "MackeyDiagrams.ScopedCup": "vendor/mackey-core/MackeyDiagrams/ScopedCup.lean",
+        "MackeyDiagrams.ScopedCupEquivariance": "vendor/mackey-core/MackeyDiagrams/ScopedCupEquivariance.lean",
+        "MackeyDiagrams.ScopedCupFinite": "vendor/mackey-core/MackeyDiagrams/ScopedCupFinite.lean",
+        "MackeyDiagrams.StructuralBasis": "vendor/mackey-core/MackeyDiagrams/StructuralBasis.lean",
+        "MackeyDiagrams.Trace": "vendor/mackey-core/MackeyDiagrams/Trace.lean",
+        "MackeyDiagrams.Transfer": "vendor/mackey-core/MackeyDiagrams/Transfer.lean",
+        "MackeyDiagrams.Trivalent": "vendor/mackey-core/MackeyDiagrams/Trivalent.lean",
+        "MackeyDiagrams.Unitors": "vendor/mackey-core/MackeyDiagrams/Unitors.lean",
+        "Proofs.FiniteParabolicIntersectionBlocks": "vendor/mackey-core/Proofs/FiniteParabolicIntersectionBlocks.lean",
+        "Proofs.OneSidedTableauCosetRepresentatives": "vendor/mackey-core/Proofs/OneSidedTableauCosetRepresentatives.lean",
+        "Proofs.ParabolicDoubleCosetRepresentatives": "vendor/mackey-core/Proofs/ParabolicDoubleCosetRepresentatives.lean"
+      }
+    }
+  ],
+  "pins": {
+    "lake-manifest.json": "294f91f5a2df49348009e5bc57fdc8157b206679947c23facd43ee3e36965d13",
+    "lakefile.toml": "f25286eaead08892509562353ef369391ae91f0b506f9507aef17cfc887f5cdd",
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "proof_graph_input_hash": "5ba4952d53c0f17bf562ebe8584e2e7ed96d340797ec4563729da5df54a9c207",
+  "support_source_roots": [],
+  "workflow_complete_at_snapshot": false
+}

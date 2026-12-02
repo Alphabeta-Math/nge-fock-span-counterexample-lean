@@ -3,5 +3,13 @@
   "user_selected": "Full original all-size statement-and-proof PR; continue general formalization first",
   "supersedes": "The proposed status-overrides claimed result-notice route is canceled. Drafts retained only as history, not authorized submission target.",
   "current_finite_verification": "Continue existing 17-item native workflow; preserve completed translations/proofs.",
-  "remaining_delivery": "Faithful complete original all-size Lean statement, general combinatorial construction semantics, actual source operator/TL meaning; independently review correspondence, compile complete disproof, follow upstream statement-before-proof submission gates. No special-case replacement or opaque construction predicate."
+  "remaining_delivery": "Faithful complete original all-size Lean statement, general combinatorial construction semantics, actual source operator/TL meaning; independently review correspondence, compile complete disproof, follow upstream statement-before-proof submission gates. No special-case replacement or opaque construction predicate.",
+  "batch_policy_update": {
+    "time_utc": "2026-12-02T09:50:36.583272+00:00",
+    "route": "One full [batch] PR containing the complete statement and disproof after both are checked.",
+    "authority": "Upstream tools/batch_pr.sh at b19f4939a2a43b75b6d14d27b0a2d2d1706ed818, lines8–17; tools/oma.sh submit explicitly clears a waiting prerequisite when it is in the same batch.",
+    "supersedes": "Earlier statement-first-only submission guidance applies to standalone proof PRs, not the supported same-batch exception.",
+    "limits": "Human source review and the 48-hour credit hold remain. No PR has been filed yet.",
+    "evidence": "evidence/submission/current-protocol/policy-reading.json"
+  }
 }

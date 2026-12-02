@@ -1,0 +1,25 @@
+{
+  "time_utc": "2026-12-02T09:57:35.907238+00:00",
+  "stage": "Official complete statement lint and compilation accepted; proof check still pending",
+  "statement_sha256": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+  "statement_source": "submission/StatementCandidate.lean.in",
+  "checker_revision": "b19f4939a2a43b75b6d14d27b0a2d2d1706ed818",
+  "command": [
+    "env",
+    "OMA_FC=/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/.lake/official-checker-fc",
+    "bash",
+    "tools/check.sh",
+    "statements/arxiv-2302.09354.lean",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/current-protocol/statement-verdict.json"
+  ],
+  "working_directory": "/tmp/nge-lts-submit-20261202",
+  "exit_code": 0,
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "isolated_worktree": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/.lake/official-checker-fc",
+  "reused_existing_pinned_packages": true,
+  "upstream_rebuild": false,
+  "limits": "Exactly one required sorry remains in the statement main. Its sorryAx is intentional and grants no proof credit. The disproof must separately pass the strict standard-three-axiom audit. Human source review remains required.",
+  "verdict_sha256": "87efaa712429b5cfe706d25d6f584efe11383dfc123acc6c98e3d29deae34638"
+}

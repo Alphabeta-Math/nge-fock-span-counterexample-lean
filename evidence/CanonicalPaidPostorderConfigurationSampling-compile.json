@@ -1,0 +1,34 @@
+{
+  "source_sha256": "9ed54a426c176fc1e1eb021cb8ddd09413031cb76fa4f4d0f1d385a9eea1acdf",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FockCounterexample/CanonicalPaidPostorderConfigurationSampling.olean",
+      "FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/CanonicalPaidPostorderConfigurationSampling-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'CanonicalPaidPostorderConfigurationSampling' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "8c22580520f1a468210ee113cb207339122136dbaf043b5ca2148c3dd05dacea",
+  "olean_sha256": "09f32ee49ea87d532ca6110f32f974638b951213eccf857762ee286619cdf90b"
+}

@@ -1982,7 +1982,7 @@ Files: [reviewed translation](translations/ObstructionAtUnitSpecialization.json)
 
 ## CanonicalAllSizeSurplusAndDepthIdentities: Surplus and depth identities
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -2005,21 +2005,88 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected endpoint is English v3 Appendix A, PDF p. 7, Lemma 5 (lem:surplus-depth), with the relevant notation from Definition 4. The local TeX appendix and PDF match the owner-specified SHA-256 digests. The designated literature-errors.md was accessible and records no statement defect or correction for this lemma. The owner’s AUTHORITATIVE FULL-SOURCE EXTENSION (2 December 2026), recorded for CanonicalAllSizeSurplusAndDepthIdentities in submission/full-source-extension.json, adopts the reviewed canonical paid postorder refinement and its interval-forest conventions. The supplied request provides no separate amendment ID. Lean uses zero-based points and gap columns, orients each matching edge from left to right, and defines attainment by an actual choice of one covered column per arc. The surplus and content-depth subtractions are in the integers. The type elaborated through the shared Lean compilation slot. https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=7 https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/submission/full-source-extension.json [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem CanonicalAllSizeSurplusAndDepthIdentities : ∀ n : _root_.Nat, 0 < n →
+  let Point := _root_.Fin (2 * n)
+  let Column := _root_.Fin (2 * n - 1)
+  ∀ M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph Point),
+    _root_.SimpleGraph.Subgraph.IsPerfectMatching M →
+    (∀ a b c d : Point, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧
+         _root_.SimpleGraph.Subgraph.Adj M b d)) →
+    let arcs : _root_.Finset (Point × Point) :=
+      @_root_.Finset.filter (Point × Point)
+        (fun p => p.1 < p.2 ∧ _root_.SimpleGraph.Subgraph.Adj M p.1 p.2)
+        (_root_.Classical.decPred _) _root_.Finset.univ
+    let Arc := ↥arcs
+    let interval := fun v : Arc =>
+      _root_.Finset.filter
+        (fun j : Column => v.val.1.val ≤ j.val ∧ j.val < v.val.2.val)
+        _root_.Finset.univ
+    let inside := fun w v : Arc => interval w ⊂ interval v
+    let children := fun v : Arc =>
+      @_root_.Finset.filter Arc
+        (fun w => inside w v ∧ ¬ ∃ u : Arc, inside w u ∧ inside u v)
+        (_root_.Classical.decPred _) _root_.Finset.univ
+    let direct := fun v : Arc =>
+      @_root_.Finset.filter Column
+        (fun j => ¬ ∃ w : Arc, inside w v ∧ j ∈ interval w)
+        (_root_.Classical.decPred _) (interval v)
+    let root := fun v : Arc => ¬ ∃ u : Arc, inside v u
+    let subtreeSize := fun v : Arc =>
+      _root_.Finset.card
+        (@_root_.Finset.filter Arc (fun w => interval w ⊆ interval v)
+          (_root_.Classical.decPred _) _root_.Finset.univ)
+    let valid := fun α : Arc → Column => ∀ v : Arc, α v ∈ interval v
+    let content := fun (α : Arc → Column) (j : Column) =>
+      _root_.Finset.card (_root_.Finset.filter (fun v : Arc => α v = j) _root_.Finset.univ)
+    let height := fun j : Column =>
+      _root_.Finset.card (_root_.Finset.filter (fun v : Arc => j ∈ interval v) _root_.Finset.univ)
+    let ancestorPairs :=
+      _root_.Finset.card
+        (@_root_.Finset.filter (Arc × Arc) (fun p => inside p.2 p.1)
+          (_root_.Classical.decPred _) _root_.Finset.univ)
+    let totalDepth := fun α : Arc → Column =>
+      _root_.Finset.sum (_root_.Finset.univ : _root_.Finset Arc) (fun v =>
+        _root_.Finset.card
+          (@_root_.Finset.filter Arc (fun w => inside w v ∧ α v ∈ interval w)
+            (_root_.Classical.decPred _) _root_.Finset.univ))
+    ∀ k : Column → _root_.Nat,
+      (∃ α : Arc → Column, valid α ∧ content α = k) →
+      let insideContent := fun v : Arc => _root_.Finset.sum (interval v) k
+      let surplus := fun v : Arc =>
+        _root_.Int.ofNat (insideContent v) - _root_.Int.ofNat (subtreeSize v)
+      let contentDepth :=
+        _root_.Int.ofNat (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset Column)
+          (fun j => k j * height j)) - _root_.Int.ofNat n - _root_.Int.ofNat ancestorPairs
+      (∀ v w : Arc,
+        interval v ⊆ interval w ∨ interval w ⊆ interval v ∨
+          _root_.Disjoint (interval v) (interval w)) ∧
+      (∀ v : Arc, 0 ≤ surplus v) ∧
+      (∀ v : Arc, root v → surplus v = 0) ∧
+      (∀ v : Arc, surplus v + 1 =
+        _root_.Finset.sum (children v) surplus +
+          _root_.Finset.sum (direct v) (fun j => _root_.Int.ofNat (k j))) ∧
+      (∀ α : Arc → Column, valid α → content α = k →
+        _root_.Int.ofNat (totalDepth α) = contentDepth) ∧
+      0 ≤ contentDepth ∧
+      (∀ α β : Arc → Column, valid α → content α = k → valid β → content β = k →
+        totalDepth α = totalDepth β)
 ```
 
 Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: GraphPerfectMatchingPartners, FiniteMarkFiberCardinality, FiniteMarkFiberWeightedSum (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean), [compilation evidence](evidence/CanonicalAllSizeSurplusAndDepthIdentities-compile.json).
+Files: [reviewed translation](translations/CanonicalAllSizeSurplusAndDepthIdentities.json), [proof](FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean), [compilation evidence](evidence/CanonicalAllSizeSurplusAndDepthIdentities-compile.json).
 
 ## YoungParabolicGaussianSampling: Parabolic Gaussian sampling
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -2048,21 +2115,77 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected endpoint is Lemma 6, Parabolic Gaussian sampling, in Appendix A of the accepted English v3 article, PDF p. 7, with the origin-word and two-block definitions from Definition 4 on p. 6. The published PDF matches the owner’s v3 SHA-256. The designated defect report matches the local copy. It records a denominator typo in Nge’s printed p. 88 Gaussian display. The v3 article already gives the correct polynomial identities, and the report identifies no defect in this lemma. https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=7 https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+
+The owner’s AUTHORITATIVE FULL-SOURCE EXTENSION of 2 December 2026 is recorded in native article-extension receipt article-extension-c7fb77fba81eb3b6. The supplied request gives no separate request ID. Its reviewed terminology clarification fixes the left quotient P\Sₘ with classes Pd, represented in Lean by QuotientGroup.rightRel for the blockwise set stabilizer. The finite word sum includes empty cases and zero multiplicities. Its variable is Polynomial.X over ℤ, and the Grassmannian polynomial counts partitions in a z × (y − z) rectangle by area. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/evidence/article-extension-c7fb77fba81eb3b6.json https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/english-independent-review-v3.md
+
+In the owner’s regular induction convention, the incoming subgroup is trivial and every permutation label is eligible. The grading in the statement is ordinary inversion length. The type elaborated in the shared Lean slot with the prebuilt EligibleLinearGroupDotLabel and the owner’s OneSidedTableauCosetRepresentatives, which supplies ungraded structure; this check elaborates the statement only. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/owner-tableau-reuse.md [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem YoungParabolicGaussianSampling : let q : _root_.Polynomial _root_.Int := _root_.Polynomial.X
+let invCount {m h : _root_.Nat} (word : _root_.Fin m → _root_.Fin h) : _root_.Nat :=
+  _root_.Finset.card (_root_.Finset.filter
+    (fun ij : _root_.Fin m × _root_.Fin m => ij.1 < ij.2 ∧ word ij.2 < word ij.1)
+    _root_.Finset.univ)
+let originWords (m h : _root_.Nat) (sizes : _root_.Fin h → _root_.Nat) :
+    _root_.Finset (_root_.Fin m → _root_.Fin h) :=
+  _root_.Finset.filter
+    (fun word => ∀ a : _root_.Fin h,
+      _root_.Finset.card (_root_.Finset.filter
+        (fun i : _root_.Fin m => word i = a) _root_.Finset.univ) = sizes a)
+    _root_.Finset.univ
+let multinomial (m h : _root_.Nat) (sizes : _root_.Fin h → _root_.Nat) :=
+  _root_.Finset.sum (originWords m h sizes) (fun word => q ^ invCount word)
+let gaussian (y z : _root_.Nat) :=
+  multinomial y 2 (_root_.Fin.cases z (fun _ : _root_.Fin 1 => y - z))
+let qFactorial (r : _root_.Nat) :=
+  _root_.Finset.prod (_root_.Finset.range r) (fun a =>
+    _root_.Finset.sum (_root_.Finset.range (a + 1)) (fun b => q ^ b))
+let rectangle (y z : _root_.Nat) :
+    _root_.Finset (_root_.Fin z → _root_.Fin (y - z + 1)) :=
+  _root_.Finset.filter
+    (fun rows => ∀ i j : _root_.Fin z, i ≤ j → rows j ≤ rows i)
+    _root_.Finset.univ
+(∀ (m h : _root_.Nat) (sizes : _root_.Fin h → _root_.Nat),
+  _root_.Finset.sum _root_.Finset.univ sizes = m →
+  let cumulativeSize (a : _root_.Fin h) := _root_.Finset.sum (_root_.Finset.Iic a) sizes
+  let block (a : _root_.Fin h) : _root_.Set (_root_.Fin m) :=
+    { i | _root_.Finset.sum (_root_.Finset.Iio a) sizes ≤ i.val ∧ i.val < cumulativeSize a }
+  letI : _root_.MulAction (_root_.Equiv.Perm (_root_.Fin m)) (_root_.Set (_root_.Fin m)) :=
+    _root_.Set.mulActionSet
+  let P : _root_.Subgroup (_root_.Equiv.Perm (_root_.Fin m)) :=
+    _root_.iInf (fun a => _root_.MulAction.stabilizer (_root_.Equiv.Perm (_root_.Fin m)) (block a))
+  let Word := ↥(originWords m h sizes)
+  let coset := _root_.QuotientGroup.rightRel P
+  (∃ rep : Word → _root_.Equiv.Perm (_root_.Fin m),
+    (∀ word : Word,
+      (∀ i : _root_.Fin m, rep word i ∈ block (word.val i)) ∧
+      invCount (rep word).toFun = invCount word.val ∧
+      (∀ w : _root_.Equiv.Perm (_root_.Fin m), coset (rep word) w →
+        invCount (rep word).toFun ≤ invCount w.toFun ∧
+        (invCount w.toFun = invCount (rep word).toFun → w = rep word))) ∧
+    (∀ w : _root_.Equiv.Perm (_root_.Fin m), ∃! word : Word, coset (rep word) w)) ∧
+  qFactorial m = multinomial m h sizes *
+    _root_.Finset.prod _root_.Finset.univ (fun a => qFactorial (sizes a)) ∧
+  multinomial m h sizes =
+    _root_.Finset.prod _root_.Finset.univ (fun a => gaussian (cumulativeSize a) (sizes a))) ∧
+(∀ y z : _root_.Nat, z ≤ y →
+  gaussian y z =
+    _root_.Finset.sum (rectangle y z) (fun rows =>
+      q ^ _root_.Finset.sum _root_.Finset.univ (fun i => (rows i).val)))
 ```
 
 Immediate internal dependencies: EligibleLinearGroupDotLabel.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: OwnerEligibleDot (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: OwnerEligibleDot, OwnerOneSidedTableauCosetRepresentatives (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/YoungParabolicGaussianSampling.lean), [compilation evidence](evidence/YoungParabolicGaussianSampling-compile.json).
+Files: [reviewed translation](translations/YoungParabolicGaussianSampling.json), [proof](FockCounterexample/YoungParabolicGaussianSampling.lean), [compilation evidence](evidence/YoungParabolicGaussianSampling-compile.json).
 
 ## CanonicalPaidPostorderConfigurationSampling: Configuration sampling and paid regrouping
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -2087,8 +2210,183 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The endpoint is Lemma 7, Configuration sampling and paid regrouping (lem:queue-sampling), in the accepted English v3 Appendix A, PDF p. 8, using Definition 4 and its geometric origin order in equation (9). The appendix TeX and the local and published article PDF match the specified SHA-256 digests. The designated defect report was accessible and identifies no statement defect or correction for this lemma. The printed p. 88 factorial-denominator typo concerns Nge’s Gaussian display. The article uses the finite inversion-polynomial definition. https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=8 https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+
+The owner’s AUTHORITATIVE FULL-SOURCE EXTENSION of 2 December 2026, recorded in article-extension-c7fb77fba81eb3b6, adopts the independently reviewed deterministic paid postorder batch refinement of Nge §3.6.2(7a), printed pp. 87–88. The supplied request gives no separate request ID. The translation uses original gap columns as queue colors, geometric role starts to order the origin alphabet, and endpoint span as an increasing top-to-bottom coordinate for the source row levels. The compatible boxes use full horizontal slices or empty intersections in retained rows. The local allocation equivalence uses the actual effective rows of the box. The queue recurrence takes the head for the current arc and retains the ordered tail with its original column labels. The polynomial variable is Polynomial.X over ℤ. The proposition elaborated through the shared Lean compilation slot. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/evidence/article-extension-c7fb77fba81eb3b6.json https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/canonical-batch-source-faithfulness-verdict.md [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem CanonicalPaidPostorderConfigurationSampling : ∀ n : _root_.Nat, 0 < n →
+  let Point := _root_.Fin (2 * n)
+  let Column := _root_.Fin (2 * n - 1)
+  ∀ M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph Point),
+    _root_.SimpleGraph.Subgraph.IsPerfectMatching M →
+    (∀ a b c d : Point, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧
+         _root_.SimpleGraph.Subgraph.Adj M b d)) →
+    let arcs : _root_.Finset (Point × Point) :=
+      @_root_.Finset.filter (Point × Point)
+        (fun p => p.1 < p.2 ∧ _root_.SimpleGraph.Subgraph.Adj M p.1 p.2)
+        (_root_.Classical.decPred _) _root_.Finset.univ
+    let Arc := ↥arcs
+    let interval := fun v : Arc =>
+      _root_.Finset.filter
+        (fun j : Column => v.val.1.val ≤ j.val ∧ j.val < v.val.2.val)
+        _root_.Finset.univ
+    let inside := fun w v : Arc => interval w ⊂ interval v
+    let children := fun v : Arc =>
+      @_root_.Finset.filter Arc
+        (fun w => inside w v ∧ ¬ ∃ u : Arc, inside w u ∧ inside u v)
+        (_root_.Classical.decPred _) _root_.Finset.univ
+    let direct := fun v : Arc =>
+      @_root_.Finset.filter Column
+        (fun j => ¬ ∃ w : Arc, inside w v ∧ j ∈ interval w)
+        (_root_.Classical.decPred _) (interval v)
+    let subtreeSize := fun v : Arc =>
+      _root_.Finset.card
+        (@_root_.Finset.filter Arc (fun w => interval w ⊆ interval v)
+          (_root_.Classical.decPred _) _root_.Finset.univ)
+    let valid := fun α : Arc → Column => ∀ v : Arc, α v ∈ interval v
+    let content := fun (α : Arc → Column) (j : Column) =>
+      _root_.Finset.card (_root_.Finset.filter (fun v : Arc => α v = j) _root_.Finset.univ)
+    ∀ k : Column → _root_.Nat,
+      (∃ α : Arc → Column, valid α ∧ content α = k) →
+      let Configuration := {α : Arc → Column // valid α ∧ content α = k}
+      let surplus := fun v : Arc =>
+        _root_.Int.toNat (_root_.Int.ofNat (_root_.Finset.sum (interval v) k) -
+          _root_.Int.ofNat (subtreeSize v))
+      let rowCount := fun v : Arc => surplus v + 1
+      let roleStarts := fun v : Arc =>
+        @_root_.Finset.filter Column
+          (fun j => j ∈ direct v ∨ ∃ w ∈ children v, j.val = w.val.1.val)
+          (_root_.Classical.decPred _) (interval v)
+      let Origin := fun v : Arc => _root_.Fin (_root_.Finset.card (roleStarts v))
+      let start := fun (v : Arc) (a : Origin v) =>
+        ((_root_.Finset.orderIsoOfFin (roleStarts v) rfl) a).val
+      let roleChildren := fun (v : Arc) (a : Origin v) =>
+        _root_.Finset.filter (fun w => (start v a).val = w.val.1.val) (children v)
+      let region := fun (v : Arc) (a : Origin v) =>
+        @_root_.Finset.filter Column
+          (fun j => (start v a ∈ direct v ∧ j = start v a) ∨
+            ∃ w ∈ roleChildren v a, j ∈ interval w)
+          (_root_.Classical.decPred _) (interval v)
+      let multiplicity := fun (v : Arc) (a : Origin v) =>
+        (if start v a ∈ direct v then k (start v a) else 0) +
+          _root_.Finset.sum (roleChildren v a) surplus
+      let q : _root_.Polynomial _root_.Int := _root_.Polynomial.X
+      let positions {m h : _root_.Nat} (word : _root_.Fin m → _root_.Fin h) (a : _root_.Fin h) :=
+        _root_.Finset.filter (fun i => word i = a) _root_.Finset.univ
+      let originWords (m h : _root_.Nat) (sizes : _root_.Fin h → _root_.Nat) :=
+        _root_.Finset.filter
+          (fun word : _root_.Fin m → _root_.Fin h =>
+            ∀ a : _root_.Fin h, _root_.Finset.card (positions word a) = sizes a)
+          _root_.Finset.univ
+      let invCount {m h : _root_.Nat} (word : _root_.Fin m → _root_.Fin h) :=
+        _root_.Finset.card (_root_.Finset.filter
+          (fun ij : _root_.Fin m × _root_.Fin m => ij.1 < ij.2 ∧ word ij.2 < word ij.1)
+          _root_.Finset.univ)
+      let localWords := fun v : Arc =>
+        originWords (rowCount v) (_root_.Finset.card (roleStarts v)) (multiplicity v)
+      let WordTuple := (v : Arc) → ↥(localWords v)
+      let TupleSet : _root_.Finset WordTuple := _root_.Finset.univ
+      let localWeight := fun v : Arc =>
+        _root_.Finset.sum (localWords v) (fun word => q ^ invCount word)
+      let phi :=
+        _root_.Finset.prod (_root_.Finset.univ : _root_.Finset Arc) localWeight
+      let gaussian (y z : _root_.Nat) :=
+        _root_.Finset.sum
+          (originWords y 2 (_root_.Fin.cases z (fun _ : _root_.Fin 1 => y - z)))
+          (fun word => q ^ invCount word)
+      let cumulativeSize := fun (v : Arc) (a : Origin v) =>
+        _root_.Finset.sum (_root_.Finset.Iic a) (multiplicity v)
+      let retained := fun (v r : Arc) => ¬ inside r v
+      let rowLevel := fun r : Arc =>
+        r.val.2.val - r.val.1.val
+      let effectiveRows := fun (α : Configuration) (v : Arc) =>
+        @_root_.Finset.filter Arc
+          (fun r => retained v r ∧ α.val r ∈ interval v)
+          (_root_.Classical.decPred _) _root_.Finset.univ
+      let rowRank (α : Configuration) (v r : Arc) :=
+        _root_.Finset.card (_root_.Finset.filter
+          (fun s => rowLevel s < rowLevel r) (effectiveRows α v))
+      let EffectiveRow := fun (α : Configuration) (v : Arc) => ↥(effectiveRows α v)
+      let Allocation := fun (α : Configuration) (v : Arc) =>
+        { place : EffectiveRow α v → Origin v //
+          (∀ a : Origin v, _root_.Finset.card (_root_.Finset.filter
+            (fun r : EffectiveRow α v => place r = a) _root_.Finset.univ) = multiplicity v a) ∧
+          (∀ r : EffectiveRow α v, region v (place r) ⊆ interval r.val) }
+      let QueueFamily := (v : Arc) → _root_.Fin (surplus v) → Column
+      let queueOutput (α : Configuration) (queues : QueueFamily) (v : Arc) :
+          _root_.Fin (rowCount v) → Column :=
+        _root_.Fin.cases (α.val v) (queues v)
+      let preceding := fun {m h : _root_.Nat} (word : _root_.Fin m → _root_.Fin h)
+          (i : _root_.Fin m) =>
+        _root_.Finset.card (_root_.Finset.filter (fun j => j < i) (positions word (word i)))
+      let Box := (_root_.Nat × _root_.Nat) × (Column × Column)
+      let rowInBox := fun (box : Box) (r : Arc) =>
+        box.1.1 ≤ rowLevel r ∧ rowLevel r ≤ box.1.2
+      let colInBox := fun (box : Box) (j : Column) =>
+        box.2.1 ≤ j ∧ j ≤ box.2.2
+      let boundsMarks := fun (α : Configuration) (rows : _root_.Finset Arc) (box : Box) =>
+        (∀ r ∈ rows, rowInBox box r ∧ colInBox box (α.val r)) ∧
+        (∃ r ∈ rows, rowLevel r = box.1.1) ∧
+        (∃ r ∈ rows, rowLevel r = box.1.2) ∧
+        (∃ r ∈ rows, α.val r = box.2.1) ∧
+        (∃ r ∈ rows, α.val r = box.2.2)
+      let compatible := fun (v : Arc) (box : Box) =>
+        ∀ r : Arc, retained v r → rowInBox box r →
+          (∀ j : Column, colInBox box j → j ∈ interval r) ∨
+          (∀ j : Column, colInBox box j → j ∉ interval r)
+      let compatibleMarkedBox := fun (α : Configuration) (v : Arc) (box : Box) =>
+        compatible v box ∧
+          ∃ rows : _root_.Finset Arc, (∀ r ∈ rows, retained v r) ∧ boundsMarks α rows box
+      let contained := fun (small large : Box) =>
+        large.1.1 ≤ small.1.1 ∧ small.1.2 ≤ large.1.2 ∧
+        large.2.1 ≤ small.2.1 ∧ small.2.2 ≤ large.2.2
+      (∃ sample : _root_.Equiv WordTuple Configuration,
+        ∀ words : WordTuple,
+          let α := sample words
+          ∃! queues : QueueFamily, ∀ (v : Arc) (i : _root_.Fin (rowCount v)),
+            let word := (words v).val
+            let a := word i
+            let color := queueOutput α queues v i
+            color ∈ region v a ∧
+            (start v a ∈ direct v → color = start v a) ∧
+            (∀ w ∈ roleChildren v a, ∃ j : _root_.Fin (surplus w),
+              j.val = preceding word i ∧ color = queues w j) ∧
+            (∃ r ∈ effectiveRows α v,
+              rowRank α v r = i.val ∧ color = α.val r)) ∧
+      (∀ words : WordTuple,
+        _root_.Finset.prod (_root_.Finset.univ : _root_.Finset Arc)
+          (fun v => q ^ invCount (words v).val) =
+        q ^ _root_.Finset.sum (_root_.Finset.univ : _root_.Finset Arc)
+          (fun v => invCount (words v).val)) ∧
+      (_root_.Finset.sum TupleSet
+        (fun words => q ^ _root_.Finset.sum (_root_.Finset.univ : _root_.Finset Arc)
+          (fun v => invCount (words v).val)) = phi) ∧
+      (∀ (α : Configuration) (v : Arc),
+        _root_.Finset.card (effectiveRows α v) = rowCount v ∧
+        (∃ box : Box,
+          boundsMarks α (effectiveRows α v) box ∧
+          compatibleMarkedBox α v box ∧ rowInBox box v ∧ colInBox box (α.val v) ∧
+          (∀ r : Arc, r ∈ effectiveRows α v ↔
+            retained v r ∧ rowInBox box r ∧ colInBox box (α.val r)) ∧
+          (∀ other : Box, compatibleMarkedBox α v other →
+            rowInBox other v → colInBox other (α.val v) → contained other box)) ∧
+        (∃ order : _root_.Equiv (_root_.Fin (rowCount v)) (EffectiveRow α v),
+          (∀ i, rowRank α v (order i).val = i.val) ∧
+          (∃ allocate : _root_.Equiv (↥(localWords v)) (Allocation α v),
+            ∀ (word : ↥(localWords v)) i, (allocate word).val (order i) = word.val i))) ∧
+      (∀ v : Arc,
+        (∀ j : Column, (∃ a : Origin v, j ∈ region v a) ↔ j ∈ interval v) ∧
+        (∀ (a b : Origin v) (j j' : Column), a < b →
+          j ∈ region v a → j' ∈ region v b → j < j') ∧
+        (∀ (a : Origin v) (j j' z : Column),
+          j ∈ region v a → j' ∈ region v a → j ≤ z → z ≤ j' → z ∈ region v a) ∧
+        (∀ (a : Origin v) (j : Column) (r : Arc), j ∈ region v a →
+          (retained v r ∧ j ∈ interval r ↔ r = v ∨ inside v r)) ∧
+        localWeight v =
+          _root_.Finset.prod (_root_.Finset.univ : _root_.Finset (Origin v))
+            (fun a => gaussian (cumulativeSize v a) (multiplicity v a)))
 ```
 
 Immediate internal dependencies: CanonicalAllSizeSurplusAndDepthIdentities, YoungParabolicGaussianSampling.
@@ -2097,11 +2395,11 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean), [compilation evidence](evidence/CanonicalPaidPostorderConfigurationSampling-compile.json).
+Files: [reviewed translation](translations/CanonicalPaidPostorderConfigurationSampling.json), [proof](FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean), [compilation evidence](evidence/CanonicalPaidPostorderConfigurationSampling-compile.json).
 
 ## CanonicalAllSizeFockShiftIdentities: Canonical Fock shift identities
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -2129,21 +2427,156 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. English v3 Appendix A Lemma 8, Canonical Fock shift identities, with Definition 4. The local PDF and included TeX match the accepted SHA256 hashes. The defect report records no defect in this lemma. It documents the row-index typo in Nge’s printed p. 83, already corrected in the v3 Jacobi–Trudi definition, and the grading discrepancy on printed p. 90. The owner’s 2 December 2026 full-source extension adopts the disclosed canonical paid postorder refinement and both grading modes, with the positive adjacent sign and the shifted quantum-integer sum. The Lean type uses zero-based point and node indices and labels each child origin by its left column, so the inversions count the local paid allocations in geometric order. https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=9 https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/submission/full-source-extension.json [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem CanonicalAllSizeFockShiftIdentities : show Prop from by
+  classical
+  exact
+    ∀ (K : Type*) [CommRing K] [Nontrivial K] [Algebra Complex K]
+      (t _A : Kˣ) (ε : {e : Nat // e = 1 ∨ e = 2}) (n : Nat), 0 < n →
+    let Point := Fin (2 * n)
+    let Node := Fin (2 * n - 1)
+    let Match := {c : Point → Point //
+      Function.Involutive c ∧ (∀ a, c a ≠ a) ∧
+        ∀ a b, ¬ (a < b ∧ b < c a ∧ c a < c b)}
+    let Arc := fun c : Match => {a : Point // a < c.val a}
+    let covers := fun (c : Match) (v : Arc c) (j : Node) =>
+      v.val.val ≤ j.val ∧ j.val < (c.val v.val).val
+    let below := fun (c : Match) (w v : Arc c) =>
+      v.val < w.val ∧ c.val w.val < c.val v.val
+    let children := fun (c : Match) (v : Arc c) =>
+      Finset.filter (fun w : Arc c =>
+        below c w v ∧ ¬ ∃ u : Arc c, below c w u ∧ below c u v) Finset.univ
+    let direct := fun (c : Match) (v : Arc c) (j : Node) =>
+      covers c v j ∧ ¬ ∃ w : Arc c, below c w v ∧ covers c w j
+    let content := fun (c : Match) (α : Arc c → Node) (j : Node) =>
+      (Finset.filter (fun v : Arc c => α v = j) Finset.univ).card
+    let contents := fun c : Match =>
+      (Finset.filter (fun α : Arc c → Node => ∀ v, covers c v (α v))
+        Finset.univ).image (content c)
+    let subtreeSize := fun (c : Match) (v : Arc c) =>
+      (Finset.filter (fun w : Arc c => w = v ∨ below c w v) Finset.univ).card
+    let surplus := fun (c : Match) (k : Node → Nat) (v : Arc c) =>
+      (Finset.sum (Finset.filter (covers c v) Finset.univ) k) - subtreeSize c v
+    let height := fun (c : Match) (j : Node) =>
+      (Finset.filter (fun v : Arc c => covers c v j) Finset.univ).card
+    let strictPairs := fun c : Match =>
+      (Finset.filter (fun p : Arc c × Arc c => below c p.2 p.1) Finset.univ).card
+    let depth := fun (c : Match) (k : Node → Nat) =>
+      (Finset.sum Finset.univ (fun j : Node => (k j : Int) * (height c j : Int)))
+        - (n : Int) - (strictPairs c : Int)
+    -- A child role is labeled by its left column. Unused columns have multiplicity zero.
+    let multiplicity := fun (c : Match) (k : Node → Nat) (v : Arc c) (j : Node) =>
+      (if direct c v j then k j else 0) +
+        Finset.sum ((children c v).filter (fun w => w.val.val = j.val)) (surplus c k)
+    let originWords := fun (c : Match) (k : Node → Nat) (v : Arc c) =>
+      Finset.filter (fun ω : Fin (surplus c k v + 1) → Node =>
+        ∀ j : Node, (Finset.filter (fun a => ω a = j) Finset.univ).card =
+          multiplicity c k v j) Finset.univ
+    let inv := fun (m : Nat) (ω : Fin m → Node) =>
+      (Finset.filter (fun p : Fin m × Fin m => p.1 < p.2 ∧ ω p.2 < ω p.1)
+        Finset.univ).card
+    let phi := fun (c : Match) (k : Node → Nat) (z : K) =>
+      Finset.prod Finset.univ (fun v : Arc c =>
+        Finset.sum (originWords c k v) (fun ω => z ^ inv (surplus c k v + 1) ω))
+    let tableaux := fun μ : YoungDiagram =>
+      Finset.filter (fun T : Fin μ.card ≃ ↥μ.cells =>
+        ∀ x y : ↥μ.cells,
+          ((x.val.1 = y.val.1 ∧ x.val.2 < y.val.2) ∨
+            (x.val.2 = y.val.2 ∧ x.val.1 < y.val.1)) → T.symm x < T.symm y)
+        Finset.univ
+    let maj := fun (μ : YoungDiagram) (T : Fin μ.card ≃ ↥μ.cells) =>
+      Finset.sum (Finset.filter (fun a : Fin μ.card =>
+        ∃ b : Fin μ.card, b.val = a.val + 1 ∧ (T a).val.1 < (T b).val.1)
+        Finset.univ) (fun a => a.val + 1)
+    let theta := fun (μ : YoungDiagram) (z : K) =>
+      Finset.sum (tableaux μ) (fun T => z ^ maj μ T)
+    let Creator := Node × PNat
+    let P := MvPolynomial Creator K
+    let deg := fun d : Nat =>
+      MvPolynomial.weightedHomogeneousSubmodule K (fun v : Creator => v.2.val) d
+    let h : Node → Int → P := fun j m =>
+      if hm : 0 < m.toNat then
+        MvPolynomial.X (R := K) ((j, ⟨m.toNat, hm⟩) : Creator)
+      else if m = 0 then (1 : P) else 0
+    let cShift := fun (i j : Node) (r : Nat) =>
+      if i = j then
+        Finset.sum (Finset.range (r + 1))
+          (fun a => (((t ^ (-(r : Int) + 2 * (a : Int))) : Kˣ) : K))
+      else if i.val + 1 = j.val ∨ j.val + 1 = i.val then
+        if r ≤ 1 then (1 : K) else 0
+      else if r = 0 then (1 : K) else 0
+    let Q : Node → (P →ₐ[K] Polynomial P) := fun i =>
+      MvPolynomial.aeval (R := K) (fun v : Creator =>
+        Finset.sum (Finset.range (v.2.val + 1)) (fun r =>
+          Polynomial.monomial r
+            (cShift i v.1 r • h v.1 ((v.2.val : Int) - (r : Int)))))
+    let q := fun (i : Node) (a : Nat) (f : P) =>
+      Polynomial.lcoeff P a (Q i f)
+    let qInt : Node → Int → P → P := fun i a f =>
+      if 0 ≤ a then q i a.toNat f else 0
+    let jt := fun (μ : YoungDiagram) (a b : Nat) =>
+      (μ.rowLen a : Int) - (a : Int) + (b : Int)
+    let schur : Node → YoungDiagram → P := fun j μ =>
+      Matrix.det (fun a b : Fin μ.rowLens.length => h j (jt μ a.val b.val))
+    let annihilate : Node → YoungDiagram → P → P := fun i μ f =>
+      Finset.sum (Finset.univ : Finset (Equiv.Perm (Fin μ.rowLens.length)))
+        (fun π =>
+          ((Equiv.Perm.sign π : Int) : K) •
+            (List.ofFn (fun a : Fin μ.rowLens.length => jt μ a.val (π a).val)).foldr
+              (qInt i) f)
+    let durfee := fun μ : YoungDiagram =>
+      (Finset.filter (fun a : Nat => (a, a) ∈ μ.cells)
+        (Finset.range μ.rowLens.length)).card
+    let statistic := fun μ : YoungDiagram =>
+      let r := durfee μ
+      2 * (Finset.sum (Finset.range r) (fun a => (μ.rowLen a : Int))) -
+        (μ.card : Int) - (r : Int) ^ (2 : Nat) + (r : Int)
+    let sigma := fun (i : Node) (f : P) =>
+      Finset.sum (Finset.range (n + 1)) (fun m =>
+        Finset.sum Finset.univ (fun partition : Nat.Partition m =>
+          let μ := YoungDiagram.ofPartition partition
+          let d := statistic μ
+          (↑((-1 : Kˣ) ^ d) * ↑(t ^ (-d)) : K) •
+            (schur i μ * annihilate i μ.transpose f)))
+    let vector := fun c : Match =>
+      Finset.sum (contents c) (fun k =>
+        ((((t ^ (-depth c k)) : Kˣ) : K) * phi c k ((t : K) ^ (2 : Nat))) •
+          Finset.sum Finset.univ (fun partitions : (j : Node) → Nat.Partition (k j) =>
+            Finset.prod Finset.univ (fun j : Node =>
+              let μ := YoungDiagram.ofPartition (partitions j)
+              theta μ ((t : K) ^ ε.val) • schur j μ)))
+    (∀ (i : Node) (a : Nat), ∃ L : P →ₗ[K] P, ∀ f, L f = q i a f) ∧
+    (∀ (i j : Node) (a b : Nat) (f : P), q i a (q j b f) = q j b (q i a f)) ∧
+    (∀ i : Node, q i 0 = (id : P → P)) ∧
+    (∀ (i : Node) (a : Nat), 0 < a → q i a 1 = 0) ∧
+    (∀ (i j : Node) (a m : Nat) (f : P),
+      q i a (h j (m : Int) * f) =
+        Finset.sum (Finset.range (min a m + 1)) (fun r =>
+          cShift i j r • (h j ((m : Int) - (r : Int)) * q i (a - r) f))) ∧
+    (∀ (i : Node) (a d : Nat) (f : P), f ∈ deg d →
+      q i a f ∈ (if a ≤ d then deg (d - a) else ⊥)) ∧
+    (∀ (i : Node) (μ : YoungDiagram) (d : Nat) (f : P), f ∈ deg d →
+      schur i μ * f ∈ deg (d + μ.card) ∧
+        annihilate i μ f ∈ (if μ.card ≤ d then deg (d - μ.card) else ⊥)) ∧
+    (∀ c : Match, vector c ∈ deg n) ∧
+    (∀ i : Node, ∃ L : (deg n) →ₗ[K] (deg n),
+      ∀ f : deg n, (L f : P) = sigma i (f : P))
+
 ```
 
 Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: PolynomialCreationSubstitution, AnnihilationCoefficientLinearMap, QuadraticProductCoefficient, AllSizeCreationPolynomialInduction, WeightedFockDegree, AllSizeHomogeneousMonomialInduction, AllSizeJacobiTrudiDeterminantExpansion, AllSizeYoungDiagramRowLengths, AllSizeTransposePreservesWeight, AllSizePartitionWeight, AllSizeAttainedContentFiberCount (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean), [compilation evidence](evidence/CanonicalAllSizeFockShiftIdentities-compile.json).
+Files: [reviewed translation](translations/CanonicalAllSizeFockShiftIdentities.json), [proof](FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean), [compilation evidence](evidence/CanonicalAllSizeFockShiftIdentities-compile.json).
 
 ## OriginalAllSizeInheritedTemperleyLiebConjectureRefutation: Uniform negation of the full all-size assertion
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -2186,8 +2619,151 @@ No Alphabeta Math source recorded.
 
 ### Lean statement
 
+Translation source: article. The selected article endpoint is Theorem 10 (thm:full-context-negation) in English v3 Appendix A, PDF page 10, with Definitions 4 and 9. The published PDF and local appendix match the accepted SHA-256 digests. The designated defect report is accessible and identifies no statement defect for Theorem 10. The v3 definitions already account for the reported Gaussian and shifted quantum-integer display typos, the Jacobi–Trudi row index, and both readings of the grading discrepancy. The inverse finding concerns a separate operator identity. https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=10 https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+
+The 2 December 2026 owner full-source extension, recorded as article-extension-c7fb77fba81eb3b6, adopts the canonical paid postorder convention and retains both grading modes. The uniform negative theorem quantifies over each fixed complex-algebra context and each pair of units. The owner’s separate official LeftToSolve convention uses LaurentPolynomial Complex, the formal grading unit, displayed mode 1, and one existential Jones unit outside the all-size quantifier. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/evidence/article-extension-c7fb77fba81eb3b6.json https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/lefttosolve-closed-statement-reading.md
+
+The owner’s STEP-3 EXPORT-TIMING CLARIFICATION of 2 December 2026 permits the complete explicit local-let type at Step 3 and assigns the public source functions and closed NgeOriginalConjecture export to Step 4 delivery. The request supplies no separate ID for this clarification. It is recorded in evidence/checkpoints/step3-export-timing/clarification.json, timestamped 2026-12-02T08:50:54.877069+00:00, and in the local defect report’s timing note. It changes the delivery timing only. The exact checkpoint type elaborated through the shared Lean compilation slot. Two fresh endpoint reviews remain required. [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem OriginalAllSizeInheritedTemperleyLiebConjectureRefutation : show Prop from by
+  classical
+  exact
+    ∀ (K : Type*) [_root_.CommRing K] [_root_.Nontrivial K] [_root_.Algebra _root_.Complex K],
+    let Mode := {e : _root_.Nat // e = 1 ∨ e = 2}
+    let FullInheritedTLClaim (t A : Kˣ) (mode : Mode) : Prop :=
+      let delta : K := -(((A ^ (2 : _root_.Int) : Kˣ) : K) +
+        ((A ^ (-2 : _root_.Int) : Kˣ) : K))
+      ∀ n : _root_.Nat, 1 ≤ n →
+      let Point := _root_.Fin (2 * n)
+      let Node := _root_.Fin (2 * n - 1)
+      let Match := {c : Point → Point //
+        _root_.Function.Involutive c ∧ (∀ a, c a ≠ a) ∧
+          ∀ a b, ¬ (a < b ∧ b < c a ∧ c a < c b)}
+      let Arc := fun c : Match => {a : Point // a < c.val a}
+      let covers := fun (c : Match) (v : Arc c) (j : Node) =>
+        v.val.val ≤ j.val ∧ j.val < (c.val v.val).val
+      let below := fun (c : Match) (w v : Arc c) =>
+        v.val < w.val ∧ c.val w.val < c.val v.val
+      let children := fun (c : Match) (v : Arc c) =>
+        _root_.Finset.filter (fun w : Arc c =>
+          below c w v ∧ ¬ ∃ u : Arc c, below c w u ∧ below c u v) _root_.Finset.univ
+      let direct := fun (c : Match) (v : Arc c) (j : Node) =>
+        covers c v j ∧ ¬ ∃ w : Arc c, below c w v ∧ covers c w j
+      let content := fun (c : Match) (α : Arc c → Node) (j : Node) =>
+        (_root_.Finset.filter (fun v : Arc c => α v = j) _root_.Finset.univ).card
+      let contents := fun c : Match =>
+        (_root_.Finset.filter (fun α : Arc c → Node => ∀ v, covers c v (α v))
+          _root_.Finset.univ).image (content c)
+      let subtreeSize := fun (c : Match) (v : Arc c) =>
+        (_root_.Finset.filter (fun w : Arc c => w = v ∨ below c w v) _root_.Finset.univ).card
+      let surplus := fun (c : Match) (k : Node → _root_.Nat) (v : Arc c) =>
+        (_root_.Finset.sum (_root_.Finset.filter (covers c v) _root_.Finset.univ) k) - subtreeSize c v
+      let height := fun (c : Match) (j : Node) =>
+        (_root_.Finset.filter (fun v : Arc c => covers c v j) _root_.Finset.univ).card
+      let strictPairs := fun c : Match =>
+        (_root_.Finset.filter (fun p : Arc c × Arc c => below c p.2 p.1) _root_.Finset.univ).card
+      let depth := fun (c : Match) (k : Node → _root_.Nat) =>
+        (_root_.Finset.sum _root_.Finset.univ (fun j : Node => (k j : _root_.Int) * (height c j : _root_.Int)))
+          - (n : _root_.Int) - (strictPairs c : _root_.Int)
+      let multiplicity := fun (c : Match) (k : Node → _root_.Nat) (v : Arc c) (j : Node) =>
+        (if direct c v j then k j else 0) +
+          _root_.Finset.sum ((children c v).filter (fun w => w.val.val = j.val)) (surplus c k)
+      let originWords := fun (c : Match) (k : Node → _root_.Nat) (v : Arc c) =>
+        _root_.Finset.filter (fun ω : _root_.Fin (surplus c k v + 1) → Node =>
+          ∀ j : Node, (_root_.Finset.filter (fun a => ω a = j) _root_.Finset.univ).card =
+            multiplicity c k v j) _root_.Finset.univ
+      let inv := fun (m : _root_.Nat) (ω : _root_.Fin m → Node) =>
+        (_root_.Finset.filter (fun p : _root_.Fin m × _root_.Fin m => p.1 < p.2 ∧ ω p.2 < ω p.1)
+          _root_.Finset.univ).card
+      let phi := fun (c : Match) (k : Node → _root_.Nat) (z : K) =>
+        _root_.Finset.prod _root_.Finset.univ (fun v : Arc c =>
+          _root_.Finset.sum (originWords c k v) (fun ω => z ^ inv (surplus c k v + 1) ω))
+      let tableaux := fun μ : _root_.YoungDiagram =>
+        _root_.Finset.filter (fun T : _root_.Fin μ.card ≃ ↥μ.cells =>
+          ∀ x y : ↥μ.cells,
+            ((x.val.1 = y.val.1 ∧ x.val.2 < y.val.2) ∨
+              (x.val.2 = y.val.2 ∧ x.val.1 < y.val.1)) → T.symm x < T.symm y)
+          _root_.Finset.univ
+      let maj := fun (μ : _root_.YoungDiagram) (T : _root_.Fin μ.card ≃ ↥μ.cells) =>
+        _root_.Finset.sum (_root_.Finset.filter (fun a : _root_.Fin μ.card =>
+          ∃ b : _root_.Fin μ.card, b.val = a.val + 1 ∧ (T a).val.1 < (T b).val.1)
+          _root_.Finset.univ) (fun a => a.val + 1)
+      let theta := fun (μ : _root_.YoungDiagram) (z : K) =>
+        _root_.Finset.sum (tableaux μ) (fun T => z ^ maj μ T)
+      let Creator := Node × _root_.PNat
+      let P := _root_.MvPolynomial Creator K
+      let deg := fun d : _root_.Nat =>
+        _root_.MvPolynomial.weightedHomogeneousSubmodule K (fun v : Creator => v.2.val) d
+      let h : Node → _root_.Int → P := fun j m =>
+        if hm : 0 < m.toNat then
+          _root_.MvPolynomial.X (R := K) ((j, ⟨m.toNat, hm⟩) : Creator)
+        else if m = 0 then (1 : P) else 0
+      let cShift := fun (i j : Node) (r : _root_.Nat) =>
+        if i = j then
+          _root_.Finset.sum (_root_.Finset.range (r + 1))
+            (fun a => (((t ^ (-(r : _root_.Int) + 2 * (a : _root_.Int))) : Kˣ) : K))
+        else if i.val + 1 = j.val ∨ j.val + 1 = i.val then
+          if r ≤ 1 then (1 : K) else 0
+        else if r = 0 then (1 : K) else 0
+      let Q : Node → (P →ₐ[K] _root_.Polynomial P) := fun i =>
+        _root_.MvPolynomial.aeval (R := K) (fun v : Creator =>
+          _root_.Finset.sum (_root_.Finset.range (v.2.val + 1)) (fun r =>
+            _root_.Polynomial.monomial r
+              (cShift i v.1 r • h v.1 ((v.2.val : _root_.Int) - (r : _root_.Int)))))
+      let q := fun (i : Node) (a : _root_.Nat) (f : P) =>
+        _root_.Polynomial.lcoeff P a (Q i f)
+      let qInt : Node → _root_.Int → P → P := fun i a f =>
+        if 0 ≤ a then q i a.toNat f else 0
+      let jt := fun (μ : _root_.YoungDiagram) (a b : _root_.Nat) =>
+        (μ.rowLen a : _root_.Int) - (a : _root_.Int) + (b : _root_.Int)
+      let schur : Node → _root_.YoungDiagram → P := fun j μ =>
+        _root_.Matrix.det (fun a b : _root_.Fin μ.rowLens.length => h j (jt μ a.val b.val))
+      let annihilate : Node → _root_.YoungDiagram → P → P := fun i μ f =>
+        _root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Equiv.Perm (_root_.Fin μ.rowLens.length)))
+          (fun π =>
+            ((_root_.Equiv.Perm.sign π : _root_.Int) : K) •
+              (_root_.List.ofFn (fun a : _root_.Fin μ.rowLens.length => jt μ a.val (π a).val)).foldr
+                (qInt i) f)
+      let durfee := fun μ : _root_.YoungDiagram =>
+        (_root_.Finset.filter (fun a : _root_.Nat => (a, a) ∈ μ.cells)
+          (_root_.Finset.range μ.rowLens.length)).card
+      let statistic := fun μ : _root_.YoungDiagram =>
+        let r := durfee μ
+        2 * (_root_.Finset.sum (_root_.Finset.range r) (fun a => (μ.rowLen a : _root_.Int))) -
+          (μ.card : _root_.Int) - (r : _root_.Int) ^ (2 : _root_.Nat) + (r : _root_.Int)
+      let sigma := fun (i : Node) (f : P) =>
+        _root_.Finset.sum (_root_.Finset.range (n + 1)) (fun m =>
+          _root_.Finset.sum _root_.Finset.univ (fun partition : _root_.Nat.Partition m =>
+            let μ := _root_.YoungDiagram.ofPartition partition
+            let d := statistic μ
+            (↑((-1 : Kˣ) ^ d) * ↑(t ^ (-d)) : K) •
+              (schur i μ * annihilate i μ.transpose f)))
+      let vector := fun c : Match =>
+        _root_.Finset.sum (contents c) (fun k =>
+          ((((t ^ (-depth c k)) : Kˣ) : K) * phi c k ((t : K) ^ (2 : _root_.Nat))) •
+            _root_.Finset.sum _root_.Finset.univ (fun partitions : (j : Node) → _root_.Nat.Partition (k j) =>
+              _root_.Finset.prod _root_.Finset.univ (fun j : Node =>
+                let μ := _root_.YoungDiagram.ofPartition (partitions j)
+                theta μ ((t : K) ^ mode.val) • schur j μ)))
+      let F := deg n
+      let W : _root_.Submodule K F :=
+        _root_.Submodule.comap (_root_.Submodule.subtype F)
+          (_root_.Submodule.span K (_root_.Set.range vector))
+      let iota := _root_.Submodule.subtype W
+      let embed := _root_.Submodule.subtype F
+      ∃ U : Node → _root_.Module.End K W,
+        (∀ i : Node, _root_.LinearMap.comp (U i) (U i) = delta • U i) ∧
+        (∀ i j : Node, j.val = i.val + 1 →
+          _root_.LinearMap.comp (U i) (_root_.LinearMap.comp (U j) (U i)) = U i ∧
+          _root_.LinearMap.comp (U j) (_root_.LinearMap.comp (U i) (U j)) = U j) ∧
+        (∀ i j : Node, i.val + 1 < j.val ∨ j.val + 1 < i.val →
+          _root_.LinearMap.comp (U i) (U j) = _root_.LinearMap.comp (U j) (U i)) ∧
+        (∀ (i : Node) (w : W),
+          sigma i (embed (iota w)) =
+            embed (iota (((A : K) • U i + ((A⁻¹ : Kˣ) : K) •
+              (_root_.LinearMap.id : _root_.Module.End K W)) w)))
+    ∀ (t A : Kˣ) (mode : Mode), ¬ FullInheritedTLClaim t A mode
 ```
 
 Immediate internal dependencies: CanonicalAllSizeSurplusAndDepthIdentities, YoungParabolicGaussianSampling, CanonicalPaidPostorderConfigurationSampling, CanonicalAllSizeFockShiftIdentities, FourEndpointCrossinglessMatchings.
@@ -2196,4 +2772,4 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean), [compilation evidence](evidence/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation-compile.json).
+Files: [reviewed translation](translations/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.json), [proof](FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean), [compilation evidence](evidence/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation-compile.json).

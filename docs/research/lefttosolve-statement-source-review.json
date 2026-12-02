@@ -1,0 +1,254 @@
+{
+  "decision": "accept",
+  "reviewer": "independent-route-review agent",
+  "review_date_utc": "2026-12-02T09:49:47.753315+00:00",
+  "scope": "Pure definition source and standalone closed official statement template; original-source faithfulness under disclosed R-linear and canonical paid-batch readings",
+  "mathematical_definition_edits": false,
+  "comment_only_repair": {
+    "authorized_by_root": true,
+    "exactly_two_header_disclosure_paragraphs_added_to_each_file": true,
+    "all_text_from_first_namespace_onward_byte_identical": true,
+    "receipt": "evidence/submission/source-compat/comment-disclosure-refresh.json",
+    "patch": "evidence/submission/source-compat/comment-disclosure.patch",
+    "recompiled": false,
+    "original_compiler_receipt_input_hashes_preserved": true,
+    "compiled_definitions_and_connection_declarations_unchanged": true
+  },
+  "active_findings": [],
+  "repaired_findings": [
+    {
+      "id": "standalone-source-disclosure-completeness",
+      "type": "source-comment precision",
+      "status": "repaired",
+      "description": "Make canonical paid-full-batch/no-arbitrary-order-equivalence and literal/worked grading formulas explicit inline in both standalone headers instead of relying entirely on a linked document."
+    }
+  ],
+  "closed_statement": {
+    "ring": "LaurentPolynomial Complex",
+    "formal_grading_unit": "T(1), inverse T(-1)",
+    "type": "exists A : R units, FullInheritedTLClaim R formalT A displayedMode",
+    "ambient_main_parameters": [],
+    "single_Jones_unit_outside_all_size_quantifier": true,
+    "displayed_mode": 1,
+    "worked_mode_separate": 2,
+    "all_positive_sizes_all_matchings_all_nodes": true,
+    "full_TL_relations_and_exact_inclusion_square": true,
+    "source_skein": "A*U_i+A^(-1)*Id",
+    "positive_universal_context_strengthening": false,
+    "A_t_relation_or_algebraic_independence_inserted": false,
+    "extra_writhe_scalar_inserted": false,
+    "R_linear_interpretation_explicitly_disclosed": true,
+    "extension_limit_explicitly_disclosed": true
+  },
+  "construction_checks": {
+    "zero_based_endpoint_node_cover_correct": true,
+    "fixed_point_free_involution_and_noncrossing_pattern_correct": true,
+    "forest_children_direct_columns_and_attained_content_image_correct": true,
+    "natural_surplus_subtraction_only_used_at_attained_contents": true,
+    "depth_uses_integer_arithmetic": true,
+    "child_left_endpoint_tags_distinct_and_geometrically_ordered": true,
+    "phi_actual_origin_word_inversion_sum_product": true,
+    "theta_actual_standard_tableaux_major_index_sum": true,
+    "one_theta_factor_without_extra_dimension_multiplier": true,
+    "free_complete_creator_and_negative_index_conventions_correct": true,
+    "integer_JT_indices_and_signed_composition_sum_correct": true,
+    "full_sigma_m_zero_through_n_all_partitions": true,
+    "annihilation_transpose_retained": true,
+    "Durfee_statistic_and_minus_one_t_integer_powers_correct": true,
+    "positive_adjacent_shift_source_sign_retained": true,
+    "W_is_actual_degree_n_matching_span_via_homogeneity": true,
+    "no_assumed_invariance_or_nonmembership": true
+  },
+  "template_checks": {
+    "sorry_tokens": 1,
+    "intentional_hole": "main body only",
+    "named_theorems": [
+      "main"
+    ],
+    "other_named_theorems": [],
+    "pure_source_sorry_tokens": 0,
+    "pure_source_named_theorems": [],
+    "added_axioms_or_native_decide": false,
+    "template_outside_verified_library": true
+  },
+  "exact_connection_checks": {
+    "positive_body_characters": 8053,
+    "positive_body_UTF8_bytes": 8293,
+    "positive_body_sha256": "3d2830a98bba5684f7c08f7b95e46bf52ff1889117992ade2f03650b8f5ff2bb",
+    "positive_body_byte_exact_in_source_template_and_snapshot": true,
+    "accepted_negative_type_characters": 8364,
+    "accepted_negative_type_sha256": "0f2a18ea3d00ae70ccf221f6e5b7614f70fa68e05990f874c10346d89f732ab2",
+    "snapshot_files_have_one_archival_final_newline": true,
+    "existing_kernel_connections": [
+      "acceptedTypeConnection by rfl",
+      "closedStatementConnection by rfl"
+    ],
+    "recorded_allowed_recursive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_existing_verification_file_hashes_checked": true,
+    "no_new_Lean_execution": true
+  },
+  "compatibility": {
+    "native_toolchain": "leanprover/lean4:v4.36.0-rc2",
+    "native_mathlib_pin": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+    "compat_toolchain": "leanprover/lean4:v4.33.1",
+    "compat_mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "sole_API_backport": "YoungDiagram.ofPartition",
+    "backport_definition_text_independently_byte_compared": true,
+    "backport_upstream_file_sha256": "f8a4b228452e133dd44e0921330f3a6cbaa703552ef135707cda516b18851f12",
+    "formula_changes": false,
+    "no_upstream_build_or_update": true
+  },
+  "limits": [
+    "Source-reading acceptance is under the expressly disclosed declared-R/existential-Jones and canonical paid-batch interpretations, not a claim that the terse source uniquely prints all bookkeeping or every parameter-extension reading.",
+    "No Lean build/test battery, native-state/English/engine/Git edits or new agents.",
+    "Historical kernel/compile receipts concern unchanged definitions; comment-refresh source full-file hashes differ and no recompilation is claimed.",
+    "No conjecture proof/refutation is supplied by this pure-definition compatibility review; template main remains intentionally unproved.",
+    "No independent current proof-status or publication review is granted."
+  ],
+  "artifacts": [
+    {
+      "path": "lefttosolve/NgeSubmission/Source.lean",
+      "sha256": "4482ec75e197e2bf1f5d542e9be230850ae4fddb30d8f5995d77d37fce26869f",
+      "bytes": 11988
+    },
+    {
+      "path": "submission/StatementCandidate.lean.in",
+      "sha256": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+      "bytes": 12362
+    },
+    {
+      "path": "lefttosolve/lean-toolchain",
+      "sha256": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+      "bytes": 25
+    },
+    {
+      "path": "lefttosolve/lakefile.toml",
+      "sha256": "42afa1ae6f3da86d88106f60a70922b45a29a0599d9ce3fa953f51637de378db",
+      "bytes": 262
+    },
+    {
+      "path": "lefttosolve/lake-manifest.json",
+      "sha256": "6aad5b412178d554ffa836a1342430cca8dd00ac82ee44f28aae3f03b0977246",
+      "bytes": 3576
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3",
+      "bytes": 29
+    },
+    {
+      "path": "lakefile.toml",
+      "sha256": "f25286eaead08892509562353ef369391ae91f0b506f9507aef17cfc887f5cdd",
+      "bytes": 401
+    },
+    {
+      "path": "evidence/submission/source-compat/verification.json",
+      "sha256": "795a9f0fa4f26c1f2d0f34fe9156bb91cc5568252338986f28146fef96b4bccc",
+      "bytes": 3525
+    },
+    {
+      "path": "evidence/submission/source-compat/pins.json",
+      "sha256": "8477b034b3c02710b91f2aa1b4246f3de80101258dd43527c97d643f3b46ee1d",
+      "bytes": 481
+    },
+    {
+      "path": "evidence/submission/source-compat/extraction.json",
+      "sha256": "04c7c17ddd5e7c7a09f86879da33e0d2ea13ff76cf0ae58c307851e31652acb3",
+      "bytes": 1347
+    },
+    {
+      "path": "evidence/submission/source-compat/DefinitionConnection.lean",
+      "sha256": "0ebdf25e3faf30a07507112c2d4d7d7727eab2e3212237cb75ccb69504279a26",
+      "bytes": 9459
+    },
+    {
+      "path": "evidence/submission/source-compat/accepted-endpoint-type.txt",
+      "sha256": "7bf43768bc3e78c0b03bcea3a3a68389a4498871664ea9954ccb17274e4a3066",
+      "bytes": 8614
+    },
+    {
+      "path": "evidence/submission/source-compat/accepted-claim-body.txt",
+      "sha256": "1249be8a5d178dbe841314d315432aca06a54fce39fe974262b0e87fcc5242ec",
+      "bytes": 8294
+    },
+    {
+      "path": "evidence/submission/source-compat/compile-source.json",
+      "sha256": "1cec5c8dd98adc1158a733552267a4614aa5d9628a1827fd3a4dbaf82c87ed99",
+      "bytes": 712
+    },
+    {
+      "path": "evidence/submission/source-compat/compile-source.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "evidence/submission/source-compat/compile-connection.json",
+      "sha256": "55014cb0e5f54918e767991b419b97501bd8e3188b68c39952098585d77256c6",
+      "bytes": 1328
+    },
+    {
+      "path": "evidence/submission/source-compat/compile-connection.log",
+      "sha256": "d4400977708fe0f63f89c23d2858d133f109278ad93fbe11c4ad55fd2d19cb9e",
+      "bytes": 476
+    },
+    {
+      "path": "evidence/submission/source-compat/comment-disclosure-refresh.json",
+      "sha256": "352b1aab43e122a697b048b8ee5489dd68f041b4ec95cc589ad90497e420fa3d",
+      "bytes": 2292
+    },
+    {
+      "path": "evidence/submission/source-compat/comment-disclosure.patch",
+      "sha256": "838c1f9b0843c7ed1a7f7278cbc8c01c959dbd4cb2c67e4abc4b0e461d300470",
+      "bytes": 2411
+    },
+    {
+      "path": "evidence/submission/source-compat/README.md",
+      "sha256": "a6a770f0583df9537a7edeb7d4d9d045b2e35498fbb69a5b925b3a6e0336b20a",
+      "bytes": 3130
+    },
+    {
+      "path": "lefttosolve/.lake/build/lib/lean/NgeSubmission/Source.olean",
+      "sha256": "a1bd0754f0b4162a6b9b1a5378eed236c6bdc6b709849bd2ae1e4e8c322187fc",
+      "bytes": 459064
+    },
+    {
+      "path": "docs/research/lefttosolve-closed-statement-reading.md",
+      "sha256": "0af2153d1a8b3cd5d99bc807d226babcd03bea4d1b66de779da8ef4097c5fc01",
+      "bytes": 5893
+    },
+    {
+      "path": "docs/research/canonical-batch-source-faithfulness-verdict.md",
+      "sha256": "4028469166d1820dd1e07665cac6e8d51a863071c025887eb4883fb1989556f5",
+      "bytes": 9577
+    },
+    {
+      "path": "docs/research/english-independent-review-v3.md",
+      "sha256": "e7177d17abd9892a05280f74d42770920123832b0e927254b8609938bbe1dfd5",
+      "bytes": 11286
+    },
+    {
+      "path": "docs/research/english-independent-review-v3.json",
+      "sha256": "572050effd10524cf35b0e2d33fd11a3e97766eb49b4e4912ccafe1891f9119b",
+      "bytes": 9665
+    },
+    {
+      "path": "docs/research/lefttosolve-statement-source-review.md",
+      "sha256": "bc421eb66bef2e3c4c1a3eb7b8f5afc67f2de2d50b1bbc84ec3fbddbc662ca53",
+      "bytes": 11551
+    },
+    {
+      "path": "source/2302.09354v2.pdf",
+      "sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+      "bytes": 2058115
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib/Combinatorics/Enumerative/Partition/YoungDiagram.lean",
+      "sha256": "f8a4b228452e133dd44e0921330f3a6cbaa703552ef135707cda516b18851f12",
+      "bytes": 3099
+    }
+  ]
+}

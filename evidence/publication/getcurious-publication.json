@@ -1,0 +1,42 @@
+{
+  "time_utc": "2026-12-02T10:08:04.873894+00:00",
+  "site_commit": "5f7c7b5dbc8b3a33da1b7318624844860ab821dd",
+  "results": [
+    {
+      "path": "downloads/nge-fock-span-counterexample.pdf",
+      "status": "200",
+      "exit_code": 0,
+      "sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
+      "expected_sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
+      "matches_expected": true
+    },
+    {
+      "path": "pages/math",
+      "status": "200",
+      "exit_code": 0,
+      "sha256": "c7ab81596ae5edbcc037b4a7498dfd2625ea5cff56e338ebe86aa9d46374ff5d",
+      "expected_sha256": "c7ab81596ae5edbcc037b4a7498dfd2625ea5cff56e338ebe86aa9d46374ff5d",
+      "matches_expected": true
+    },
+    {
+      "path": "pagefind/pagefind-entry.json",
+      "status": "200",
+      "exit_code": 0,
+      "sha256": "70c6529f10af07e84cf3de04716c84133fdf36102f5d682624068388c3446367",
+      "expected_sha256": "70c6529f10af07e84cf3de04716c84133fdf36102f5d682624068388c3446367",
+      "matches_expected": true
+    }
+  ],
+  "all_expected_live": true,
+  "stage": "Published and verified live",
+  "pdf_url": "https://getcurious.cc/downloads/nge-fock-span-counterexample.pdf",
+  "category_url": "https://getcurious.cc/pages/math",
+  "site_repository": "https://github.com/Alphabeta-Math/getcurious",
+  "site_branch": "main",
+  "pdf_pages": 11,
+  "all_prior_download_cards_preserved": true,
+  "pagefind_version": "1.5.2",
+  "indexed_pages": 62,
+  "site_working_tree_clean": true,
+  "verification_scope": "HTTP200 and exact local/deployed byte hashes for PDF, mathematics page and rebuilt search entry; no assumption that Git push alone establishes deployment."
+}

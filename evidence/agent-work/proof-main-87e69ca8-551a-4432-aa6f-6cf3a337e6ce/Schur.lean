@@ -1,0 +1,478 @@
+import Mathlib.Basic.Complex.Basic
+import Mathlib.Data.PNat.Basic
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.Coeff
+import Mathlib.Algebra.Ring.Units
+import Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+
+namespace NgeCanonicalFock
+
+open scoped BigOperators
+open Finset
+
+noncomputable section
+
+abbrev Creator (J : Type*) := J × PNat
+abbrev Fock (K J : Type*) [CommRing K] := MvPolynomial (Creator J) K
+
+variable {K : Type*} [CommRing K] {J : Type*}
+
+def complete (j : J) (m : Int) : Fock K J :=
+  if hm : 0 < m.toNat then MvPolynomial.X (j, ⟨m.toNat, hm⟩)
+  else if m = 0 then 1 else 0
+
+private theorem complete_zero (j : J) : complete (K := K) j 0 = 1 := by
+  simp [complete]
+
+private theorem complete_pnat (v : Creator J) :
+    complete (K := K) v.1 (v.2.val : Int) = MvPolynomial.X v := by
+  obtain ⟨j, ⟨m, hm⟩⟩ := v
+  simp [complete, hm]
+
+def shiftFactor {n : Nat} (t : Kˣ) (i j : Fin n) (r : Nat) : K :=
+  if i = j then
+    ∑ a ∈ range (r + 1), (((t ^ (-(r : Int) + 2 * (a : Int))) : Kˣ) : K)
+  else if i.val + 1 = j.val ∨ j.val + 1 = i.val then
+    if r ≤ 1 then 1 else 0
+  else if r = 0 then 1 else 0
+
+private theorem shiftFactor_zero {n : Nat} (t : Kˣ) (i j : Fin n) :
+    shiftFactor t i j 0 = 1 := by
+  simp [shiftFactor]
+
+def shift (c : J → J → Nat → K) (i : J) : Fock K J →ₐ[K] Polynomial (Fock K J) :=
+  MvPolynomial.aeval (fun v : Creator J =>
+    ∑ r ∈ range (v.2.val + 1), Polynomial.monomial r
+      (c i v.1 r • complete v.1 ((v.2.val : Int) - (r : Int))))
+
+def annihilator (c : J → J → Nat → K) (i : J) (a : Nat) : Fock K J →ₗ[K] Fock K J :=
+  ((Polynomial.lcoeff (Fock K J) a).restrictScalars K).comp (shift c i).toLinearMap
+
+section ShiftIdentities
+
+variable (c : J → J → Nat → K) (hc : ∀ i j, c i j 0 = 1)
+include hc
+
+-- Appendix A, Lemma 8, first paragraph. Use the actual generating-series
+-- substitution on the positive creators, with the vacuum as its m = 0 case.
+-- For Nge p. 82 the finite shifted sum is used: at r = 1 it gives t + t⁻¹,
+-- whereas the printed rational shorthand omits the endpoint shift and gives 1.
+-- The adjacent coefficient at r = 1 is positive as in Definition 4.
+private theorem coeff_shift_complete (i j : J) (m r : Nat) :
+    (shift c i (complete j (m : Int))).coeff r =
+      if r ≤ m then c i j r • complete j ((m : Int) - (r : Int)) else 0 := by
+  cases m with
+  | zero =>
+    by_cases hr : r = 0
+    · subst r
+      simp [complete_zero, hc]
+    · simp [complete_zero, hr, Polynomial.coeff_one]
+  | succ m =>
+    let v : Creator J := (j, ⟨m + 1, Nat.succ_pos m⟩)
+    have hv : complete (K := K) j (↑(m + 1) : Int) = MvPolynomial.X v :=
+      complete_pnat v
+    rw [hv, shift, MvPolynomial.aeval_X, Polynomial.finsetSum_coeff]
+    change (∑ a ∈ range (m + 1 + 1), (Polynomial.monomial a
+      (c i j a • complete j (↑(m + 1) - ↑a))).coeff r) = _
+    simp_rw [Polynomial.coeff_monomial, Finsupp.single_apply]
+    rw [Finset.sum_ite_eq']
+    simp only [mem_range, Nat.lt_succ_iff]
+
+omit hc in
+private theorem annihilator_one (i : J) (a : Nat) :
+    annihilator c i a 1 = if a = 0 then 1 else 0 := by
+  change (shift c i 1).coeff a = _
+  rw [map_one, Polynomial.coeff_one]
+
+private theorem annihilator_zero (i : J) (f : Fock K J) : annihilator c i 0 f = f := by
+  let F := Fock K J
+  let constant : F →+* F := Polynomial.constantCoeff.comp (shift c i).toRingHom
+  have heq : constant = RingHom.id F := by
+    apply MvPolynomial.ringHom_ext
+    · intro r
+      change (shift c i (MvPolynomial.C r)).coeff 0 = MvPolynomial.C r
+      rw [shift, MvPolynomial.aeval_C]
+      exact Polynomial.coeff_C_zero
+    · intro v
+      change (shift c i (MvPolynomial.X v)).coeff 0 = MvPolynomial.X v
+      rw [← complete_pnat v, coeff_shift_complete c hc, ite_eq_left (Nat.zero_le _)]
+      simp [hc, complete_pnat]
+  change constant f = f
+  rw [heq, RingHom.id_apply]
+
+private theorem recurrence_full (i j : J) (a m : Nat) (f : Fock K J) :
+    annihilator c i a (complete j (m : Int) * f) =
+      ∑ r ∈ range (a + 1), if r ≤ m then
+        c i j r • (complete j ((m : Int) - (r : Int)) * annihilator c i (a - r) f)
+      else 0 := by
+  change (shift c i (complete j (m : Int) * f)).coeff a = _
+  rw [map_mul, Polynomial.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+    (fun r s => (shift c i (complete j (m : Int))).coeff r * (shift c i f).coeff s)]
+  apply Finset.sum_congr rfl
+  intro r _
+  rw [coeff_shift_complete c hc]
+  split_ifs
+  · exact smul_mul_assoc _ _ _
+  · exact zero_mul _
+
+private theorem recurrence (i j : J) (a m : Nat) (f : Fock K J) :
+    annihilator c i a (complete j (m : Int) * f) =
+      ∑ r ∈ range (min a m + 1),
+        c i j r • (complete j ((m : Int) - (r : Int)) * annihilator c i (a - r) f) := by
+  rw [recurrence_full c hc]
+  have hsub : range (min a m + 1) ⊆ range (a + 1) := by
+    intro r hr
+    simp only [mem_range, Nat.lt_succ_iff, le_min_iff] at hr ⊢
+    exact hr.1
+  rw [← Finset.sum_subset hsub]
+  · apply Finset.sum_congr rfl
+    intro r hr
+    have hm : r ≤ m := (Nat.lt_succ_iff.mp (mem_range.mp hr)).trans (min_le_right _ _)
+    simp [hm]
+  · intro r hr hsmall
+    have hm : ¬ r ≤ m := by
+      simp only [mem_range, Nat.lt_succ_iff, le_min_iff] at hr hsmall
+      exact fun h => hsmall ⟨hr, h⟩
+    simp [hm]
+
+-- Appendix A, Lemma 8, second paragraph. Compare the two-variable
+-- compositions coefficientwise. Induction adjoins one creation generator;
+-- the common summation region on that generator is r + s ≤ m.
+private theorem composition_on_creator (i j k : J) (a b m : Nat) (f : Fock K J) :
+    annihilator c i a (annihilator c j b (complete k (m : Int) * f)) =
+      ∑ s ∈ range (b + 1), ∑ r ∈ range (a + 1), if r + s ≤ m then
+        (c i k r * c j k s) •
+          (complete k ((m : Int) - (r : Int) - (s : Int)) *
+            annihilator c i (a - r) (annihilator c j (b - s) f))
+      else 0 := by
+  rw [recurrence_full c hc j, map_sum]
+  apply Finset.sum_congr rfl
+  intro s _
+  by_cases hs : s ≤ m
+  · have hs' : ((m - s : Nat) : Int) = (m : Int) - (s : Int) := by omega
+    rw [ite_eq_left hs, map_smul, ← hs', recurrence_full c hc i, Finset.smul_sum]
+    apply Finset.sum_congr rfl
+    intro r _
+    by_cases hr : r ≤ m - s
+    · have hrs : r + s ≤ m := by omega
+      have he : ((m - s : Nat) : Int) - (r : Int) = (m : Int) - (r : Int) - (s : Int) := by omega
+      rw [ite_eq_left hr, ite_eq_left hrs, smul_smul, mul_comm (c j k s), he]
+    · have hrs : ¬ r + s ≤ m := by omega
+      simp [hr, hrs]
+  · rw [ite_eq_right hs, map_zero]
+    symm
+    apply Finset.sum_eq_zero
+    intro r _
+    have hrs : ¬ r + s ≤ m := by omega
+    simp [hrs]
+
+private theorem annihilator_comm (i j : J) (f : Fock K J) :
+    ∀ a b, annihilator c i a (annihilator c j b f) =
+      annihilator c j b (annihilator c i a f) := by
+  induction f using MvPolynomial.induction_on with
+  | C x =>
+    intro a b
+    have hx : MvPolynomial.C x = x • (1 : Fock K J) := by
+      rw [Algebra.smul_def, MvPolynomial.algebraMap_eq, mul_one]
+    rw [hx, map_smul, map_smul, map_smul, map_smul]
+    by_cases ha : a = 0 <;> by_cases hb : b = 0 <;>
+      simp [annihilator_one, ha, hb]
+  | add f g hf hg =>
+    intro a b
+    simp only [map_add, hf a b, hg a b]
+  | mul_X f v hf =>
+    intro a b
+    rw [mul_comm f, ← complete_pnat v,
+      composition_on_creator c hc i j, composition_on_creator c hc j i, Finset.sum_comm]
+    apply Finset.sum_congr rfl
+    intro s _
+    apply Finset.sum_congr rfl
+    intro r _
+    have he : (v.2.val : Int) - (s : Int) - (r : Int) =
+        (v.2.val : Int) - (r : Int) - (s : Int) := by omega
+    rw [hf (a - s) (b - r), Nat.add_comm s r, mul_comm (c i v.1 s), he]
+
+end ShiftIdentities
+
+def degree (K J : Type*) [CommRing K] (d : Nat) : Submodule K (Fock K J) :=
+  MvPolynomial.weightedHomogeneousSubmodule K (fun v : Creator J => v.2.val) d
+
+-- Appendix A, Lemma 8, third paragraph. Integer weights let the same
+-- invariant express both a homogeneous coefficient and a forced zero.
+private def signedDegree (K J : Type*) [CommRing K] (d : Int) : Submodule K (Fock K J) :=
+  MvPolynomial.weightedHomogeneousSubmodule K (fun v : Creator J => (v.2.val : Int)) d
+
+private theorem weight_cast (e : Creator J →₀ Nat) :
+    Finsupp.weight (fun v : Creator J => (v.2.val : Int)) e =
+      (Finsupp.weight (fun v : Creator J => v.2.val) e : Int) := by
+  simp [Finsupp.weight_apply, Finsupp.sum]
+
+private theorem signedDegree_nat (d : Nat) :
+    signedDegree K J (d : Int) = degree K J d := by
+  ext f
+  simp only [signedDegree, degree, MvPolynomial.mem_weightedHomogeneousSubmodule,
+    MvPolynomial.IsWeightedHomogeneous, weight_cast, Int.natCast_inj]
+
+private theorem signedDegree_neg {d : Int} (hd : d < 0) :
+    signedDegree K J d = ⊥ := by
+  apply le_antisymm _ bot_le
+  intro f hf
+  rw [Submodule.mem_bot]
+  apply MvPolynomial.IsWeightedHomogeneous.eq_zero_of_no_monomials hf
+  intro e
+  rw [weight_cast]
+  omega
+
+private theorem signedDegree_shift (a d : Nat) :
+    signedDegree K J ((d : Int) - (a : Int)) =
+      if a ≤ d then degree K J (d - a) else ⊥ := by
+  by_cases h : a ≤ d
+  · rw [ite_eq_left h, ← Int.ofNat_sub h, signedDegree_nat]
+  · rw [ite_eq_right h, signedDegree_neg (by omega)]
+
+private theorem complete_degree (j : J) (d : Int) :
+    complete j d ∈ signedDegree K J d := by
+  by_cases hp : 0 < d.toNat
+  · have hd : (d.toNat : Int) = d := by omega
+    rw [complete, dite_eq_left hp]
+    let v : Creator J := (j, ⟨d.toNat, hp⟩)
+    change MvPolynomial.X v ∈ signedDegree K J d
+    rw [← hd]
+    exact MvPolynomial.isWeightedHomogeneous_X (fun v : Creator J => (v.2.val : Int)) v
+  · rw [complete, dite_eq_right hp]
+    by_cases hz : d = 0
+    · subst d
+      simp only [ite_true]
+      exact MvPolynomial.isWeightedHomogeneous_one K _
+    · rw [ite_eq_right hz]
+      exact Submodule.zero_mem _
+
+private def GradedSeries (d : Int) (p : Polynomial (Fock K J)) : Prop :=
+  ∀ a : Nat, p.coeff a ∈ signedDegree K J (d - (a : Int))
+
+private theorem graded_C (x : K) :
+    GradedSeries 0 (Polynomial.C (MvPolynomial.C x : Fock K J)) := by
+  intro a
+  cases a with
+  | zero =>
+    rw [Polynomial.coeff_C_zero, Nat.cast_zero, sub_zero]
+    exact MvPolynomial.isWeightedHomogeneous_C (fun v : Creator J => (v.2.val : Int)) x
+  | succ a => simp
+
+private theorem graded_mul {d e : Int} {p q : Polynomial (Fock K J)}
+    (hp : GradedSeries d p) (hq : GradedSeries e q) : GradedSeries (d + e) (p * q) := by
+  intro a
+  rw [Polynomial.coeff_mul]
+  apply Submodule.sum_mem
+  intro r hr
+  have hr' : r.1 + r.2 = a := Finset.mem_antidiagonal.mp hr
+  have he : d - (r.1 : Int) + (e - (r.2 : Int)) = d + e - (a : Int) := by omega
+  rw [← he]
+  exact MvPolynomial.IsWeightedHomogeneous.mul (hp r.1) (hq r.2)
+
+private theorem graded_prod {ι : Type*} (s : Finset ι)
+    (p : ι → Polynomial (Fock K J)) (d : ι → Int)
+    (hp : ∀ x ∈ s, GradedSeries (d x) (p x)) :
+    GradedSeries (∑ x ∈ s, d x) (∏ x ∈ s, p x) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty =>
+    simpa using (graded_C (J := J) (1 : K))
+  | insert x s hx ih =>
+    simp only [sum_insert hx, prod_insert hx]
+    exact graded_mul (hp x (mem_insert_self _ _))
+      (ih fun y hy => hp y (mem_insert_of_mem hy))
+
+private theorem graded_pow {d : Int} {p : Polynomial (Fock K J)}
+    (hp : GradedSeries d p) (n : Nat) : GradedSeries ((n : Int) * d) (p ^ n) := by
+  induction n with
+  | zero => simpa using (graded_C (J := J) (1 : K))
+  | succ n ih =>
+    simpa only [pow_succ, Nat.cast_succ, add_mul, one_mul] using graded_mul ih hp
+
+section ShiftDegrees
+
+variable (c : J → J → Nat → K) (hc : ∀ i j, c i j 0 = 1)
+include hc
+
+private theorem graded_shift_creator (i : J) (v : Creator J) :
+    GradedSeries (v.2.val : Int) (shift c i (MvPolynomial.X v)) := by
+  intro a
+  rw [← complete_pnat v, coeff_shift_complete c hc]
+  split_ifs with h
+  · exact Submodule.smul_mem _ _ (complete_degree _ _)
+  · exact Submodule.zero_mem _
+
+private theorem graded_shift (i : J) {d : Int} {f : Fock K J}
+    (hf : f ∈ signedDegree K J d) : GradedSeries d (shift c i f) := by
+  change MvPolynomial.IsWeightedHomogeneous (fun v : Creator J => (v.2.val : Int)) f d at hf
+  refine hf.induction_on (motive := fun p _ => GradedSeries d (shift c i p)) ?_ ?_ ?_
+  · intro a
+    simp
+  · intro f g _ _ hf hg a
+    rw [map_add, Polynomial.coeff_add]
+    exact Submodule.add_mem _ (hf a) (hg a)
+  · intro e x he
+    have hprod := graded_prod e.support (fun v => (shift c i (MvPolynomial.X v)) ^ e v)
+      (fun v => (e v : Int) * (v.2.val : Int))
+      (fun v _ => graded_pow (graded_shift_creator c hc i v) (e v))
+    have total : (∑ v ∈ e.support, (e v : Int) * (v.2.val : Int)) = d := by
+      simpa [Finsupp.weight_apply, Finsupp.sum, nsmul_eq_mul] using he
+    have hmul := graded_mul (graded_C (J := J) x) hprod
+    rw [zero_add, total] at hmul
+    simpa only [shift, MvPolynomial.aeval_X, MvPolynomial.aeval_monomial,
+      Polynomial.algebraMap_apply, MvPolynomial.algebraMap_eq, Finsupp.prod] using hmul
+
+def annihilatorInt (c : J → J → Nat → K) (i : J) (a : Int) :
+    Fock K J →ₗ[K] Fock K J :=
+  if 0 ≤ a then annihilator c i a.toNat else 0
+
+private theorem annihilator_degree (i : J) (a : Nat) {d : Int} {f : Fock K J}
+    (hf : f ∈ signedDegree K J d) :
+    annihilator c i a f ∈ signedDegree K J (d - (a : Int)) :=
+  graded_shift c hc i hf a
+
+private theorem annihilatorInt_degree (i : J) (a : Int) {d : Int} {f : Fock K J}
+    (hf : f ∈ signedDegree K J d) :
+    annihilatorInt c i a f ∈ signedDegree K J (d - a) := by
+  by_cases ha : 0 ≤ a
+  · rw [annihilatorInt, ite_eq_left ha, ← Int.toNat_of_nonneg ha]
+    exact annihilator_degree c hc i a.toNat hf
+  · simp [annihilatorInt, ha]
+
+
+end ShiftDegrees
+
+-- Nge, printed p. 83, has an unbound j in λ_j − k + l. For example,
+-- using a fixed first-row length for λ = (2,1) gives weight 4 instead
+-- of 3. Definition 4 uses the row k, which is used throughout here.
+def jtIndex (μ : YoungDiagram) (a b : Nat) : Int :=
+  (μ.rowLen a : Int) - (a : Int) + (b : Int)
+
+def schur (j : J) (μ : YoungDiagram) : Fock K J :=
+  Matrix.det (fun a b : Fin μ.rowLens.length => complete j (jtIndex μ a.val b.val))
+
+private theorem sum_jtIndex (μ : YoungDiagram) (π : Equiv.Perm (Fin μ.rowLens.length)) :
+    (∑ a, jtIndex μ a.val (π a).val) = (μ.card : Int) := by
+  have hrows : (∑ a : Fin μ.rowLens.length, μ.rowLen a.val) = μ.card := by
+    calc
+      _ = (List.ofFn fun a : Fin μ.rowLens.length => μ.rowLen a.val).sum := List.sum_ofFn.symm
+      _ = μ.rowLens.sum := by
+        congr 1
+        conv_rhs => rw [← List.ofFn_get μ.rowLens]
+        congr 1
+        funext a
+        exact YoungDiagram.get_rowLens.symm
+      _ = μ.card := μ.sum_rowLens_eq_card
+  have hperm := Equiv.sum_comp π (fun a : Fin μ.rowLens.length => (a.val : Int))
+  simp only [jtIndex, Finset.sum_add_distrib, Finset.sum_sub_distrib, hperm,
+    sub_add_cancel, ← Int.natCast_sum, hrows]
+
+private theorem schur_degree (j : J) (μ : YoungDiagram) :
+    schur (K := K) j μ ∈ signedDegree K J (μ.card : Int) := by
+  rw [schur, Matrix.det_apply]
+  apply Submodule.sum_mem
+  intro π _
+  have h : (∏ a : Fin μ.rowLens.length, complete (K := K) j (jtIndex μ a.val (π a).val))
+      ∈ signedDegree K J (μ.card : Int) := by
+    rw [← sum_jtIndex μ π]
+    exact MvPolynomial.IsWeightedHomogeneous.prod _ _ _ (fun _ _ => complete_degree _ _)
+  exact Submodule.smul_mem _ _ h
+
+def annihilate (c : J → J → Nat → K) (i : J) (μ : YoungDiagram) :
+    Fock K J →ₗ[K] Fock K J :=
+  ∑ π : Equiv.Perm (Fin μ.rowLens.length),
+    ((Equiv.Perm.sign π : Int) : K) •
+      (List.ofFn (fun a : Fin μ.rowLens.length => jtIndex μ a.val (π a).val)).foldr
+        (fun a L => (annihilatorInt c i a).comp L) LinearMap.id
+
+private theorem fold_annihilate_apply (c : J → J → Nat → K) (i : J) (l : List Int)
+    (f : Fock K J) :
+    (l.foldr (fun a L => (annihilatorInt c i a).comp L) LinearMap.id) f =
+      l.foldr (fun a g => annihilatorInt c i a g) f := by
+  induction l with
+  | nil => rfl
+  | cons a l ih => simp only [List.foldr_cons, LinearMap.comp_apply, ih]
+
+theorem annihilate_apply (c : J → J → Nat → K) (i : J) (μ : YoungDiagram) (f : Fock K J) :
+    annihilate c i μ f =
+      ∑ π : Equiv.Perm (Fin μ.rowLens.length),
+        ((Equiv.Perm.sign π : Int) : K) •
+          (List.ofFn (fun a : Fin μ.rowLens.length => jtIndex μ a.val (π a).val)).foldr
+            (fun a g => annihilatorInt c i a g) f := by
+  simp only [annihilate, LinearMap.sum_apply, LinearMap.smul_apply, fold_annihilate_apply]
+
+section SchurIdentities
+
+variable (c : J → J → Nat → K) (hc : ∀ i j, c i j 0 = 1)
+include hc
+
+private theorem fold_annihilate_degree (i : J) (l : List Int) {d : Int} {f : Fock K J}
+    (hf : f ∈ signedDegree K J d) :
+    l.foldr (fun a g => annihilatorInt c i a g) f ∈ signedDegree K J (d - l.sum) := by
+  induction l with
+  | nil => simpa using hf
+  | cons a l ih =>
+    simp only [List.foldr_cons, List.sum_cons]
+    have h := annihilatorInt_degree c hc i a ih
+    rwa [show d - l.sum - a = d - (a + l.sum) by omega] at h
+
+private theorem annihilate_degree (i : J) (μ : YoungDiagram) {d : Int} {f : Fock K J}
+    (hf : f ∈ signedDegree K J d) :
+    annihilate c i μ f ∈ signedDegree K J (d - (μ.card : Int)) := by
+  rw [annihilate_apply]
+  apply Submodule.sum_mem
+  intro π _
+  apply Submodule.smul_mem
+  have hsum : (List.ofFn (fun a : Fin μ.rowLens.length => jtIndex μ a.val (π a).val)).sum =
+      (μ.card : Int) := List.sum_ofFn.trans (sum_jtIndex μ π)
+  rw [← hsum]
+  exact fold_annihilate_degree c hc i _ hf
+
+end SchurIdentities
+
+def durfee (μ : YoungDiagram) : Nat :=
+  ((range μ.rowLens.length).filter (fun a : Nat => (a, a) ∈ μ.cells)).card
+
+def statistic (μ : YoungDiagram) : Int :=
+  let r := durfee μ
+  2 * (∑ a ∈ range r, (μ.rowLen a : Int)) - (μ.card : Int) -
+    (r : Int) ^ (2 : Nat) + (r : Int)
+
+def sigma (t : Kˣ) (c : J → J → Nat → K) (n : Nat) (i : J) :
+    Fock K J →ₗ[K] Fock K J :=
+  ∑ m ∈ range (n + 1), ∑ partition : Nat.Partition m,
+    let μ := YoungDiagram.ofPartition partition
+    let d := statistic μ
+    (↑((-1 : Kˣ) ^ d) * ↑(t ^ (-d)) : K) •
+      (LinearMap.mulLeft K (schur i μ)).comp (annihilate c i μ.transpose)
+
+theorem sigma_apply (t : Kˣ) (c : J → J → Nat → K) (n : Nat) (i : J) (f : Fock K J) :
+    sigma t c n i f =
+      ∑ m ∈ range (n + 1), ∑ partition : Nat.Partition m,
+        let μ := YoungDiagram.ofPartition partition
+        let d := statistic μ
+        (↑((-1 : Kˣ) ^ d) * ↑(t ^ (-d)) : K) • (schur i μ * annihilate c i μ.transpose f) := by
+  simp only [sigma, LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply,
+    LinearMap.mulLeft_apply]
+
+private theorem sigma_degree (t : Kˣ) (c : J → J → Nat → K) (hc : ∀ i j, c i j 0 = 1)
+    (n : Nat) (i : J) (f : Fock K J) (hf : f ∈ degree K J n) :
+    sigma t c n i f ∈ degree K J n := by
+  rw [sigma_apply, ← signedDegree_nat] at *
+  apply Submodule.sum_mem
+  intro m _
+  apply Submodule.sum_mem
+  intro p _
+  let μ := YoungDiagram.ofPartition p
+  apply Submodule.smul_mem
+  have ha := annihilate_degree c hc i μ.transpose hf
+  rw [YoungDiagram.card_transpose] at ha
+  have h := MvPolynomial.IsWeightedHomogeneous.mul (schur_degree (K := K) i μ) ha
+  have he : (μ.card : Int) + ((n : Int) - (μ.card : Int)) = (n : Int) := by omega
+  rwa [he] at h
+
+end
+end NgeCanonicalFock

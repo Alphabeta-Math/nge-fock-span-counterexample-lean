@@ -29,6 +29,6 @@
     "output": "'FourEndpointMarkedCrossConfigurations' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "ok": true,
-  "workspace_sha256": "56506208034478d577762072549fc154c0f9715c9253e2395ee6d00b2b331712",
+  "workspace_sha256": "8c22580520f1a468210ee113cb207339122136dbaf043b5ca2148c3dd05dacea",
   "olean_sha256": "1a71935a57c9c454997fe93b299ef8ca982afc5bf94c41038229ab96025f29fd"
 }

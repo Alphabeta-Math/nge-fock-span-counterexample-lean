@@ -1,0 +1,158 @@
+--- checked-native-extracted-body
++++ compat-proof-body
+@@ -69,7 +69,7 @@
+     rw [hv, shift, MvPolynomial.aeval_X, Polynomial.finsetSum_coeff]
+     change (∑ a ∈ range (m + 1 + 1), (Polynomial.monomial a
+       (c i j a • complete j (↑(m + 1) - ↑a))).coeff r) = _
+-    simp_rw [Polynomial.coeff_monomial, Finsupp.single_apply]
++    simp_rw [Polynomial.coeff_monomial]
+     rw [Finset.sum_ite_eq']
+     simp only [mem_range, Nat.lt_succ_iff]
+ 
+@@ -90,7 +90,7 @@
+       exact Polynomial.coeff_C_zero
+     · intro v
+       change (shift c i (MvPolynomial.X v)).coeff 0 = MvPolynomial.X v
+-      rw [← complete_pnat v, coeff_shift_complete c hc, ite_eq_left (Nat.zero_le _)]
++      rw [← complete_pnat v, coeff_shift_complete c hc, if_pos (Nat.zero_le _)]
+       simp [hc, complete_pnat]
+   change constant f = f
+   rw [heq, RingHom.id_apply]
+@@ -145,16 +145,16 @@
+   intro s _
+   by_cases hs : s ≤ m
+   · have hs' : ((m - s : Nat) : Int) = (m : Int) - (s : Int) := by omega
+-    rw [ite_eq_left hs, map_smul, ← hs', recurrence_full c hc i, Finset.smul_sum]
++    rw [if_pos hs, map_smul, ← hs', recurrence_full c hc i, Finset.smul_sum]
+     apply Finset.sum_congr rfl
+     intro r _
+     by_cases hr : r ≤ m - s
+     · have hrs : r + s ≤ m := by omega
+       have he : ((m - s : Nat) : Int) - (r : Int) = (m : Int) - (r : Int) - (s : Int) := by omega
+-      rw [ite_eq_left hr, ite_eq_left hrs, smul_smul, mul_comm (c j k s), he]
++      rw [if_pos hr, if_pos hrs, smul_smul, mul_comm (c j k s), he]
+     · have hrs : ¬ r + s ≤ m := by omega
+       simp [hr, hrs]
+-  · rw [ite_eq_right hs, map_zero]
++  · rw [if_neg hs, map_zero]
+     symm
+     apply Finset.sum_eq_zero
+     intro r _
+@@ -222,24 +222,24 @@
+     signedDegree K J ((d : Int) - (a : Int)) =
+       if a ≤ d then degree K J (d - a) else ⊥ := by
+   by_cases h : a ≤ d
+-  · rw [ite_eq_left h, ← Int.ofNat_sub h, signedDegree_nat]
+-  · rw [ite_eq_right h, signedDegree_neg (by omega)]
++  · rw [if_pos h, ← Int.ofNat_sub h, signedDegree_nat]
++  · rw [if_neg h, signedDegree_neg (by omega)]
+ 
+ private theorem complete_degree (j : J) (d : Int) :
+     complete j d ∈ signedDegree K J d := by
+   by_cases hp : 0 < d.toNat
+   · have hd : (d.toNat : Int) = d := by omega
+-    rw [complete, dite_eq_left hp]
++    rw [complete, dif_pos hp]
+     let v : Creator J := (j, ⟨d.toNat, hp⟩)
+     change MvPolynomial.X v ∈ signedDegree K J d
+     rw [← hd]
+     exact MvPolynomial.isWeightedHomogeneous_X K (fun v : Creator J => (v.2.val : Int)) v
+-  · rw [complete, dite_eq_right hp]
++  · rw [complete, dif_neg hp]
+     by_cases hz : d = 0
+     · subst d
+       simp only [ite_true]
+       exact MvPolynomial.isWeightedHomogeneous_one K _
+-    · rw [ite_eq_right hz]
++    · rw [if_neg hz]
+       exact Submodule.zero_mem _
+ 
+ private def GradedSeries (d : Int) (p : Polynomial (Fock K J)) : Prop :=
+@@ -260,7 +260,7 @@
+   rw [Polynomial.coeff_mul]
+   apply Submodule.sum_mem
+   intro r hr
+-  have hr' : r.1 + r.2 = a := Finset.mem_antidiagonal.mp hr
++  have hr' : r.1 + r.2 = a := Finset.HasAntidiagonal.mem_antidiagonal.mp hr
+   have he : d - (r.1 : Int) + (e - (r.2 : Int)) = d + e - (a : Int) := by omega
+   rw [← he]
+   exact MvPolynomial.IsWeightedHomogeneous.mul (hp r.1) (hq r.2)
+@@ -331,7 +331,7 @@
+     (hf : f ∈ signedDegree K J d) :
+     annihilatorInt c i a f ∈ signedDegree K J (d - a) := by
+   by_cases ha : 0 ≤ a
+-  · rw [annihilatorInt, ite_eq_left ha, ← Int.toNat_of_nonneg ha]
++  · rw [annihilatorInt, if_pos ha, ← Int.toNat_of_nonneg ha]
+     exact annihilator_degree c hc i a.toNat hf
+   · simp [annihilatorInt, ha]
+ 
+@@ -502,7 +502,7 @@
+     · have hnot : ¬ c.val a.val < c.val (c.val a.val) := by
+         rw [c.property.1 a.val]
+         exact not_lt_of_ge a.property.le
+-      simp only [ite_true, dite_eq_right hnot, Prod.mk.injEq, and_true]
++      simp only [ite_true, dif_neg hnot, Prod.mk.injEq, and_true]
+       exact Subtype.ext (c.property.1 a.val)
+   right_inv := by
+     intro a
+@@ -732,7 +732,7 @@
+     funext f
+     exact (hq i 0 f).trans (annihilator_zero c0 hc0 i f)
+   · intro i a ha
+-    rw [hq, annihilator_one, ite_eq_right (Nat.ne_of_gt ha)]
++    rw [hq, annihilator_one, if_neg (Nat.ne_of_gt ha)]
+   · intro i j a m f
+     simp only [hq]
+     exact recurrence c0 hc0 i j a m f
+@@ -1739,15 +1739,15 @@
+ 
+ theorem monomial_xz : (x*z : P K 2) = MvPolynomial.monomial (ex 0 1 1 + ex 2 1 1) 1 := by
+   change (MvPolynomial.monomial (ex 0 1 1) (1 : K)) * MvPolynomial.monomial (ex 2 1 1) 1 = _
+-  rw [MvPolynomial.monomial_mul_monomial, one_mul]
++  rw [MvPolynomial.monomial_mul, one_mul]
+ 
+ theorem monomial_xy : (x*y : P K 2) = MvPolynomial.monomial (ex 0 1 1 + ex 1 1 1) 1 := by
+   change (MvPolynomial.monomial (ex 0 1 1) (1 : K)) * MvPolynomial.monomial (ex 1 1 1) 1 = _
+-  rw [MvPolynomial.monomial_mul_monomial, one_mul]
++  rw [MvPolynomial.monomial_mul, one_mul]
+ 
+ theorem monomial_yz : (y*z : P K 2) = MvPolynomial.monomial (ex 1 1 1 + ex 2 1 1) 1 := by
+   change (MvPolynomial.monomial (ex 1 1 1) (1 : K)) * MvPolynomial.monomial (ex 2 1 1) 1 = _
+-  rw [MvPolynomial.monomial_mul_monomial, one_mul]
++  rw [MvPolynomial.monomial_mul, one_mul]
+ 
+ theorem monomial_H : (H : P K 2) = MvPolynomial.monomial (ex 1 2 1) 1 := rfl
+ 
+@@ -1823,27 +1823,27 @@
+ 
+ theorem cert_xz (t : Kˣ) : cert t (x*z) = 0 := by
+   rw [monomial_xz, cert_monomial]
+-  simp only [ite_eq_right exp_xz_H, ite_eq_right exp_xz_yy, ite_eq_right exp_xz_xy]
++  simp only [if_neg exp_xz_H, if_neg exp_xz_yy, if_neg exp_xz_xy]
+   simp
+ 
+ theorem cert_xy (t : Kˣ) : cert t (x*y) = -(t : K) := by
+   rw [monomial_xy, cert_monomial]
+-  simp only [ite_eq_right exp_xy_H, ite_eq_right exp_xy_yy]
++  simp only [if_neg exp_xy_H, if_neg exp_xy_yy]
+   simp
+ 
+ theorem cert_yz (t : Kˣ) : cert t (y*z) = 0 := by
+   rw [monomial_yz, cert_monomial]
+-  simp only [ite_eq_right exp_yz_H, ite_eq_right exp_yz_yy, ite_eq_right exp_yz_xy]
++  simp only [if_neg exp_yz_H, if_neg exp_yz_yy, if_neg exp_yz_xy]
+   simp
+ 
+ theorem cert_H (t : Kˣ) : cert t (H) = (t : K)^2 := by
+   rw [monomial_H, cert_monomial]
+-  simp only [ite_eq_right exp_H_yy, ite_eq_right exp_H_xy]
++  simp only [if_neg exp_H_yy, if_neg exp_H_xy]
+   simp
+ 
+ theorem cert_yy (t : Kˣ) : cert t (y^2) = (t : K)^2 := by
+   rw [monomial_yy, cert_monomial]
+-  simp only [ite_eq_right exp_yy_H, ite_eq_right exp_yy_xy]
++  simp only [if_neg exp_yy_H, if_neg exp_yy_xy]
+   simp
+ 
+ theorem cert_E (t : Kˣ) : cert t E = 0 := by

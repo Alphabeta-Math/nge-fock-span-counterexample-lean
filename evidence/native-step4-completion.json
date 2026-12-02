@@ -1,0 +1,32 @@
+{
+  "time_utc": "2026-12-02T10:10:59.656645+00:00",
+  "scope": "Requested native Lean Steps2\u20134; no Step5 completion claim",
+  "planned": 22,
+  "proved": 22,
+  "translation_reviews_per_endpoint": 2,
+  "coordinator_session": "01a2359e-0737-7862-b366-85d9390db56b",
+  "proof_graph_verified": true,
+  "final_coordinator_receipt": "evidence/proof-coordinator-62fe699f-34b3-4f4c-adcc-505bb45f2189.json",
+  "controller_clean_exit_utc": "2026-12-02T10:04:28Z",
+  "supervision_timer_stopped": true,
+  "defer_closeout": true,
+  "native_complete_flag": false,
+  "lean": "leanprover/lean4:v4.36.0-rc2",
+  "mathlib": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "aggregate_import_and_recursive_axiom_audit": "evidence/verified-native/audits/20261202T100739.276244Z/receipt.json",
+  "aggregate_audit_sha256": "07f91652e9bdf930b73b1f1ae9e04819087ed833a44f59a696bce5bb2671d036",
+  "artifact_manifest": "evidence/verified-native/manifest.json",
+  "artifact_manifest_sha256": "7f4338b747637a40dca9b1b025bad771721db132036685b4abc31cd88cc79530",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "english_main_sha256": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8",
+  "english_appendix_sha256": "8961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89",
+  "pdf_sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
+  "official_full_statement_check": "evidence/submission/current-protocol/statement-check-receipt.json",
+  "official_disproof_status": "Full one-file checker accepted locally, with standard three axioms only.",
+  "publication": "evidence/publication/getcurious-publication.json",
+  "official_disproof_check": "evidence/submission/current-protocol/disproof-check-receipt.json"
+}

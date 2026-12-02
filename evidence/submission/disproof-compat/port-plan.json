@@ -1,0 +1,59 @@
+{
+  "status": "pure compatibility proof compiled and Std3 audited; official wrapper doc-comment parser repair complete, awaiting root rerun",
+  "native_proved_count": 22,
+  "native_final_module_present": true,
+  "native_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "compat_toolchain": "leanprover/lean4:v4.33.1",
+  "compat_mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "target": "not NgeSubmission.NgeOriginalConjecture",
+  "required_closed_elimination": "obtain A from existential, instantiate checked uniform native negative theorem at K=LaurentPolynomial Complex, t=formalT, displayed mode",
+  "preparation_only": false,
+  "known_necessary_api_adaptations": [
+    {
+      "identifier": "YoungDiagram.ofPartition",
+      "disposition": "exact upstream definition already available from NgeSubmission.Source; do not duplicate"
+    },
+    {
+      "imports": "native Mathlib.Basic.Complex.Basic and partition/YoungDiagram path",
+      "disposition": "compatibility package may import existing NgeSubmission.Source/Mathlib instead; no upstream rebuilding"
+    }
+  ],
+  "minimal_closure_policy": "After the checked final module exists, walk actual referenced native declarations and local helpers; port that actual transitive source closure only. Evolving scratch imports are not proof or closure acceptance.",
+  "excluded_unless_actually_used": [
+    "full owner/Mackey library",
+    "whole 21-module proof collection",
+    "unrelated all-size queue or Gaussian proofs",
+    "re-authoring the active final endpoint"
+  ],
+  "compile_lock": "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+  "lean_jobs": 1,
+  "native_workspace_not_edited": true,
+  "one_file_proof_constraints": {
+    "allowed": "Mathlib/official statement imports; used helper definitions/theorems; numerical permitted set_option limits; simp/local simp annotations",
+    "excluded": "audit #commands, custom macros/notation, unsafe/native_decide, attribute commands, double-quote characters",
+    "audit_separate": true
+  },
+  "evolving_candidate_minimal_chain": [
+    "native public Source pure functions",
+    "FourEndpointCrossinglessMatchings",
+    "CanonicalAllSizeFockShiftIdentities (actual needed declarations only)",
+    "Graph matchingGraph/graph_perfect/graph_crossingless prefix",
+    "Geo finite matching classification",
+    "Shapes finite partition/Schur identities",
+    "Vector actual n2 vector evaluation",
+    "FockConnection used degree/shift projections",
+    "Operator actual source Sigma n2 evaluation",
+    "Certificate uniform coefficient contradiction"
+  ],
+  "not_on_evolving_counterproof_import_chain": [
+    "Sampling.lean",
+    "Graph graphArc/graphInside tail and its CanonicalPaidQueue import",
+    "YoungParabolicGaussianSampling and owner proof closure"
+  ],
+  "official_statement_status": "accepted by current upstream checker; intentional positive-main hole only",
+  "official_statement_receipt": "evidence/submission/current-protocol/statement-verdict.json",
+  "official_checker_receipt": "evidence/submission/current-protocol/statement-check-receipt.json",
+  "latest_protocol_ref_owner_verified": "c18e3053 tools check/lint/oma identical to actual checked versions; current batch_pr allows same-batch statement+proof",
+  "verification": "verification.json",
+  "official_candidate_sha256": "5399d9f73d627049a83ce4c08c29fc1a67f1a2a92ea8ab552eb7fdccb70a0245"
+}

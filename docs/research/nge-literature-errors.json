@@ -72,5 +72,17 @@
     "affected_items": [],
     "disposition": "DISMISSED generated reading concern; no original-source defect.",
     "correction": "Read the \u00b1 subscripts accurately; no source correction needed."
+  },
+  {
+    "id": "nge-lemma-3.6.3-missing-schur-multiplicity-proof-display",
+    "source": "arXiv:2302.09354v2",
+    "locator": "printedp91/PDF109, proof of Lemma3.6.3, pure repeated-index paragraph; definitions printedpp83 and90",
+    "claim": "The proof writes p_i^k=sum_(lambda partitions k) p_i^lambda and equates the unweighted partition sum of spreading polynomials to [k]!.",
+    "evidence": "With the standard row-indexed Jacobi\u2013Trudi convention, k3 gives s3=h3, s21=h1h2\u2212h3, s111=h1\u00b3\u22122h1h2+h3. Their unweighted sum is h1\u00b3\u2212h1h2+h3, not h1\u00b3; h1=h2=1,h3=0 gives0 versus1. The correct coefficients are1,2,1. For the valid nested3 matching (1,6)(2,5)(3,4), all marks on line3 give one content fiber,phi1,depth3. Source theta shapes(3),(21),(111) have values1,2,1 at t1, so the unweighted scalar spreading sum is4, whereas [3]!(1)=6. Fresh original images and exact source check are in lemma-3.6.3-proof-display-source-check.md.",
+    "affected_items": [
+      "Proof display in Lemma3.6.3 only; no new formalization endpoint"
+    ],
+    "disposition": "Confirmed missing multiplicity in the proof display. Does NOT establish the whole Lemma3.6.3 false: this example still has ell+1=4 distinct supported monomials, and its total-basis wording is ambiguous. No change to the accepted English construction or n2 obstruction.",
+    "correction": "Schur expansion uses f^lambda coefficients, and the scalar linear extension sp(p_i^k) uses sum f^lambda sp(s_lambda). The vector coefficient definition Eq8 already uses theta_lambda(1)=f^lambda once; inserting a SECOND f there would incorrectly give1,4,1 at k3. Keep scalar linear extension distinct from vector coefficient assignment."
   }
 ]

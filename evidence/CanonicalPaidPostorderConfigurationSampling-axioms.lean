@@ -1,0 +1,2 @@
+import FockCounterexample.CanonicalPaidPostorderConfigurationSampling
+#print axioms CanonicalPaidPostorderConfigurationSampling

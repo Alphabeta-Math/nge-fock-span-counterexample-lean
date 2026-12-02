@@ -1,14 +1,14 @@
 # A two-arc obstruction to Nge’s Fock-span conjecture
 
-A counterexample to Nge’s matching-span Conjecture3.6.4 (arxiv2302.09354v2), with the inherited action specified in §3.1. The independently accepted eleven-page English v3 includes the explicit all-size construction, full compatible Temperley–Lieb assertion, and its uniform refutation. Native Lean verification is in progress.
+A counterexample to Nge’s matching-span Conjecture3.6.4 (arxiv2302.09354v2), with the inherited action specified in §3.1. The independently accepted eleven-page English v3 includes the explicit all-size construction, full compatible Temperley–Lieb assertion, and its uniform refutation. All 22 native endpoints have compiled and passed recursive axiom audits; the continuing coordinator has verified the final proof graph.
 
 The symmetric-channel functional t²([H]+[y²])−t[xy] vanishes on both four-point matching vectors for every alternating coefficient and takes the value2 on the specified braid image. It covers both source grading readings. Xiao’s eligible group dots and adjunction diagrams organize contractions; the all-size construction uses Young-parabolic Grassmannian sampling with a disclosed paid postorder convention. The generalized Mackey theorem is not needed.
 
-[English source](english/nge-fock-span-counterexample.tex) · [All-size appendix](english/full-source-appendix.tex) · [PDF](english/nge-fock-span-counterexample.pdf) · [Source/status review](docs/research/nge-final-status-review.md) · [Final English review](docs/research/english-independent-review-v3.md) · [Independent mathematical review](docs/research/full-source-mathematical-review-v3.md) · [Source findings](docs/literature-errors.md).
+[English source](english/nge-fock-span-counterexample.tex) · [All-size appendix](english/full-source-appendix.tex) · [PDF](english/nge-fock-span-counterexample.pdf) · [Source/status review](docs/research/nge-final-status-review.md) · [Final English review](docs/research/english-independent-review-v3.md) · [Independent mathematical review](docs/research/full-source-mathematical-review-v3.md) · [Source findings](docs/literature-errors.md) · [Resolution and verification report](docs/final-report.md).
 
-The owner selected a full original statement-and-proof submission. The earlier catalogue-notice draft is canceled. LeftToSolve requires its complete statement to merge before a proof PR; the project will prepare and verify both. The separate `lefttosolve/` package retains the checker’s Lean4.33.1 pin; native proof work keeps its existing Lean4.36.0-rc2 pin.
+The owner selected a full original statement-and-proof submission. The earlier catalogue-notice draft is canceled. LeftToSolve’s current batch route permits the complete statement and its disproof in one PR, with source review and a 48-hour credit hold. The separate `lefttosolve/` package retains the checker’s Lean4.33.1 pin; native proof work keeps its existing Lean4.36.0-rc2 pin.
 
-Formal verification in progress.
+Native Steps 2–4 are complete at the pinned Lean 4.36.0-rc2/Mathlib revision. Only `propext`, `Classical.choice` and `Quot.sound` occur in the registered proofs. The complete statement and disproof also passed the local LeftToSolve checker on Lean 4.33.1. Upstream acceptance remains subject to its review process.
 
 [Article](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf) · [Alphabeta Math](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean)
 
@@ -33,20 +33,19 @@ graph TD
   CoefficientCertificateOfNoninvariance["Coefficient certificate of<br/>noninvariance"]
   FullObstructionToTheConjecturedInheritedAction["Full obstruction to the<br/>conjectured inherited action"]
   ObstructionAtEveryNonzeroComplexSpecialization["Obstruction at every nonzero<br/>complex specialization"]
-  ObstructionAtUnitSpecialization["Four-point vectors and<br/>obstruction at t = 1"]
   CanonicalAllSizeSurplusAndDepthIdentities["Surplus and depth identities"]
   YoungParabolicGaussianSampling["Parabolic Gaussian sampling"]
   CanonicalPaidPostorderConfigurationSampling["Configuration sampling and paid<br/>regrouping"]
   CanonicalAllSizeFockShiftIdentities["Canonical Fock shift identities"]
+  OriginalAllSizeInheritedTemperleyLiebConjectureRefutation["Full all-size inherited TL<br/>conjecture refutation"]
   CreationPolynomialFockRealization --> InheritedActionNecessaryCondition
   CreationPolynomialFockRealization --> TwoBoxCreationSchurIdentity
   TwoBoxCreationSchurIdentity --> FourEndpointMarkedCrossConfigurations
   FourEndpointCrossinglessMatchings --> FourEndpointMarkedCrossConfigurations
   FourEndpointMarkedCrossConfigurations --> ActualPrescribedMatchingVectors
   TwoBoxCreationSchurIdentity --> SpecifiedDegreeTwoBraidOperator
-  OrdinaryAdjunctionCupAndCap --> TwoAnnihilationContractionAndAlternatingSplit
-  SpecifiedDegreeTwoBraidOperator --> TwoAnnihilationContractionAndAlternatingSplit
   ActualPrescribedMatchingVectors --> ContractionsAndBraidImage
+  SpecifiedDegreeTwoBraidOperator --> ContractionsAndBraidImage
   TwoAnnihilationContractionAndAlternatingSplit --> ContractionsAndBraidImage
   TwoBoxCreationSchurIdentity --> CreationPolynomialIndependence
   ContractionsAndBraidImage --> CoefficientCertificateOfNoninvariance
@@ -54,10 +53,11 @@ graph TD
   InheritedActionNecessaryCondition --> FullObstructionToTheConjecturedInheritedAction
   CoefficientCertificateOfNoninvariance --> FullObstructionToTheConjecturedInheritedAction
   CoefficientCertificateOfNoninvariance --> ObstructionAtEveryNonzeroComplexSpecialization
-  ObstructionAtEveryNonzeroComplexSpecialization --> ObstructionAtUnitSpecialization
   EligibleLinearGroupDotLabel --> YoungParabolicGaussianSampling
   CanonicalAllSizeSurplusAndDepthIdentities --> CanonicalPaidPostorderConfigurationSampling
   YoungParabolicGaussianSampling --> CanonicalPaidPostorderConfigurationSampling
+  CanonicalAllSizeFockShiftIdentities --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
+  FourEndpointCrossinglessMatchings --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
 ```
 
 [Proof dependency graph](proof-graph.json) includes exact Lean suppliers and coverage.
@@ -74,4 +74,4 @@ The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see 
 - translations/: independently reviewed types and definition values.
 - evidence/: reviews, compiler diagnostics and axiom audits.
 
-Run `lake update`, `lake exe cache get`, then `lake build`. The workflow additionally checks each declaration's axioms, permitting only propext, Classical.choice and Quot.sound.
+See [reproduction instructions](docs/reproduce.md) and [verified artifact restoration](docs/verified-native-preparation.md). Restore the exact compiled native and owner closures, then check `import FockCounterexample`; no upstream or full owner rebuild is needed. The native workflow stops after verified Step 4, as requested; Step 5 remains deferred.

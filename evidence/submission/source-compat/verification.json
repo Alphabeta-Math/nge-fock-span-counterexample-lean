@@ -1,0 +1,72 @@
+{
+  "status": "pure definitions and minimum definitional connections compiled; no conjecture proof supplied",
+  "native_endpoint": "OriginalAllSizeInheritedTemperleyLiebConjectureRefutation",
+  "native_type_sha256": "0f2a18ea3d00ae70ccf221f6e5b7614f70fa68e05990f874c10346d89f732ab2",
+  "positive_body_sha256": "3d2830a98bba5684f7c08f7b95e46bf52ff1889117992ade2f03650b8f5ff2bb",
+  "body_byte_exact": true,
+  "native_current_type_matches": true,
+  "kernel_connections": [
+    "acceptedTypeConnection: original accepted negative TYPE = forall coefficient contexts, units and modes, not exported FullInheritedTLClaim",
+    "closedStatementConnection: NgeOriginalConjecture = exists A in LaurentPolynomial Complex units, FullInheritedTLClaim R formalT A displayedMode"
+  ],
+  "axiom_whitelist": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "recursive_axioms": {
+    "acceptedTypeConnection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NgeSubmission.FullInheritedTLClaim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NgeSubmission.formalT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NgeSubmission.NgeOriginalConjecture": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "closedStatementConnection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "compile_source_exit_code": 0,
+  "compile_connection_exit_code": 0,
+  "template_holes": 1,
+  "source_holes": 0,
+  "no_upstream_build_or_update": true,
+  "native_workspace_not_edited_by_this_task": true,
+  "files_sha256": {
+    "lefttosolve/NgeSubmission/Source.lean": "4482ec75e197e2bf1f5d542e9be230850ae4fddb30d8f5995d77d37fce26869f",
+    "submission/StatementCandidate.lean.in": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+    "evidence/submission/source-compat/DefinitionConnection.lean": "0ebdf25e3faf30a07507112c2d4d7d7727eab2e3212237cb75ccb69504279a26",
+    "lefttosolve/.lake/build/lib/lean/NgeSubmission/Source.olean": "a1bd0754f0b4162a6b9b1a5378eed236c6bdc6b709849bd2ae1e4e8c322187fc",
+    "evidence/submission/source-compat/accepted-endpoint-type.txt": "7bf43768bc3e78c0b03bcea3a3a68389a4498871664ea9954ccb17274e4a3066",
+    "evidence/submission/source-compat/accepted-claim-body.txt": "1249be8a5d178dbe841314d315432aca06a54fce39fe974262b0e87fcc5242ec",
+    "evidence/submission/source-compat/compile-source.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/submission/source-compat/compile-connection.log": "d4400977708fe0f63f89c23d2858d133f109278ad93fbe11c4ad55fd2d19cb9e",
+    "evidence/submission/source-compat/comment-disclosure-refresh.json": "352b1aab43e122a697b048b8ee5489dd68f041b4ec95cc589ad90497e420fa3d",
+    "evidence/submission/source-compat/comment-disclosure.patch": "838c1f9b0843c7ed1a7f7278cbc8c01c959dbd4cb2c67e4abc4b0e461d300470"
+  },
+  "comment_only_disclosure_refresh": {
+    "receipt": "evidence/submission/source-compat/comment-disclosure-refresh.json",
+    "patch": "evidence/submission/source-compat/comment-disclosure.patch",
+    "recompiled": false,
+    "definitions_and_main_statement_unchanged": true,
+    "compiled_source_sha256": "9c030d6f0b7a160443d8a13fb209ce9aae9ae3564c579e51094109b102275fc3",
+    "current_source_sha256": "4482ec75e197e2bf1f5d542e9be230850ae4fddb30d8f5995d77d37fce26869f",
+    "compiled_definition_connection_unchanged": true,
+    "historical_compiler_receipts_preserved": true
+  }
+}

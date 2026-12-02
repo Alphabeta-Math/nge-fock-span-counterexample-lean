@@ -1,0 +1,12 @@
+{
+  "time_utc": "2026-12-02T10:14:53.724274+00:00",
+  "cause": "Official wrapper scoped set_options split seven copied /-- documentation comments from their declarations.",
+  "repair": "Generator converts copied /-- openers to ordinary /- comment openers before inserting scoped options. All comment text and mathematical declaration bodies remain unchanged.",
+  "previous_official_candidate_sha256": "e3348c8d37854441a35ad081864ad6e7be52fd8fbff63794470cb8bd7c09e95a",
+  "repaired_official_candidate_sha256": "5399d9f73d627049a83ce4c08c29fc1a67f1a2a92ea8ab552eb7fdccb70a0245",
+  "pure_disproof_sha256": "deaf2faf09bccd562f426a01b28567e10e453f832e199381904d760f71c7b6ff",
+  "pure_proof_unchanged": true,
+  "prior_compile_and_audit_reused": true,
+  "pure_proof_or_audit_recompiled": false,
+  "official_compilation": "Root reruns only official wrapper check."
+}

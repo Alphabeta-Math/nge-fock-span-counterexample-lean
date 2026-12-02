@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-12-02T10:01:30.869695+00:00",
+  "url": "https://lefttosolve.com/api/problems/arxiv-2302.09354",
+  "status": 200,
+  "response_sha256": "2bf20b897fd61f663af6397083cb5b2e250848de61e2a7a969154f095341ac22",
+  "category": "unformalized",
+  "solution": null,
+  "lean": "",
+  "decl": "",
+  "file": "",
+  "steps": [],
+  "scope": "Current catalogue record; not an exhaustive worldwide literature or differently-labelled PR search."
+}

@@ -1,0 +1,46 @@
+import FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities
+import FockCounterexample.YoungParabolicGaussianSampling
+
+open Finset
+#check Finset.card_filter
+#check Finset.card_eq_sum_card_fiberwise
+#check Finset.sum_fiberwise_of_maps_to
+#check Finset.card_subtype
+#check Finset.card_attach
+#check Finset.card_Iio
+#check Fin.card_Iio
+#check Finset.orderIsoOfFin
+#check Finset.orderEmbOfFin
+#check Finset.card_filter_eq_iff
+#check Finset.card_filter_add_card_filter_not
+#check Finset.card_bij
+#check Finset.card_congr
+#check Finset.min'
+#check Finset.min'_le
+#check Finset.le_min'
+#check Finset.max'_le
+#check Finset.le_max'
+#check Finset.min'_mem
+#check Finset.image_min'
+#check Finset.sum_filter
+#check Finset.sum_comm
+#check Finset.sum_eq_single
+#check Fin.sum_univ_succ
+#check Equiv.ofBijective
+#check WellFounded.fix_eq
+#check Finset.prod_pow_eq_pow_sum
+#check Fintype.prod_sum
+#check Finset.sum_attach
+#check Fintype.sum_subtype
+#check Finset.ssubset_iff_subset_ne
+#check Finset.ssubset_iff_subset_ne
+#check ssubset_of_subset_of_ne
+#check Finset.Subset.antisymm
+#check Fintype.sum_equiv
+#check Function.Bijective
+#check Finset.card_sdiff
+#check Equiv.subtypeEquiv
+#check Finset.sum_bij
+#check Finset.sum_nbij
+#print axioms CanonicalAllSizeSurplusAndDepthIdentities
+#print axioms GaussianSamplingAux.successive

@@ -1,0 +1,34 @@
+{
+  "source_sha256": "0fd58e5041e0d584ccfc01aeb904024562ba7d22ca9b3508192220582131ec50",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FockCounterexample/YoungParabolicGaussianSampling.olean",
+      "FockCounterexample/YoungParabolicGaussianSampling.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/YoungParabolicGaussianSampling-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'YoungParabolicGaussianSampling' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "8c22580520f1a468210ee113cb207339122136dbaf043b5ca2148c3dd05dacea",
+  "olean_sha256": "56bbabddfd028abe99c422dadd9afd6a151b99f7d277fe671a5aa5a1696af4c3"
+}

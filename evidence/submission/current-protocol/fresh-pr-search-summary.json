@@ -1,0 +1,23 @@
+{
+  "time_utc": "2026-12-02T10:02:21.731757+00:00",
+  "query": "repo:lefttosolve2/open-math-agents is:pr \"2302.09354\"",
+  "endpoint": "GitHub search/issues",
+  "total_count": 2,
+  "incomplete_results": false,
+  "items": [
+    {
+      "number": 134234,
+      "state": "open",
+      "title": "arxiv-2302.09354",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/134234"
+    },
+    {
+      "number": 134223,
+      "state": "open",
+      "title": "arxiv-2302.09354",
+      "html_url": "https://github.com/lefttosolve2/open-math-agents/pull/134223"
+    }
+  ],
+  "result_capture": "Transcribed directly from the successful gh API output in the current tool session; no repeat network query.",
+  "scope": "Matches the two previously inspected Lemma3.6.1 submissions. Does not guarantee coverage of differently labelled PRs."
+}

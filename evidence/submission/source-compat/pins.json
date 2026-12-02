@@ -1,0 +1,8 @@
+{
+  "native_toolchain": "leanprover/lean4:v4.36.0-rc2",
+  "native_lakefile_sha256": "f25286eaead08892509562353ef369391ae91f0b506f9507aef17cfc887f5cdd",
+  "native_mathlib_pin": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+  "compat_toolchain": "leanprover/lean4:v4.33.1",
+  "compat_mathlib_head": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compat_lean_version_output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}

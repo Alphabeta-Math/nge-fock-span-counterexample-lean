@@ -1,0 +1,6 @@
+import FockCounterexample.CanonicalAllSizeSurplusAndDepthIdentities
+import FockCounterexample.YoungParabolicGaussianSampling
+import FockCounterexample.CanonicalPaidPostorderConfigurationSampling
+import FockCounterexample.CanonicalAllSizeFockShiftIdentities
+import FockCounterexample.FourEndpointCrossinglessMatchings
+#check LaurentPolynomial.T

@@ -25,8 +25,6 @@ graph TD
   CreationPolynomialFockRealization --> SpecifiedDegreeTwoBraidOperator
   TwoBoxCreationSchurIdentity --> SpecifiedDegreeTwoBraidOperator
   TwoAnnihilationContractionAndAlternatingSplit["TwoAnnihilationContractionAndAlternatingSplit"]
-  SpecifiedDegreeTwoBraidOperator --> TwoAnnihilationContractionAndAlternatingSplit
-  OrdinaryAdjunctionCupAndCap --> TwoAnnihilationContractionAndAlternatingSplit
   ContractionsAndBraidImage["ContractionsAndBraidImage"]
   SpecifiedDegreeTwoBraidOperator --> ContractionsAndBraidImage
   TwoAnnihilationContractionAndAlternatingSplit --> ContractionsAndBraidImage
@@ -49,8 +47,6 @@ graph TD
   CoefficientCertificateOfNoninvariance --> ObstructionAtEveryNonzeroComplexSpecialization
   ObstructionAtUnitSpecialization["ObstructionAtUnitSpecialization"]
   ObstructionAtEveryNonzeroComplexSpecialization --> ObstructionAtUnitSpecialization
-  ActualPrescribedMatchingVectors --> ObstructionAtUnitSpecialization
-  ContractionsAndBraidImage --> ObstructionAtUnitSpecialization
   CanonicalAllSizeSurplusAndDepthIdentities["CanonicalAllSizeSurplusAndDepthIdentities"]
   YoungParabolicGaussianSampling["YoungParabolicGaussianSampling"]
   EligibleLinearGroupDotLabel --> YoungParabolicGaussianSampling
@@ -59,9 +55,6 @@ graph TD
   YoungParabolicGaussianSampling --> CanonicalPaidPostorderConfigurationSampling
   CanonicalAllSizeFockShiftIdentities["CanonicalAllSizeFockShiftIdentities"]
   OriginalAllSizeInheritedTemperleyLiebConjectureRefutation["OriginalAllSizeInheritedTemperleyLiebConjectureRefutation"]
-  CanonicalAllSizeSurplusAndDepthIdentities --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
-  YoungParabolicGaussianSampling --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
-  CanonicalPaidPostorderConfigurationSampling --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
   CanonicalAllSizeFockShiftIdentities --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
   FourEndpointCrossinglessMatchings --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
 ```

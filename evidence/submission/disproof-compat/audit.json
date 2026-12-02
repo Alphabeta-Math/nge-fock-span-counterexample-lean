@@ -1,0 +1,22 @@
+{
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "240s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/disproof-compat/Audit.lean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/lefttosolve",
+  "started_at": "2026-12-02T10:11:14.530971+00:00",
+  "ended_at": "2026-12-02T10:12:14.881313+00:00",
+  "elapsed_seconds": 60.35069247300271,
+  "exit_code": 0,
+  "source_sha256": "5489f03f6fd76c6ce7245605a8566b68a255ead7f60288f60166be54837e3603",
+  "disproof_sha256": "deaf2faf09bccd562f426a01b28567e10e453f832e199381904d760f71c7b6ff",
+  "olean_sha256": "c887198e9a7c9fc0749b278e7c306f5fbf4ca8b0ab3fb8e882b7573d9237a1c9"
+}

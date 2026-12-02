@@ -1,0 +1,2 @@
+import FockCounterexample.CanonicalAllSizeFockShiftIdentities
+#print axioms CanonicalAllSizeFockShiftIdentities

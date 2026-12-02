@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-12-02T08:50:54.877069+00:00",
+  "reason": "Public export is a Step4 support/delivery requirement; Step3 accepts complete explicit local-let endpoints.",
+  "english_changed": false,
+  "review_credit_changed": false,
+  "proof_credit_changed": false,
+  "preserved_translations": 21,
+  "preserved_proofs": 17,
+  "fresh_reviews_required": true,
+  "candidate": "faithful-local-let-candidate.json"
+}

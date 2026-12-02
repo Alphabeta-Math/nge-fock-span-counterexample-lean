@@ -1,0 +1,6 @@
+'acceptedTypeConnection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NgeSubmission.FullInheritedTLClaim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NgeSubmission.formalT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NgeSubmission.NgeOriginalConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+NgeOriginalConjecture : Prop
+'closedStatementConnection' depends on axioms: [propext, Classical.choice, Quot.sound]

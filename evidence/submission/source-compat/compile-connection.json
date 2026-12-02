@@ -1,0 +1,23 @@
+{
+  "command": [
+    "flock",
+    "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+    "timeout",
+    "--kill-after=8s",
+    "180s",
+    "lake",
+    "env",
+    "lean",
+    "-j1",
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/submission/source-compat/DefinitionConnection.lean"
+  ],
+  "cwd": "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/lefttosolve",
+  "started_at": "2026-12-02T09:31:18.671426+00:00",
+  "ended_at": "2026-12-02T09:34:41.176909+00:00",
+  "exit_code": 0,
+  "stdout": "'acceptedTypeConnection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NgeSubmission.FullInheritedTLClaim' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NgeSubmission.formalT' depends on axioms: [propext, Classical.choice, Quot.sound]\n'NgeSubmission.NgeOriginalConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]\nNgeOriginalConjecture : Prop\n'closedStatementConnection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "connection_source_sha256": "0ebdf25e3faf30a07507112c2d4d7d7727eab2e3212237cb75ccb69504279a26",
+  "pure_source_sha256": "9c030d6f0b7a160443d8a13fb209ce9aae9ae3564c579e51094109b102275fc3",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_rev": "0df444a360eaa60ab8c11dca51a86af692955474"
+}

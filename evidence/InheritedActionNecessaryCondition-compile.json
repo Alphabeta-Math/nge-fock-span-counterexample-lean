@@ -29,6 +29,6 @@
     "output": "'InheritedActionNecessaryCondition' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
   },
   "ok": true,
-  "workspace_sha256": "56506208034478d577762072549fc154c0f9715c9253e2395ee6d00b2b331712",
+  "workspace_sha256": "8c22580520f1a468210ee113cb207339122136dbaf043b5ca2148c3dd05dacea",
   "olean_sha256": "a49ec82c87c93fb7fd268a8d90a533aa9c6bb7459f040fc853a86137fd929df4"
 }

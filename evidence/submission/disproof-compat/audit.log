@@ -1,0 +1,4 @@
+'ngeExactNativeTypePort' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ngeCompatClaimConnection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FockCounterexample.AllSizeSource.Finite.uniformRefutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ngeClosedDisproof' depends on axioms: [propext, Classical.choice, Quot.sound]

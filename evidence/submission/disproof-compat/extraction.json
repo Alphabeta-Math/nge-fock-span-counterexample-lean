@@ -1,0 +1,29 @@
+{
+  "native_final_proved": true,
+  "native_main_sha256": "d86a4edce8772a1ca31c54c850fb30e2166787c247c649e6f320ca9914eee908",
+  "canonical_fock_supplier_sha256": "4d585a3eb119f9bc0224e858be9730ca31a0e1b0b5a8d0420c6ff866bb88096c",
+  "matching_classification_supplier_sha256": "180c376e7cfa749857dc8dc6ed5a7067245cc53e3d23379b54e79b610b27b04c",
+  "copied_native_main_line_ranges": [
+    [
+      62,
+      321
+    ],
+    [
+      330,
+      362
+    ],
+    [
+      873,
+      1619
+    ]
+  ],
+  "canonical_fock_supplier_lines": "10 through end, original imports replaced by NgeSubmission.Source import",
+  "matching_supplier_lines": "4 through end, original imports replaced by NgeSubmission.Source import",
+  "excluded_native_main_lines": "363\u2013871: unused graph queue/Gaussian bridges; 1621 onwards: redundant full selfcontained type restatements and wrappers",
+  "backports": "Four exact native Mathlib lemmas: YoungDiagram.card_transpose, sum_rowLens_eq_card, rowLens_ofPartition_eq_sort_parts, card_ofPartition; Source already supplies exact ofPartition definition",
+  "added_connection": "ngeCompatClaimConnection proved by rfl; added closed existential elimination wrapper ngeClosedDisproof",
+  "proof_body_edits": "Only direct API renames and removal of redundant Finsupp.single_apply rewrite; complete diff in native-body-api-adaptations.patch",
+  "compat_disproof_sha256": "deaf2faf09bccd562f426a01b28567e10e453f832e199381904d760f71c7b6ff",
+  "actual_compile": "compile-disproof-3.json, exit0",
+  "recursive_axioms": "audit.json/log; all four audited declarations Std3 only"
+}

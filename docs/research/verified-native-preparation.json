@@ -1,0 +1,47 @@
+{
+  "files_sha256": {
+    "docs/reproduce.md": "0811da328451c1bdce3c6bec8a1ce5b982cb8c2cadbd356da28b167ffa5bd16a",
+    "docs/verified-native-preparation.md": "1f7c01eeed9f54f924661e1dd7a57420079996efb723cd8aad407075b64df7b8",
+    "scripts/prepare_verified.py": "66e9edddddf07cd3e60fd93ee2225d61d7e23e0db3ffc0f7a9cb6701d05281db"
+  },
+  "future_final_audit": "one direct Lean aggregate-root invocation imports all restored modules and prints all22 recursive axiom sets",
+  "future_snapshot_gate": "all22 successful bound native receipts and actual artifacts; same continuing coordinator; exact verified graph and matching verify receipt; controller exited",
+  "kind": "delivery-preparation-only",
+  "not_performed": {
+    "aggregate_root_installation": true,
+    "lean_compilation": true,
+    "native_snapshot": true,
+    "native_state_edit": true,
+    "native_step5_complete_claim": true,
+    "new_axiom_audit": true,
+    "proof_module_edit": true,
+    "upstream_rebuild": true
+  },
+  "observed_native_state": {
+    "controller_lock_present": true,
+    "coordinator_session": "01a2359e-0737-7862-b366-85d9390db56b",
+    "graph_verified": false,
+    "planned": 22,
+    "proved": 22
+  },
+  "validation": {
+    "actual_completed_local_import_closure_modules": 22,
+    "actual_completed_source_receipt_olean_bindings": 22,
+    "additional_imported_local_support_modules": [],
+    "existing_owner_archives_exact_members_and_artifact_hashes": "passed read-only:28 artifact files in14module closure;295 in59module closure",
+    "generated_aggregate_imports": 22,
+    "generated_recursive_axiom_commands": 22,
+    "import_header_nested_comments_and_quoted_markers": "passed",
+    "incomplete_snapshot_gate": "correctly rejected missing final item",
+    "owner_manifest_module_counts": [
+      14,
+      59
+    ],
+    "owner_overlap_same_source_olean_hashes": 14,
+    "pending_graph_gate": "correctly rejected unverified final coordinator graph after22/22 proofs",
+    "python_syntax": "passed",
+    "stored_recursive_axiom_receipts": "Std3 subsets only",
+    "temporary_archive_determinism": "passed",
+    "temporary_archive_tamper_rejection": "passed"
+  }
+}

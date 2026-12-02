@@ -1,11 +1,11 @@
 {
   "stage": "prepared locally; not committed, pushed or deployed",
-  "time_utc": "2026-12-02T06:49:28.304698+00:00",
+  "time_utc": "2026-12-02T09:47:27.553475+00:00",
   "site_repository": "https://github.com/Alphabeta-Math/getcurious",
   "site_base_commit": "601e0c74462018551c80021195eae0cc429d3a5f",
   "page": "pages/math.html",
-  "page_sha256": "4b7e75c6c8d6f26846b178ccc75bfe603573391f68ca648a879bf0939d0f204c",
-  "pdf_sha256": "41f58114f0cce6e716465f7022efb7358f4f7ce4f53210c8c8bb427d9a72fc86",
+  "page_sha256": "c7ab81596ae5edbcc037b4a7498dfd2625ea5cff56e338ebe86aa9d46374ff5d",
+  "pdf_sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
   "preserved_prior_download_links": [
     "/downloads/affine-frobenius-brauer-counterexample.pdf",
     "/downloads/fused-antisymmetrizer-kernel-and-centrality.pdf",
@@ -18,5 +18,6 @@
   "pagefind_version": "1.5.2",
   "indexed_pages": 62,
   "lean_verification_claim": false,
-  "revision": "independently reviewed English v2, both source grading readings"
+  "revision": "independently reviewed frozen English v3; all-size construction and uniform refutation",
+  "pages": 11
 }

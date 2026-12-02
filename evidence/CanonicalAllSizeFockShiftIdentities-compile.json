@@ -1,0 +1,34 @@
+{
+  "source_sha256": "4d585a3eb119f9bc0224e858be9730ca31a0e1b0b5a8d0420c6ff866bb88096c",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FockCounterexample/CanonicalAllSizeFockShiftIdentities.olean",
+      "FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/CanonicalAllSizeFockShiftIdentities-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'CanonicalAllSizeFockShiftIdentities' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "8c22580520f1a468210ee113cb207339122136dbaf043b5ca2148c3dd05dacea",
+  "olean_sha256": "3de83bd512c134aac9cf13562ca5b0c1af89cdddbab8665d8b3ef8983b7120fa"
+}

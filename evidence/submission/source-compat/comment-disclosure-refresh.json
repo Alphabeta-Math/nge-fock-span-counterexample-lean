@@ -1,0 +1,25 @@
+{
+  "date_utc": "2026-12-02T09:47:05.443188+00:00",
+  "kind": "exactly two self-contained source-reading disclosure paragraphs added inside each existing module header",
+  "files": [
+    {
+      "path": "lefttosolve/NgeSubmission/Source.lean",
+      "before_sha256": "9c030d6f0b7a160443d8a13fb209ce9aae9ae3564c579e51094109b102275fc3",
+      "after_sha256": "4482ec75e197e2bf1f5d542e9be230850ae4fddb30d8f5995d77d37fce26869f",
+      "definition_and_remaining_code_suffix_sha256": "6e355571935afe3cbbf80bc1b2475bbc47a266289d12b52d5f870639af98121c",
+      "all_text_from_first_namespace_onward_byte_identical": true
+    },
+    {
+      "path": "submission/StatementCandidate.lean.in",
+      "before_sha256": "1368f9cf541aae4092d3847977132f4c3222cba8fb86096ea3afb05a3f429d87",
+      "after_sha256": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+      "definition_and_remaining_code_suffix_sha256": "b2dd426d6f69afe596ba95e527521e563c201bf0113e52b04d89bb41882f3794",
+      "all_text_from_first_namespace_onward_byte_identical": true
+    }
+  ],
+  "added_header_text": "\nWe use a disclosed canonical refinement of source pp. 87-89: process the\narc forest in postorder, pay the full Gaussian origin-word allocation\nbefore collapsing contiguous columns with identical retained-row support,\nand retain their ordered surplus queue. The source does not print this\nfull bookkeeping, and equality of all partial fence orders is not assumed.\n\nOn source p. 90 the displayed grading is theta(t)*phi(t^2)*t^(-ell),\nimplemented by mode 1. The worked alternating example's simplified powers\ninstead use theta(t^2)*phi(t^2)*t^(-ell), implemented by mode 2. Both modes\nare defined explicitly; the official original statement uses mode 1.\n",
+  "mathematical_definitions_changed": false,
+  "template_main_statement_or_hole_changed": false,
+  "recompiled": false,
+  "compilation_evidence_disposition": "Historical compile-source.json and compile-connection.json keep their actual original input hashes and are not rewritten. All mathematical/code text from the first namespace onward is byte-identical; prior kernel and axiom connections therefore concern the unchanged definitions. Current full-file hashes are refreshed in verification.json. No new compiler invocation is claimed."
+}

@@ -1,0 +1,40 @@
+--- lefttosolve/NgeSubmission/Source.lean (compiled before comment disclosure)
++++ lefttosolve/NgeSubmission/Source.lean (comment disclosure refreshed)
+@@ -18,6 +18,17 @@
+ reading are disclosed in docs/research/lefttosolve-closed-statement-reading.md.
+ A coefficient-extension reading is a separate variant covered by the
+ stronger negative theorem; it is not silently substituted here.
++
++We use a disclosed canonical refinement of source pp. 87-89: process the
++arc forest in postorder, pay the full Gaussian origin-word allocation
++before collapsing contiguous columns with identical retained-row support,
++and retain their ordered surplus queue. The source does not print this
++full bookkeeping, and equality of all partial fence orders is not assumed.
++
++On source p. 90 the displayed grading is theta(t)*phi(t^2)*t^(-ell),
++implemented by mode 1. The worked alternating example's simplified powers
++instead use theta(t^2)*phi(t^2)*t^(-ell), implemented by mode 2. Both modes
++are defined explicitly; the official original statement uses mode 1.
+ 
+ This file contains definitions only. It grants no proof of the conjecture
+ or its refutation. The official statement template is outside this library.
+--- submission/StatementCandidate.lean.in (compiled before comment disclosure)
++++ submission/StatementCandidate.lean.in (comment disclosure refreshed)
+@@ -20,6 +20,17 @@
+ reading are disclosed in docs/research/lefttosolve-closed-statement-reading.md.
+ A coefficient-extension reading is a separate variant covered by the
+ stronger negative theorem; it is not silently substituted here.
++
++We use a disclosed canonical refinement of source pp. 87-89: process the
++arc forest in postorder, pay the full Gaussian origin-word allocation
++before collapsing contiguous columns with identical retained-row support,
++and retain their ordered surplus queue. The source does not print this
++full bookkeeping, and equality of all partial fence orders is not assumed.
++
++On source p. 90 the displayed grading is theta(t)*phi(t^2)*t^(-ell),
++implemented by mode 1. The worked alternating example's simplified powers
++instead use theta(t^2)*phi(t^2)*t^(-ell), implemented by mode 2. Both modes
++are defined explicitly; the official original statement uses mode 1.
+ 
+ This template contains pure definitions and one intentionally unproved main.
+ It grants no proof of the conjecture or its refutation and is outside the

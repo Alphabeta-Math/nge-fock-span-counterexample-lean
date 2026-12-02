@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mathematics articles on Get Curious — proofs, structures, and the strange machinery behind numbers." />
+  <title>Mathematics — Get Curious</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content="Get Curious" />
+  <meta property="og:title"       content="Mathematics — Get Curious" />
+  <meta property="og:description" content="Proofs, structures, and the strange machinery behind numbers." />
+  <meta property="og:url"         content="https://getcurious.cc/pages/math" />
+  <meta property="og:image"       content="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&h=630&fit=crop&q=80&auto=format" />
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"      content="Mathematics — Get Curious" />
+  <meta name="twitter:description" content="Proofs, structures, and the strange machinery behind numbers." />
+  <meta name="twitter:image"      content="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1200&h=630&fit=crop&q=80&auto=format" />
+  <link rel="canonical"           href="https://getcurious.cc/pages/math" />
+  <link rel="alternate" type="application/rss+xml" title="Get Curious" href="https://getcurious.cc/feed.xml" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Mathematics — Get Curious",
+    "url": "https://getcurious.cc/pages/math",
+    "description": "Proofs, structures, and the strange machinery behind numbers.",
+    "publisher": { "@type": "Organization", "name": "Get Curious" }
+  }
+  </script>
+  <script defer data-domain="getcurious.cc" src="https://plausible.io/js/script.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../style.css" />
+  <script src="../script.js" defer></script>
+  <script src="../js/articles-render.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Primary">
+      <a class="brand" href="../" aria-label="Get Curious — home">
+        <span class="brand-mark" aria-hidden="true">∮</span>
+        <span class="brand-name">Get&nbsp;Curious</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-menu" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <ul id="primary-menu" class="nav-list">
+        <li><a href="math">Math</a></li>
+        <li><a href="physics">Physics</a></li>
+        <li><a href="tech">Tech</a></li>
+        <li><a href="misc">Miscellany</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="category-head container">
+      <p class="kicker">Category</p>
+      <h1>Mathematics</h1>
+      <p class="lede">Proofs, structures, and the strange machinery behind numbers. From elementary results that hide unexpected depth, to ideas that took the rest of mathematics centuries to catch up with.</p>
+    </section>
+
+    <section class="series-resource container" aria-label="Nge Fock-span counterexample">
+      <a class="series-resource-card" href="/downloads/nge-fock-span-counterexample.pdf">
+        <span class="series-resource-kicker">Ian Xiao · 11 pages · PDF</span>
+        <span class="series-resource-title">A two-arc obstruction to Nge’s Fock-span conjecture</span>
+        <span class="series-resource-description">The full all-size matching-span conjecture and its refutation by an exact four-point coefficient obstruction. Creation–annihilation string diagrams organize the symmetric and alternating channels; Young-parabolic sampling specifies the counting-fence construction under an explicit paid postorder convention.</span>
+        <span class="series-resource-action">Read proof (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+      <p><a href="https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean">LaTeX, Lean sources and verification records</a></p>
+    </section>
+
+    <section class="series-resource container" aria-label="Affine Frobenius Brauer counterexample">
+      <a class="series-resource-card" href="/downloads/affine-frobenius-brauer-counterexample.pdf">
+        <span class="series-resource-kicker">Ian Xiao · 5 pages · PDF</span>
+        <span class="series-resource-title">A zero bubble in the affine Frobenius–Brauer basis conjecture</span>
+        <span class="series-resource-description">A counterexample to Samchuck-Schnarch’s Conjecture 4.4. Finite linear group-dot labels and cup/cap token slides exhibit an admissible zero bubble over the complex group algebra of S₃, so the proposed set cannot be a basis.</span>
+        <span class="series-resource-action">Read proof (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+      <p><a href="https://github.com/Alphabeta-Math/affine-frobenius-brauer-counterexample-lean">LaTeX, Lean sources and verification records</a></p>
+    </section>
+
+    <section class="series-resource container" aria-label="Fused Hecke kernel generation and centrality proof">
+      <a class="series-resource-card" href="/downloads/fused-antisymmetrizer-kernel-and-centrality.pdf">
+        <span class="series-resource-kicker">Ian Xiao · 12 pages · PDF</span>
+        <span class="series-resource-title">Kernel generation and centrality in fused Hecke algebras</span>
+        <span class="series-resource-description">An English proof of Crampé–Poulain d’Andecy Conjectures 9.2 and 9.3 using bimodule string diagrams, parabolic Mackey compression and trace-dual curls. All 43 Lean endpoints, including the original kernel-generation theorem, are verified. Both pinned-workspace replays and exact-type/standard-axiom audits have passed.</span>
+        <span class="series-resource-action">Read proof (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+      <p><a href="https://github.com/Alphabeta-Math/fused-antisymmetrizer-centrality-lean">LaTeX, Lean sources and verification records</a> · <a href="/downloads/fused-antisymmetrizer-centrality.pdf">Earlier centrality-only PDF</a></p>
+    </section>
+
+    <section class="series-resource container" aria-label="Foulkes partial results">
+      <a class="series-resource-card" href="/downloads/foulkes-partial-results.pdf">
+        <span class="series-resource-kicker">Ian Xiao · 22 pages · PDF</span>
+        <span class="series-resource-title">Foulkes Modules: Positive Counts and Parabolic Branching</span>
+        <span class="series-resource-description">Positive counts for three-row Foulkes constituents, a branching nonvanishing formula and supporting calculations. The two main partial results have Lean formalizations; the full uniform decomposition problem remains open.</span>
+        <span class="series-resource-action">Read article (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+      <p><a href="https://github.com/Alphabeta-Math/foulkes-parabolic-lean">LaTeX, Lean sources and verification records</a></p>
+    </section>
+
+    <section class="series-resource container" aria-label="Mathematics notes">
+      <a class="series-resource-card" href="/downloads/abelian-categories-and-bimodules-lecture-notes.pdf">
+        <span class="series-resource-kicker">Notes · 10 chapters · PDF</span>
+        <span class="series-resource-title">Abelian categories and bimodules</span>
+        <span class="series-resource-description">Follow the series from categorical foundations through tensor functors and Morita equivalence, with the proofs and examples collected in one volume.</span>
+        <span class="series-resource-action">Read notes (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+
+    <section class="series-resource container" aria-label="Mixed Hom proof">
+      <a class="series-resource-card" href="/downloads/wreath-mixed-hom.pdf">
+        <span class="series-resource-kicker">English proof · PDF</span>
+        <span class="series-resource-title">Mixed Hom spaces in the binary wreath-product tower</span>
+        <span class="series-resource-description">Recursive bases, explicit maps and a dimension formula for mixed induction–restriction bimodule Hom spaces, with a companion Lean formalization.</span>
+        <span class="series-resource-action">Read proof (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+    </section>
+
+    <section class="series-resource container" aria-label="One-step wreath algebra proof">
+      <a class="series-resource-card" href="/downloads/wreath-one-step-presentation.pdf">
+        <span class="series-resource-kicker">English proof · PDF</span>
+        <span class="series-resource-title">A one-step wreath algebra: integral presentation and modular kernel</span>
+        <span class="series-resource-description">Ian Xiao’s integral presentation and exact coefficient-ring kernel for a one-step wreath algebra, with checked Lean proofs.</span>
+        <span class="series-resource-action">Read proof (PDF) <span aria-hidden="true">↗</span></span>
+      </a>
+      <p><a href="https://github.com/Alphabeta-Math/wreath-one-step-presentation-lean">Lean sources and verification records</a></p>
+    </section>
+
+    <section class="container">
+      <ul id="article-list" class="article-grid" data-category="math"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Get Curious. Written and maintained by one person, for now.</p>
+      <p class="footer-sub">Built with stubborn curiosity and a lot of caffeine.</p>
+    </div>
+  </footer>
+</body>
+</html>
