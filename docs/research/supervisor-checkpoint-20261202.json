@@ -1,0 +1,68 @@
+{
+  "time_utc": "2026-12-02T06:13:50.966924+00:00",
+  "objective": "Complete native Lean Steps2\u20134 for the English counterexample, publish PDF to getcurious.cc, submit LeftToSolve PR in authorized chosen format.",
+  "english": {
+    "mathematical_status": "complete; final independent manuscript review ACCEPT",
+    "pdf_sha256": "bb415c14326718d30b5c05d8ea5c7a20c1045d671ab719e96afaf62e8fa86695",
+    "pages": 5
+  },
+  "native": {
+    "controller_service": "nge-fock-20261202-resume.service",
+    "controller_scope": "lean-controller-bdf33654f5ce89cb.scope",
+    "slice": "leanworkflow-bdf33654f5ce89cb.slice",
+    "supervision_timer": "nge-fock-supervision-20261202.timer",
+    "stage": "Step3",
+    "items": 17,
+    "accepted_translations": [
+      "FourEndpointCrossinglessMatchings",
+      "OrdinaryAdjunctionCupAndCap",
+      "EligibleLinearGroupDotLabel",
+      "CreationPolynomialFockRealization",
+      "TwoStrandGroupAlgebraProjectors",
+      "TwoBoxCreationSchurIdentity",
+      "CreationPolynomialIndependence",
+      "SpecifiedDegreeTwoBraidOperator",
+      "FourEndpointMarkedCrossConfigurations",
+      "TwoAnnihilationContractionAndAlternatingSplit",
+      "ActualPrescribedMatchingVectors",
+      "ContractionsAndBraidImage"
+    ],
+    "proved": [],
+    "deferCloseout": true,
+    "proofTeams": 4
+  },
+  "next_maintenance": {
+    "reason": "Owner definitions reference MackeyDiagrams and the exact14module closure is already staged/audited; input imports are not configured yet.",
+    "safe_checkpoint": "After allStep3 endpoints accepted, at first coordinator call once proofCoordinatorSession has been persisted, before any proofauthor dispatch. Preserve/resume SAME native coordinator session.",
+    "input_itemImports_to_add": {
+      "EligibleLinearGroupDotLabel": [
+        "MackeyDiagrams.AlgebraDot"
+      ],
+      "OrdinaryAdjunctionCupAndCap": [
+        "MackeyDiagrams.AlgebraDot"
+      ],
+      "TwoStrandGroupAlgebraProjectors": [
+        "MackeyDiagrams.AlgebraDot"
+      ]
+    },
+    "constraints": "Stop only this project controller and its own worker scopes, preserve unaccepted scratch work, verify dead lockPID before removing stale lock; edit input configuration only offline. No manual review/proof credit or plan/statement weakening."
+  },
+  "submission": {
+    "protocol": "Original-source allsize statement required; no specialcase replacement permitted.",
+    "source_design": "docs/research/full-source-statement-design.md records genuine general counting-fence ambiguities; do not fabricate a full faithful registered statement.",
+    "current_preparation": "Optional preference question pending. Recommended/default is a supported data/status_overrides.json claimed result-notice PR with complete English disproof and verified finite certificate; no own-proof review report and no solved status.",
+    "drafts": [
+      "submission/result-notice.draft.json",
+      "submission/pr-body.draft.md"
+    ],
+    "withhold_until": "native Step4 proof graphverified and PDF live"
+  },
+  "publication": {
+    "site": "/home/lazyinspirit/Projects/getcurious.cc",
+    "prepared": true,
+    "pushed": false,
+    "files": "new downloads/nge-fock-span-counterexample.pdf, new resource card in pages/math.html, rebuilt62page Pagefind index",
+    "receipt": "evidence/publication/getcurious-preparation.json"
+  },
+  "replay": "Preserve native proof artifacts after graphverification. Package their exact hashes and existing ownerclosure. Do not overwrite native artifacts with an optional rebuild/typeguard/profiling run."
+}

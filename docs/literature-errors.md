@@ -11,3 +11,18 @@ No further source defects are asserted. Formalization failures, incomplete sourc
 Source findings encountered while excluding other candidates are recorded
 separately in `docs/research/excluded-candidate-findings.md`; they are not
 additional claims about Nge's thesis or additional proof goals.
+
+## Formalization guidance, not a source finding
+
+The introductory `InheritedActionNecessaryCondition` endpoint is a typing
+implication, not a proof of the conjectured universal invariance. A general
+compatible-endomorphism-implies-invariance lemma must be explicitly applied
+to the reviewed actual four-point matching span and the specified operator
+in the final endpoint chain. This comparison cannot be replaced by arbitrary
+families alone. No independent Jones parameter or full all-size quotient
+presentation is needed for that elementary implication. The full root-owned
+clarification is in `docs/research/status-and-scope.md` and
+`docs/research/formalization-scope-notes.md`; it changes neither the English
+theorem nor the original conjecture's scope, and grants no review or proof
+credit. Independent endpoint reviewers still decide whether the exact
+translation and source instantiation are adequate.

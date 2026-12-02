@@ -1,0 +1,12 @@
+{
+  "id": "arxiv-2302.09354",
+  "status": "claimed",
+  "title": "Nge’s matching-span conjecture (Conjecture 3.6.4)",
+  "summary": "Ian Xiao reports a two-arc counterexample to Conjecture 3.6.4 with the inherited-action meaning explicitly specified in Section 3.1 of Nge’s thesis. The specified Sigma_(2,2) sends one of the two four-point matching vectors outside their span; a coefficient functional gives 0, 0, 2. The English proof and companion Lean project are public. This notice awaits independent site review; it does not assert that the original all-size conjecture has a faithful registered Lean statement here.",
+  "date": "2026-12-02",
+  "sources": [
+    "https://getcurious.cc/downloads/nge-fock-span-counterexample.pdf",
+    "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean",
+    "https://arxiv.org/abs/2302.09354v2"
+  ]
+}

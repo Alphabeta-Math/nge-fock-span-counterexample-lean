@@ -11,6 +11,26 @@ It must not become a supplier assuming or proving the very invariance that
 the final counterexample refutes. Preserve this logical distinction in its
 endpoint translation and in the proof graph.
 
+The introductory implication is a general linear-algebra fact: an operator
+which is the extension, through submodule inclusion, of an endomorphism of a
+submodule preserves that submodule. Proving this universally over modules,
+submodules and operators is legitimate and covers the source instance. The
+full endpoint chain must then specialize it explicitly to the actual
+four-point matching span and the specified operator, using the reviewed
+`ActualPrescribedMatchingVectors`, `SpecifiedDegreeTwoBraidOperator` and
+`ContractionsAndBraidImage` suppliers. The final source comparison may not be
+replaced by a generic lemma alone. The coordinator must check this actual
+specialization. This preserves the original universal negative conclusion;
+it does not require defining every higher-n matching polynomial merely to
+express the general typing implication. No new planned ID is requested.
+
+No relationship between the thesis's Jones parameter A and its Heisenberg
+parameter t is needed or supplied. A conjectured Temperley--Lieb action would
+in particular give a compatible linear endomorphism of W2 for the specified
+generator. Disproving that necessary restriction already excludes the full
+inherited action. An independent Laurent parameter A acting by a nonscalar
+endomorphism is not part of the source formulation and should not be added.
+
 The actual target needs only the exhaustive four-point matching construction,
 the actual degree-two operator applied to xz, and the coefficient functional.
 The source's Section3.4 identifies Fock space with the free creation-polynomial
