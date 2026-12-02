@@ -1,0 +1,384 @@
+{
+  "cases": [
+    {
+      "all_rank_vectors_bijective": true,
+      "arcs_in_innermost_order": [
+        [
+          4,
+          5
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          1,
+          8
+        ]
+      ],
+      "capacities": [
+        1,
+        2,
+        2,
+        1
+      ],
+      "colored_configurations": 2,
+      "content": {
+        "3": 2,
+        "4": 1,
+        "6": 1
+      },
+      "expected_source_or_candidate_qsum": {
+        "0": 1,
+        "1": 1
+      },
+      "greedy_is_minimal_parabolic_rep": true,
+      "legal_labeled_permutations": 4,
+      "name": "n4_shared_color_diagnostic",
+      "normalized_colored_qsum": {
+        "0": 1,
+        "1": 1
+      },
+      "offsets": [
+        2,
+        0,
+        0,
+        0
+      ],
+      "parabolic_length_checks": 4,
+      "slot_colors": [
+        3,
+        3,
+        4,
+        6
+      ],
+      "step_checks": 16,
+      "total_offset": 2
+    },
+    {
+      "all_rank_vectors_bijective": true,
+      "arcs_in_innermost_order": [
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "capacities": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "colored_configurations": 6,
+      "content": {
+        "3": 1,
+        "4": 2,
+        "5": 1,
+        "7": 1,
+        "11": 1
+      },
+      "expected_source_or_candidate_qsum": {
+        "0": 1,
+        "1": 2,
+        "2": 2,
+        "3": 1
+      },
+      "greedy_is_minimal_parabolic_rep": true,
+      "legal_labeled_permutations": 12,
+      "name": "source_p88_first_example",
+      "normalized_colored_qsum": {
+        "0": 1,
+        "1": 2,
+        "2": 2,
+        "3": 1
+      },
+      "offsets": [
+        1,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "parabolic_length_checks": 12,
+      "slot_colors": [
+        3,
+        4,
+        4,
+        5,
+        7,
+        11
+      ],
+      "step_checks": 72,
+      "total_offset": 7
+    },
+    {
+      "all_rank_vectors_bijective": true,
+      "arcs_in_innermost_order": [
+        [
+          4,
+          5
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          1,
+          10
+        ]
+      ],
+      "capacities": [
+        3,
+        1,
+        1,
+        3,
+        2,
+        1
+      ],
+      "colored_configurations": 3,
+      "content": {
+        "3": 1,
+        "4": 3,
+        "7": 1,
+        "11": 1
+      },
+      "expected_source_or_candidate_qsum": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "greedy_is_minimal_parabolic_rep": true,
+      "legal_labeled_permutations": 18,
+      "name": "source_p88_second_example",
+      "normalized_colored_qsum": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "offsets": [
+        1,
+        3,
+        3,
+        0,
+        0,
+        0
+      ],
+      "parabolic_length_checks": 18,
+      "slot_colors": [
+        3,
+        4,
+        4,
+        4,
+        7,
+        11
+      ],
+      "step_checks": 108,
+      "total_offset": 7
+    },
+    {
+      "all_rank_vectors_bijective": true,
+      "arcs_in_innermost_order": [
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          6
+        ]
+      ],
+      "capacities": [
+        1,
+        2,
+        1
+      ],
+      "colored_configurations": 2,
+      "content": {
+        "2": 1,
+        "3": 1,
+        "4": 1
+      },
+      "expected_source_or_candidate_qsum": {
+        "0": 1,
+        "1": 1
+      },
+      "greedy_is_minimal_parabolic_rep": true,
+      "legal_labeled_permutations": 2,
+      "name": "n3_unpaid_twin_diagnostic",
+      "normalized_colored_qsum": {
+        "0": 1,
+        "1": 1
+      },
+      "offsets": [
+        1,
+        0,
+        0
+      ],
+      "parabolic_length_checks": 2,
+      "slot_colors": [
+        2,
+        3,
+        4
+      ],
+      "step_checks": 6,
+      "total_offset": 1
+    }
+  ],
+  "parabolic_convention": "Left action on slot values; inverse permutations convert to right cosets.",
+  "prime_fiber_diagnostic": {
+    "layers": [
+      {
+        "cumulative_attained_contents": 1,
+        "cumulative_configurations": 1,
+        "cumulative_prime_cases": 0,
+        "n": 1
+      },
+      {
+        "cumulative_attained_contents": 5,
+        "cumulative_configurations": 5,
+        "cumulative_prime_cases": 0,
+        "n": 2
+      },
+      {
+        "cumulative_attained_contents": 29,
+        "cumulative_configurations": 32,
+        "cumulative_prime_cases": 3,
+        "n": 3
+      },
+      {
+        "cumulative_attained_contents": 205,
+        "cumulative_configurations": 280,
+        "cumulative_prime_cases": 46,
+        "n": 4
+      },
+      {
+        "cumulative_attained_contents": 1661,
+        "cumulative_configurations": 3110,
+        "cumulative_prime_cases": 501,
+        "n": 5
+      },
+      {
+        "cumulative_attained_contents": 14717,
+        "cumulative_configurations": 41342,
+        "cumulative_prime_cases": 4873,
+        "n": 6
+      },
+      {
+        "cumulative_attained_contents": 138749,
+        "cumulative_configurations": 635201,
+        "cumulative_prime_cases": 45088,
+        "n": 7
+      }
+    ],
+    "scope": "Necessary finite screen only; does not prove a Gaussian factorization or source-fence equivalence.",
+    "status": "no prime-fiber Gaussian obstruction found",
+    "tested_fiber_sizes": [
+      2,
+      3,
+      5,
+      7,
+      11,
+      13
+    ]
+  },
+  "queue_checks": [
+    {
+      "configurations": 2,
+      "inverse_queues_use_closest_outward_ancestor_order": true,
+      "local_origin_inversions_equal_normalized_global_inversions": true,
+      "name": "n4_shared_color",
+      "qsum": {
+        "0": 1,
+        "1": 1
+      },
+      "queue_generation_is_bijective": true
+    },
+    {
+      "configurations": 6,
+      "inverse_queues_use_closest_outward_ancestor_order": true,
+      "local_origin_inversions_equal_normalized_global_inversions": true,
+      "name": "printed_first",
+      "qsum": {
+        "0": 1,
+        "1": 2,
+        "2": 2,
+        "3": 1
+      },
+      "queue_generation_is_bijective": true
+    },
+    {
+      "configurations": 3,
+      "inverse_queues_use_closest_outward_ancestor_order": true,
+      "local_origin_inversions_equal_normalized_global_inversions": true,
+      "name": "printed_second",
+      "qsum": {
+        "0": 1,
+        "1": 1,
+        "2": 1
+      },
+      "queue_generation_is_bijective": true
+    },
+    {
+      "configurations": 18,
+      "inverse_queues_use_closest_outward_ancestor_order": true,
+      "local_origin_inversions_equal_normalized_global_inversions": true,
+      "name": "n5_unpaid_internal_shuffle",
+      "qsum": {
+        "0": 1,
+        "1": 3,
+        "2": 5,
+        "3": 5,
+        "4": 3,
+        "5": 1
+      },
+      "queue_generation_is_bijective": true
+    }
+  ],
+  "scope": "Finite tests of the proposed canonical slot model only. Agreement with two printed examples does not establish equivalence to all source counting-fence traces. No Lean verification.",
+  "script_sha256": "2a4d5c44a819d9c33c51a1de81456deb876d17a70d5b72a623bf6c9f9926b3eb",
+  "source_pdf_sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+  "status": "all finite slot-model tests passed"
+}

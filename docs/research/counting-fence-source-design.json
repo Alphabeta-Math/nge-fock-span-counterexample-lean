@@ -1,0 +1,229 @@
+{
+  "checked_structural_lemma": "an exclusive i-mark forces all same-i marks into its unique maximal rectangle via width-one pair boxes",
+  "inputs_sha256": {
+    "docs/research/full-source-statement-design.md": "6bb1874b271e1f426239cb36e06abb45e61df8d098a7c34c5a8b6b9e03ac7da9",
+    "docs/research/parabolic-slot-check.json": "ca426b46ea4df7014a220651e2174e8c11f133d234c585e836e4fe94431df961",
+    "docs/research/parabolic-slot-check.py": "2a4d5c44a819d9c33c51a1de81456deb876d17a70d5b72a623bf6c9f9926b3eb",
+    "source/2302.09354v2.pdf": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb"
+  },
+  "limits": {
+    "english_changes": false,
+    "lean_builds": false,
+    "native_or_state_changes": false,
+    "new_agents": false,
+    "no_all_trace_span": true,
+    "no_numeric_factor_list_replacement": true,
+    "old_54_tests_repeated": false
+  },
+  "markdown_sha256": "51535a86773fd9ec866ed8be080059443a1e9ccbce1e0d6235cc9c2d6bc86ca8",
+  "n2": {
+    "global_choice_independence_used": false,
+    "overlapping_fence_required": false,
+    "phi_all_attained_contents": 1,
+    "regrouping_required": false
+  },
+  "prime_diagnostic": {
+    "cumulative_attained_contents": 138749,
+    "cumulative_configurations": 635201,
+    "cumulative_prime_cases": 45088,
+    "n": 7
+  },
+  "proposed_reading": {
+    "certainty": "disclosed standard reading consistent with Figure3.6.1.2; not uniquely compelled",
+    "fence_rule": "maximal valid bounding boxes of nonempty mark subsets",
+    "name": "relative full-grid bounding boxes",
+    "rectangle_rule": "each intermediate horizontal slice is full or empty"
+  },
+  "queue_model": {
+    "all_size_bijection_argument_recorded": true,
+    "all_size_source_deletion_equivalence_claimed": false,
+    "checked_cases": [
+      {
+        "configurations": 2,
+        "inverse_queues_use_closest_outward_ancestor_order": true,
+        "local_origin_inversions_equal_normalized_global_inversions": true,
+        "name": "n4_shared_color",
+        "qsum": {
+          "0": 1,
+          "1": 1
+        },
+        "queue_generation_is_bijective": true
+      },
+      {
+        "configurations": 6,
+        "inverse_queues_use_closest_outward_ancestor_order": true,
+        "local_origin_inversions_equal_normalized_global_inversions": true,
+        "name": "printed_first",
+        "qsum": {
+          "0": 1,
+          "1": 2,
+          "2": 2,
+          "3": 1
+        },
+        "queue_generation_is_bijective": true
+      },
+      {
+        "configurations": 3,
+        "inverse_queues_use_closest_outward_ancestor_order": true,
+        "local_origin_inversions_equal_normalized_global_inversions": true,
+        "name": "printed_second",
+        "qsum": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "queue_generation_is_bijective": true
+      },
+      {
+        "configurations": 18,
+        "inverse_queues_use_closest_outward_ancestor_order": true,
+        "local_origin_inversions_equal_normalized_global_inversions": true,
+        "name": "n5_unpaid_internal_shuffle",
+        "qsum": {
+          "0": 1,
+          "1": 3,
+          "2": 5,
+          "3": 5,
+          "4": 3,
+          "5": 1
+        },
+        "queue_generation_is_bijective": true
+      }
+    ],
+    "geometric_actual_fence_bridge": "after strict-descendant deletion, inside-Iv marks form a maximal full-grid rectangle with b_v+1 effective rows and exclusive v mark",
+    "inverse": "ancestor-consumed labels closest outward, projected by child/direct origin",
+    "local_origin_order": "geometric left to right",
+    "remaining_gap": "identify temporary allocation-row retirement with exact source single-row deletion and subsequent regrouping, or prove phase-reordering equivalence",
+    "state": "child residual queues plus direct-column identical-label queues; stable origin interleaving; consume head and return tail"
+  },
+  "rejected_interpretations": [
+    {
+      "actual_fiber": 2,
+      "arcs_outer_to_inner": [
+        [
+          1,
+          8
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          4,
+          5
+        ]
+      ],
+      "disposition": "rejected proposed interpretation; not original-source defect",
+      "marks": [
+        3,
+        6,
+        3,
+        4
+      ],
+      "n": 4,
+      "name": "whole-color deletion plus ordinary re-fencing",
+      "rejected_output": 1
+    },
+    {
+      "actual_fiber": 2,
+      "arcs_outer_to_inner": [
+        [
+          1,
+          6
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "disposition": "unpaid terminal color distinction lost; not original-source defect",
+      "marks": [
+        2,
+        4,
+        3
+      ],
+      "n": 3,
+      "name": "premature collapse of all twin columns",
+      "rejected_output": 1
+    },
+    {
+      "actual_fiber": 18,
+      "arcs_outer_to_inner": [
+        [
+          1,
+          10
+        ],
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          4,
+          7
+        ],
+        [
+          5,
+          6
+        ]
+      ],
+      "disposition": "incomplete proposed grouping interpretation; not source defect",
+      "marks": [
+        5,
+        6,
+        7,
+        4,
+        5
+      ],
+      "missing_factor": "[2]",
+      "n": 5,
+      "name": "count only exclusive origin then forget shared-color internal ordering"
+    }
+  ],
+  "slot_model": {
+    "all_size_argument": "local-rank bijection and standard color-parabolic length-additive decomposition described in markdown",
+    "canonical": true,
+    "finite_tests_status": "all finite slot-model tests passed",
+    "parabolic_side_convention": "left on slot values; right after inversion",
+    "source_fence_equivalence_claimed": false
+  },
+  "source_locators": [
+    "printed pp.85\u201386: sites, levels, depths, rectangles and fence",
+    "printed pp.87\u201388: forced rows, single marks, deletion and grouping",
+    "printed pp.88\u201389: Gaussian factors and asserted order independence",
+    "printed p.90: theta/phi grading distinction"
+  ],
+  "source_sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+  "status": "partial source design; pre-regrouping geometry explicit; all-size source bridge unresolved",
+  "trace_fields": [
+    "surviving original rows and sites",
+    "ordered original-column grouping partition",
+    "original-color mark roles and remaining grouped content",
+    "computed fence and effective/potential/exclusive memberships",
+    "selected rectangle, witness, row pool and subset",
+    "explicit local multiplicity and Gaussian allocation",
+    "frozen/recomputed fence timing",
+    "partial row deletion and exact grouping rule",
+    "paid/unpaid allocation ledger",
+    "terminal sampling sequence"
+  ],
+  "unresolved_source_bridge": [
+    "does k_i mean global remaining multiplicity or local exclusive multiplicity?",
+    "which shared occurrences survive a phase?",
+    "which potential-row colors participate in grouping?",
+    "when is the fence frozen and when recomputed?",
+    "which color distinctions have been paid for before a column merge?",
+    "prove Gaussian phase factorization for the canonical slot statistic using the exact source update"
+  ]
+}

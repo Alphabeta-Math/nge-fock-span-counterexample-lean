@@ -44,3 +44,9 @@ is inferred for those records. The root-owned literature-error ledgers remain
 the authority for confirmed source findings. Current scope and implementation
 advice are in [status-and-scope.md](status-and-scope.md) and
 [formalization-scope-notes.md](formalization-scope-notes.md).
+
+## Current all-size revision
+
+English v3 and its final two independent reviews supersede earlier construction-design limits for the explicitly disclosed canonical paid postorder reading. They do not claim that every informal partial source order is equivalent. See `canonical-batch-source-faithfulness-verdict.md`, `jones-context-source-reading.md`, the two v3 reviews, and the final appendix. The fixed-context positive assertion includes all n, matchings, TL relations and exact Kauffman compatibility; the proved negative is uniform in the ambient context. Older first-pass design notes and v1/v2 reviews remain historical evidence.
+
+The full original statement-and-proof route was explicitly selected by the owner; status-notice submission drafts are canceled. Native acceptance and compiled proof credit remain separate from English acceptance.

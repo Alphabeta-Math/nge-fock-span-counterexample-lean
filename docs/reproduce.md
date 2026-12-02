@@ -12,3 +12,9 @@ and a successful fresh recursive axiom audit in `evidence/owner-reuse`.
 After obtaining Mathlib's cache, run `python3 scripts/prepare_owner.py` to
 restore these exact artifacts and repeat the import audit. This grants no
 native endpoint credit; actual uses belong to the native proof ledger.
+
+English v3 includes `english/full-source-appendix.tex`; the build receipt now binds both TeX inputs. Current reviews are the two v3 reports. The earlier v2 source/PDF/receipt/log are archived in `evidence/checkpoints/full-source-v3`.
+
+The owner’s verified one-sided tableau coset theorem is staged as a second exact closure: `python3 scripts/prepare_tableau_owner.py` restores its59modules and repeats its import/axiom audit. See `docs/owner-tableau-reuse.md`. This staging does not grant native proof credit.
+
+The isolated `lefttosolve/` package pins Lean4.33.1 and Mathlib0df444a360eaa60ab8c11dca51a86af692955474 for the current upstream checker. It will contain only the necessary complete statement/disproof connection after native verification; its creation is not a completed proof.

@@ -1,0 +1,10 @@
+{
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "catalog_upstream_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "catalog_remote_meta_checked": "2026-12-02",
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_cache_reused": "/home/lazyinspirit/Projects/open-math-agents/.oma/formal-conjectures/.lake/packages",
+  "proof_credit": false,
+  "native_workflow_unchanged": true
+}

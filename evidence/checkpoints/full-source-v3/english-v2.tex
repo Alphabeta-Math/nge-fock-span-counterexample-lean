@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb C[t,t^{-1}]}
+\newcommand{\vac}{\lvert0\rangle}
+\newcommand{\coeff}[1]{[#1]}
+\title{A two-arc obstruction to Nge's Fock-span conjecture}
+\author{Ian Xiao}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Nge's Conjecture 3.6.4 in \emph{From Homological Algebra to Topology via
+Type B Zigzag Algebra and Heisenberg Algebra} proposes that, for every
+$n$, the prescribed vectors of crossingless matchings of $2n$ points in
+the degree-$n$ type-$A_{2n-1}$ Fock space span a Temperley--Lieb
+representation. As specified in that thesis's Section 3.1, this requires
+preservation by its Section 3.5 braid operators. We disprove this
+requirement with the two matchings on four points. Their vectors are
+$p_1p_3\vac$ and
+$(p_1p_2+p_2p_3+t^{-1}p_2^{(2)}+c p_2^{(1,1)})\vac$.
+The source's displayed grading rule gives $c=1$, whereas its worked
+example's simplified exponents give $c=t$. Isolating the symmetric
+two-strand coefficient gives one linear functional that vanishes on
+these vectors for every $c\in\mathbb C[t,t^{-1}]$ and takes the
+constant value $2$ on $\Sigma_{2,2}(p_1p_3\vac)$. Thus the image lies
+outside the span under both source readings, over
+$\mathbb C[t,t^{-1}]$ and its fraction field.
+Xiao's bimodule string-diagram language is used to organize the
+creation--annihilation contractions and the two-strand symmetric and
+alternating projector split. The generalized parabolic Mackey theorem
+is not needed: the actual contractions are checked against Nge's
+printed Heisenberg relations. This is a counterexample to the
+specified inherited action, rather than a claim that the vector space
+admits no unrelated Temperley--Lieb action.
+\end{abstract}
+
+\section{The original question and its exact meaning}
+The source is Nge's thesis, arXiv:2302.09354v2 \cite{nge}. Printed page
+91 states Conjecture 3.6.4 concerning the span of the graded vectors
+$v_c\in F^n_{A_{2n-1}}$ constructed in Section 3.6. Its intended action
+is fixed by the explicit preservation assertion in Section 3.1,
+printed page 80: the subspace is to be preserved by the braid
+operators, through a Temperley--Lieb representation. Section 3.5,
+printed pages 84--85, supplies those operators. Thus a necessary
+condition of the original conjecture is
+\begin{equation}\label{eq:original}
+ \Sigma_{i,n}(W_n)\subseteq W_n
+ \quad\text{for all }n\geq1,\quad 1\leq i\leq2n-1,
+ \qquad W_n=\operatorname{span}_{\R}\{v_c:c\text{ crossingless}\}.
+\end{equation}
+We disprove \eqref{eq:original} for $n=i=2$. Failure after extending
+scalars to $\mathbb C(t)$ also follows from the same calculation. A
+universal invariance statement is disproved by this one permitted
+case; no classification of the other $W_n$ is required.
+
+This scope matters. Every vector space admits many artificial algebra
+actions. Such an action does not establish the proposed compatibility
+with the operators defined in the thesis. Nor do we claim a separate
+resolution of the Jones-polynomial proposal, Conjecture 3.6.5, after
+changing its matching vectors or operators.
+
+The necessary implication used here is ordinary submodule typing:
+if an ambient linear operator restricts, through inclusion, to an
+endomorphism of a submodule, it preserves that submodule. We apply
+this implication to the actual four-point span and the prescribed
+middle operator. No choice of a Jones parameter is needed.
+
+\section{Conventions and the two-strand diagram language}
+Use the source's positive adjacent-node Heisenberg relation, printed
+page 82. Write $p_i=p_i^{(1)}$, $q_i=q_i^{(1)}$, with superscript zero
+equal to the identity and negative superscript equal to zero. For
+adjacent nodes $i,j$,
+\begin{equation}\label{eq:adjacent}
+ q_i^{(a)}p_j^{(b)}
+   =p_j^{(b)}q_i^{(a)}+p_j^{(b-1)}q_i^{(a-1)}.
+\end{equation}
+All creation operators commute, all annihilation operators commute,
+and $q_i^{(a)}\vac=0$ for $a>0$. In the Fock realization of Section
+3.4 the creation variables $p_i^{(a)}$, $a\geq1$, are algebraically
+independent. Only weighted degree two for three nodes is needed here.
+We suppress the common vacuum when writing its polynomials.
+
+Set
+\begin{equation}\label{eq:HE}
+ x=p_1,\quad y=p_2,\quad z=p_3,\quad
+ H=p_2^{(2)},\quad E=p_2^{(1,1)}=y^2-H.
+\end{equation}
+The last equality follows by comparing the quadratic coefficients of
+the complete and inverse generating functions on printed page 83.
+It is also the ordinary two-box Schur identity.
+
+In the language of \cite{xiao}, creation and annihilation are drawn
+as oriented induction and restriction strings; a contraction is an
+adjunction cap--cup straightening. We use eligible linear group dots
+on two parallel strings to distinguish the two channels. For the
+transposition $s=(12)\in S_2$, the dots
+\[
+ e_+=\tfrac12(1+s),\qquad e_-=\tfrac12(1-s)
+\]
+satisfy $e_++e_-=1$, $e_+e_-=0$, and $e_\pm^2=e_\pm$ because $s^2=1$.
+They organize the symmetric and alternating labels $(2)$ and $(1,1)$.
+This is the smallest finite-parabolic example: the regular group
+algebra $\mathbb C[S_2]$ has basis $1,s$, and the projectors split it
+into its symmetric and alternating lines. Both lines restrict to the
+same trivial representation of $S_1\times S_1$. The picture below
+records the group-algebra projector identity with $H$ and $E$ as
+channel labels; it does not assert a functor from Xiao's bimodule
+category to the Heisenberg category. In particular, the scalar in
+each contraction below comes from \eqref{eq:adjacent}, not from an
+assumed faithful diagram evaluation.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=.85]
+ \foreach \a in {0,3.3,6.6}{
+  \draw[->] (\a,0)--(\a,1.8);
+  \draw[->] (\a+.8,0)--(\a+.8,1.8);}
+ \node[fill=white,draw,rounded corners,inner sep=4pt] at (.4,.9) {$1$};
+ \node at (1.9,.9) {$=$};
+ \node[fill=white,draw,rounded corners,inner sep=4pt] at (3.7,.9) {$e_+$};
+ \node at (5.2,.9) {$+$};
+ \node[fill=white,draw,rounded corners,inner sep=4pt] at (7,.9) {$e_-$};
+ \node at (.4,-.4) {two single creations};
+ \node at (3.7,-.4) {$H$ channel};
+ \node at (7,-.4) {$E$ channel};
+\end{tikzpicture}
+\end{center}
+This language makes the two degree-two channels visible. We will
+project onto the symmetric channel and annihilate the alternating
+one, whose grading is inconsistent in the source. The calculation
+is given algebraically as well.
+
+\section{The complete four-endpoint matching calculation}
+There are exactly two crossingless perfect matchings on four ordered
+boundary points:
+\[
+ A=\{(1,2),(3,4)\},\qquad
+ B=\{(1,4),(2,3)\}.
+\]
+Indeed the partner of point 1 is either 2 or 4: partner 3 would force
+the remaining arc $(2,4)$ to cross $(1,3)$. The other pair is then
+forced.
+
+\begin{center}
+\begin{tikzpicture}[scale=.8]
+ \foreach \j in {0,1,2,3}{\fill (\j,0) circle(2pt);\node[above] at (\j,0){\small\the\numexpr\j+1\relax};}
+ \draw (0,0) .. controls (0,-.8) and (1,-.8) .. (1,0);
+ \draw (2,0) .. controls (2,-.8) and (3,-.8) .. (3,0);
+ \node at (1.5,-1.5){$A$};
+ \begin{scope}[xshift=6cm]
+ \foreach \j in {0,1,2,3}{\fill (\j,0) circle(2pt);\node[above] at (\j,0){\small\the\numexpr\j+1\relax};}
+ \draw (0,0) .. controls (0,-1.8) and (3,-1.8) .. (3,0);
+ \draw (1,0) .. controls (1,-.7) and (2,-.7) .. (2,0);
+ \node at (1.5,-1.9){$B$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{lemma}[The prescribed vectors under both source readings]\label{lem:vectors}
+Applying Section 3.6's marked-cross prescription gives
+\begin{equation}\label{eq:vectors}
+ v_A=xz,\qquad v_B(c)=xy+yz+t^{-1}H+cE.
+\end{equation}
+The displayed grading rule gives $c=1$. Applying the grading used
+by the worked example's simplified exponents gives $c=t$.
+For either reading the complete matching span is
+$W_2(c)=\R v_A+\R v_B(c)$.
+\end{lemma}
+\begin{proof}
+\textbf{Step 1.} For $A$, each short arc meets only its single
+bisecting vertical line, respectively 1 and 3. The marked-cross
+configuration is unique, its total depth is zero, and all spreading
+factors are 1. This gives $xz$.
+
+\textbf{Step 2.} For $B$, the inner arc meets only line 2, while the
+outer arc meets lines 1, 2, and 3. Choosing the outer marked cross on
+line 1 or 3 gives respectively $xy$ and $yz$. Each choice is unique,
+has zero total depth, and has spreading coefficient 1. There are no
+other configurations with two different indices.
+
+\textbf{Step 3.} Choosing the outer cross on line 2 gives $y^2$.
+There is one cross on each arc, and the two depths are 0 and 1, so
+the total depth is 1. Its configuration-count Gaussian factor is 1.
+The two-box symmetric and alternating shapes have major-index
+polynomials 1 and $t$. The displayed definition on printed page90
+is $\theta(t)\phi(t^2)t^{-\ell}$. It therefore gives
+$t^{-1}H+E$. The worked alternating example on that same page has
+simplified exponents consistent with $\theta(t^2)\phi(t^2)t^{-\ell}$,
+which instead gives $t^{-1}H+tE$. This is an internal grading
+discrepancy in the source; it changes neither the marked configurations
+nor the symmetric coefficient $t^{-1}$.
+These exhaust the configurations and give \eqref{eq:vectors} under
+the respective readings. Exhaustion of the two matchings proves the
+span assertion. The obstruction below works uniformly in $c$, so
+choosing between these readings is unnecessary.
+\end{proof}
+
+\section{The specified braid image}
+The Durfee statistic on printed page 84 is
+$d_{\varnothing}=0$, $d_{(1)}=1$, $d_{(2)}=2$, and
+$d_{(1,1)}=0$. The actual degree-two operator from that page is
+\begin{equation}\label{eq:sigma}
+ \Sigma_{2,2}=1-t^{-1}yq_2
+                 +t^{-2}Hq_2^{(1,1)}+E q_2^{(2)}.
+\end{equation}
+The transpose on the annihilation partition is retained.
+
+\begin{lemma}[Contractions and braid image]\label{lem:image}
+In the specified Fock representation,
+\begin{equation}\label{eq:contractions}
+ q_2(xz)=x+z,\qquad
+ q_2^{(2)}(xz)=q_2^{(1,1)}(xz)=1.
+\end{equation}
+It follows that
+\begin{equation}\label{eq:image}
+ \Sigma_{2,2}v_A=xz-t^{-1}(xy+yz)+t^{-2}H+E.
+\end{equation}
+\end{lemma}
+\begin{proof}
+\textbf{Step 1.} In string-diagram terms, straighten one downward
+node-2 string past the two upward strings at adjacent nodes 1 and 3.
+The surviving vacuum terms are the two possible single contractions.
+Algebraically \eqref{eq:adjacent} gives
+\[
+ q_2xz\vac=(xq_2+1)z\vac=(x+z)\vac.
+\]
+This uses the source's positive adjacent coefficient.
+
+\textbf{Step 2.} Straightening two annihilations gives
+$q_2^2(xz)=2$. The complete degree-two annihilator contracts once
+with each creation:
+\[
+ q_2^{(2)}xz\vac
+ =(xq_2^{(2)}+q_2)z\vac
+ =x(zq_2^{(2)}+q_2)\vac+(zq_2+1)\vac=\vac.
+\]
+The two-strand split is
+$q_2^{(1,1)}=q_2^2-q_2^{(2)}$, by the same inverse generating
+function as \eqref{eq:HE}. Hence its value on $xz$ is also $1$.
+All omitted terms annihilate the vacuum; no unspecified action or
+faithfulness property is assumed.
+
+\textbf{Step 3.} Substitute these three exact contractions in
+\eqref{eq:sigma}. Multiplication by $y$, $H$, or $E$ gives
+\eqref{eq:image}.
+\end{proof}
+
+\section{A coefficient certificate of noninvariance}
+The relevant part of the creation-polynomial realization is
+$\R[x,y,z,H]$. Its inclusion in the full creation-polynomial Fock
+space is injective, since these are four distinct creation generators.
+Distinct monomials are linearly independent over $\R$. Equivalently
+$xz,xy,yz,H,E$ are independent: replace $E$ with $y^2-H$, which is
+an invertible change of the last two coordinates. The same statements
+hold over $\mathbb C(t)$.
+
+\begin{theorem}[Full obstruction to the conjectured inherited action]\label{thm:obstruction}
+For every $c\in\R$, the operator $\Sigma_{2,2}$ does not preserve
+$W_2(c)=\R v_A+\R v_B(c)$. In particular this holds for the
+prescribed four-point vectors under both source readings.
+Consequently Nge's Conjecture 3.6.4, with the inherited-action
+meaning specified in Section 3.1 of the thesis, is false.
+\end{theorem}
+\begin{proof}
+\textbf{Step 1.} On the full creation-polynomial space define the
+$\R$-linear coefficient functional
+\begin{equation}\label{eq:certificate}
+ L(f)=t^2\bigl(\coeff{H}f+\coeff{y^2}f\bigr)-t\coeff{xy}f.
+\end{equation}
+Here every other creation variable has exponent zero in the indicated
+monomial. Thus the coefficients are unambiguous even in the full
+polynomial ring. Since $E=y^2-H$, the functional vanishes on $E$;
+the sum of the $H$ and $y^2$ coordinates extracts the symmetric
+two-strand coefficient.
+
+\textbf{Step 2.} From Lemma~\ref{lem:vectors} and $E=y^2-H$,
+\[
+ L(v_A)=0,\qquad
+ L(v_B(c))=t^2\bigl((t^{-1}-c)+c\bigr)-t=0.
+\]
+Linearity implies that $L$ vanishes on all of $W_2(c)$, including after
+extension of scalars to $\mathbb C(t)$.
+
+\textbf{Step 3.} Lemma~\ref{lem:image} gives
+\[
+ L(\Sigma_{2,2}v_A)
+ =t^2\bigl((t^{-2}-1)+1\bigr)-t(-t^{-1})=2\ne0.
+\]
+Since $v_A\in W_2(c)$, this is a concrete failure of
+$\Sigma_{2,2}(W_2(c))\subseteq W_2(c)$. It contradicts the necessary
+condition \eqref{eq:original} of the original universal conjecture.
+The constant nonzero certificate also shows failure at every nonzero
+complex specialization of $t$ under both prescribed readings.
+\end{proof}
+
+At $t=1$ the calculation is particularly transparent:
+\[
+ v_A=xz,\quad v_B(1)=y(x+y+z),\quad
+ \Sigma_{2,2}v_A=(x-y)(z-y).
+\]
+The coefficient of $y^2$ in the last expression is $1$, whereas
+its coefficient of $xy$ is $-1$; all vectors in the matching span
+have those two coefficients equal. Both source readings agree at
+$t=1$. This specialization is an
+illustration of the generic certificate, not its sole justification.
+
+\section{Status, theory use, and verification scope}
+The original version checked is v2, revised 21 February 2023. A
+bounded current search on 2 December 2026 found no later resolution
+or correction of the matching-span conjecture. LeftToSolve lists
+\href{https://lefttosolve.com/p/arxiv-2302.09354}{arxiv-2302.09354}
+as unformalized with no recorded solution. Earlier open submission
+PRs 134223 and 134234 concern the Gaussian-product Lemma 3.6.1,
+not this conjecture. These observations establish the checked source
+and posting status, not an exhaustive worldwide priority guarantee.
+
+Xiao's contribution used here is the organized calculus of eligible
+linear group dots, adjunction contractions, and the symmetric and
+alternating two-strand projectors. The distinction between the two
+channels isolates the incompatible symmetric coefficients in
+\eqref{eq:vectors} and \eqref{eq:image}. All mathematical equalities
+required of the target action were derived from its own source
+relations. Neither a new generalized Mackey theorem nor a repaired
+Temperley--Lieb construction is asserted.
+
+This revision records the source's grading discrepancy and corrects
+an earlier version which followed only the worked example's simplified
+exponents. The revised certificate proves the same full disproof
+under the displayed definition as well. No original-case assumption
+is replaced by a choice of grading.
+
+English sources, exact computation checks, and the Lean translation
+and verification records belong together in the public repository
+\href{https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean}{nge-fock-span-counterexample-lean}.
+Verification status is recorded there; this manuscript does not
+assert completion of a pending Lean workflow or a site checker.
+Codex and GPT-6.1 Sol assisted with source checking, independent
+counterexample exploration, and exact arithmetic tests.
+
+\begin{thebibliography}{9}
+\bibitem{nge} K. S. Nge, \emph{From Homological Algebra to Topology
+via Type B Zigzag Algebra and Heisenberg Algebra},
+\href{https://arxiv.org/abs/2302.09354v2}{arXiv:2302.09354v2} (2023).
+Relevant printed pages: 80, 82--85, 85--91.
+\bibitem{xiao} I. Xiao, \emph{Bimodule String Diagrams and the
+Generalized Mackey Decomposition}, author's manuscript and verified
+Lean project,
+\href{https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean}{github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,88 @@
+{
+  "reason": "Owner explicitly chose the FULL original all-size statement-and-proof LeftToSolve route, continuing general formalization first, on2Dec2026. The independently accepted v3 English appendix makes the complete source construction/TL endpoint explicit and adds exactlythese four necessary supporting lemmas and fullrefutation theorem. Keep all17 existing endpoints and actualproofcredit; continue the SAME saved native Step4 coordinator session. Both sourcefidelity/English reviews accepted the disclosedcanonicalpaidbatch reading. No sourceoutcome/independence axiom, no optional qratio statement or diagnostics.",
+  "items": [
+    {
+      "id": "CanonicalAllSizeSurplusAndDepthIdentities",
+      "title": "Surplus and depth identities",
+      "kind": "theorem",
+      "main": true,
+      "article": {
+        "statement": "All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. For every attained content~$k$, the arc intervals are laminar,\n$b_v\\geq0$, every root has $b_v=0$, and\n\\begin{equation}\\label{eq:local-surplus}\n b_v+1=\\sum_{w\\text{ child of }v}b_w+\n          \\sum_{j\\text{ direct at }v}k_j.\n\\end{equation}\nFor every configuration~$\\alpha$ of content~$k$, its total\nsource marked-cross depth equals~$\\ell(c,k)$ in\n\\eqref{eq:content-depth}. In particular this number is nonnegative\nand independent of the configuration.",
+        "locator": "English v3 appendixA, Surplus and depth identities (lem:surplus-depth); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page7.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=7"
+      },
+      "portal": null,
+      "deps": [],
+      "external": []
+    },
+    {
+      "id": "YoungParabolicGaussianSampling",
+      "title": "Parabolic Gaussian sampling",
+      "kind": "theorem",
+      "main": true,
+      "article": {
+        "statement": "All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. The origin words defining $\\mathsf M_q(m;m_1,\\ldots,m_h)$ label\nthe minimal representatives of the left quotient\n$P\\backslash\\mathfrak S_m$, namely the cosets $Pd$, for the\nconsecutive Young subgroup $P=\\prod_\\ell\\mathfrak S_{m_\\ell}$,\nwith their inversion lengths. Writing\n$[r]_q!=\\prod_{a=1}^{r}(1+q+\\cdots+q^{a-1})$, one has\n\\[\n [m]_q!=\\mathsf M_q(m;m_1,\\ldots,m_h)\n                    \\prod_\\ell[m_\\ell]_q!,\n \\qquad\n \\mathsf M_q=\\prod_{\\ell=1}^{h}\n   \\mathsf G_q(M_\\ell,m_\\ell),\n \\quad M_\\ell=\\sum_{a=1}^{\\ell}m_a.\n\\]\nEach two-block factor is the standard Grassmannian Gaussian,\nso these are actual successive Gaussian sampling factors. The proof also uses the owner\u2019s eligible regular-induction group-dot language for the trivial subgroup of S_m, where every permutation label is eligible; q-weight is ordinary Coxeter length, not an ungraded diagram evaluation. Reuse the owner\u2019s already compiled OneSidedTableauCosetRepresentatives structural supplier where applicable; exact source/artifact/import-AX evidence is staged in evidence/owner-tableau-reuse. New inversion grading must be proved, not assumed from that ungraded supplier.",
+        "locator": "English v3 appendixA, Parabolic Gaussian sampling (lem:gaussian-parabolic); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page7.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=7"
+      },
+      "portal": null,
+      "deps": [
+        "EligibleLinearGroupDotLabel"
+      ],
+      "external": [
+        "OwnerEligibleDot"
+      ]
+    },
+    {
+      "id": "CanonicalPaidPostorderConfigurationSampling",
+      "title": "Configuration sampling and paid regrouping",
+      "kind": "theorem",
+      "main": true,
+      "article": {
+        "statement": "All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. For fixed $c,k$, the postorder queue construction below is a\nbijection from the product of the local origin-word sets in\n\\eqref{eq:canonical-phi} to the actual marked configurations\nof content~$k$. Equip a tuple $(\\omega_v)_v$ of local origin words with weight\n$\\prod_v q^{\\operatorname{inv}(\\omega_v)}\n=q^{\\sum_v\\operatorname{inv}(\\omega_v)}$.\nIts weight generating polynomial is $\\phi_{c,k}(q)$. After descendant processing, a node~$v$ has\n$b_v+1$ effective rows in its compatible rectangle; its child\nmacrocolumns and direct columns are contiguous roles with\nidentical retained-row support. Their Gaussian allocation can\ntherefore be paid before their collapse without discarding the\ninternal choices.",
+        "locator": "English v3 appendixA, Configuration sampling and paid regrouping (lem:queue-sampling); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page8.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=8"
+      },
+      "portal": null,
+      "deps": [
+        "CanonicalAllSizeSurplusAndDepthIdentities",
+        "YoungParabolicGaussianSampling"
+      ],
+      "external": []
+    },
+    {
+      "id": "CanonicalAllSizeFockShiftIdentities",
+      "title": "Canonical Fock shift identities",
+      "kind": "theorem",
+      "main": true,
+      "article": {
+        "statement": "All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. The operators $q_i^{(a)}$ are $K$-linear and commute for all nodes\nand nonnegative indices. They satisfy $q_i^{(0)}=\\mathrm{id}$,\n$q_i^{(a)}(1)=0$ for $a>0$, and, for $a,m\\geq0$,\n\\begin{equation}\\label{eq:full-shift-contraction}\n q_i^{(a)}(h_{j,m}f)=\n  \\sum_{r=0}^{\\min(a,m)}\n        c_{ijr}h_{j,m-r}q_i^{(a-r)}(f).\n\\end{equation}\nThey lower weighted degree by~$a$; the Schur creation and\nannihilation operators raise and lower degree by $|\\lambda|$.\nConsequently every matching vector in\n\\eqref{eq:all-size-vector} has degree~$n$, and each\n$\\Sigma_{i,n}$ is a $K$-linear endomorphism of~$\\mathcal F_n$.\nIn particular \\eqref{eq:full-shift-contraction} is the source's\nsame-node, positive adjacent-node and distant-node relation.",
+        "locator": "English v3 appendixA, Canonical Fock shift identities (lem:fock-shifts); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page9.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=9"
+      },
+      "portal": null,
+      "deps": [],
+      "external": []
+    },
+    {
+      "id": "OriginalAllSizeInheritedTemperleyLiebConjectureRefutation",
+      "title": "Uniform negation of the full all-size assertion",
+      "kind": "theorem",
+      "main": true,
+      "article": {
+        "statement": "All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. For every nonzero commutative unital complex algebra~$K$, every\n$t,A\\in K^\\times$, and each $\\varepsilon\\in\\{1,2\\}$,\n\\[\n             \\neg\\mathcal C_\\varepsilon(K,t,A).\n\\] Complete positive target is Definition9 in the fixed ambient context, not merely preservation or arbitrary families: In the fixed context and mode above put\n$\\delta=-(A^2+A^{-2})$. Let\n$\\mathcal C_\\varepsilon(K,t,A)$ be the assertion that, for\n\\emph{every} $n\\geq1$, there exist endomorphisms\n\\[\n U_i\\in\\operatorname{End}_K(W_{n,\\varepsilon}(K,t)),\n \\qquad 1\\leq i\\leq2n-1,\n\\]\nsatisfying all Temperley--Lieb relations\n\\[\n U_i^2=\\delta U_i,\\quad\n U_iU_{i+1}U_i=U_i,\\quad U_{i+1}U_iU_{i+1}=U_{i+1},\\quad\n U_iU_j=U_jU_i\\ (|i-j|>1),\n\\]\nwhenever the indices are defined, and the exact compatibility\n\\begin{equation}\\label{eq:full-tl-square}\n \\Sigma_{i,n}\\circ\\iota_n\n   =\\iota_n\\circ(AU_i+A^{-1}\\mathrm{id}),\n \\qquad\n \\iota_n:W_{n,\\varepsilon}(K,t)\\hookrightarrow\\mathcal F_n.\n\\end{equation}\nEquivalently these maps give a unital representation of the\npresented TL algebra, with the source's page~79 assignment\n$\\pi_A(\\sigma_i)=AU_i+A^{-1}\\mathrm{id}$.\nThe primary displayed-rule assertion is\n$\\mathcal C_1(K,t,A)$; mode~$2$ records the worked-example reading. Ambient context parameters K,t,A are fixed inside the positive source assertion C. The stronger negative theorem is proved for EVERY context; do not instead prove only the negation of a strengthened universal positive context assertion. The full positive predicate and all construction/operator functions must be explicit/exportable for the original LeftToSolve all-size statement. Preserve every n, node, matching and TL relation. Use primary literal theta mode1, and retain worked-mode2 companion. No arbitrary vector assignment or supplied admissibility/outcome predicate.",
+        "locator": "English v3 appendixA, Uniform negation of the full all-size assertion (thm:full-context-negation); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page10.",
+        "url": "https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=10"
+      },
+      "portal": null,
+      "deps": [
+        "CanonicalAllSizeSurplusAndDepthIdentities",
+        "YoungParabolicGaussianSampling",
+        "CanonicalPaidPostorderConfigurationSampling",
+        "CanonicalAllSizeFockShiftIdentities",
+        "FourEndpointCrossinglessMatchings"
+      ],
+      "external": []
+    }
+  ]
+}

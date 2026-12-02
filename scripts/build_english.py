@@ -38,6 +38,11 @@ receipt = {
     'command': ['pdflatex', '-interaction=nonstopmode', '-halt-on-error', source.name],
     'passes': 2, 'source_date_epoch': env['SOURCE_DATE_EPOCH'],
     'log_sha256': sha(log), 'lean_verification_claim': False,
+    'source_inputs': {
+        str(p.relative_to(ROOT)): sha(p)
+        for p in sorted(source.parent.glob('*.tex'))
+        if not p.name.endswith('-draft.tex')
+    },
 }
 (out / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
 print(json.dumps(receipt, indent=2))

@@ -50,5 +50,27 @@
     ],
     "disposition": "Confirmed internal grading discrepancy. V2 obstruction works uniformly in arbitrary alternating coefficient, so both readings refuted.",
     "correction": "No source choice imposed; record both. Our v1 manuscript/review incorrectly called the worked reading unambiguous; that generated interpretation is separately corrected, not attributed to the source."
+  },
+  {
+    "id": "nge-jacobi-trudi-row-index-typo",
+    "source": "arXiv:2302.09354v2",
+    "locator": "printedp83/PDF101, displayed Jacobi\u2013Trudi determinants immediately after h_(i,\u00b1) definition",
+    "claim": "Determinant entries use lambda_j-k+l although matrix row/column indices are k,l and j is unbound.",
+    "evidence": "Actualhigh-resolution page inspected independently by root and reviewer. Standard row-indexed entry is lambda_k-k+l. For shape(2,1), fixing j1 yields h2\u00b2\u2212h1h3 (weight4), while correct s_(2,1)=h2h1\u2212h3 has weight3. The surrounding text explicitly invokes Jacobi\u2013Trudi and the complete generating series.",
+    "affected_items": [
+      "General Schur creation and annihilation definitions in Definition4; CanonicalAllSizeFockShiftIdentities"
+    ],
+    "disposition": "Confirmed indexing typo. Current English already uses correct row index; no manuscript repair required.",
+    "correction": "Replace lambda_j with lambda_k (or lambda_a for rowa). Creation uses h_(i,-); annihilation uses h_(i,+), which are correctly distinguished by the source."
+  },
+  {
+    "id": "dismissed-jacobi-trudi-h-sign-reading",
+    "source": "arXiv:2302.09354v2",
+    "locator": "samep83/PDF101 complete-generator and determinant displays",
+    "claim": "Suspected that both creation and annihilation determinants use the creation complete generators.",
+    "evidence": "Fresh2.5x original-page render clearly shows h_(i,-) forcreation and h_(i,+) forannihilation; h_(i,\u00b1) and a_(i,\u00b1) are separately defined. The suspected q=p contradiction came from lowresolution/OCR reading, not the source.",
+    "affected_items": [],
+    "disposition": "DISMISSED generated reading concern; no original-source defect.",
+    "correction": "Read the \u00b1 subscripts accurately; no source correction needed."
   }
 ]

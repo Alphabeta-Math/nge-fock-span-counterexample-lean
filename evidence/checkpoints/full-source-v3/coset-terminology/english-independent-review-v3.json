@@ -1,0 +1,239 @@
+{
+  "review_version": 3,
+  "decision": "accept",
+  "review_date_utc": "2026-12-02T07:44:36.432092+00:00",
+  "reviewer": "independent-route-review agent",
+  "scope": "Final assembled main English source, included all-size appendix, full eleven-page PDF, all eleven rendered pages, and exact original-source comparison",
+  "english_accepted": true,
+  "visual_accepted": true,
+  "full_all_size_English_assertion_accepted": true,
+  "source_pdf_synchronized": true,
+  "included_source_inputs_verified": {
+    "english/full-source-appendix.tex": "7e1c82266b236060b3ec01d2197b9b67677e66ec32f8f634ffa99c2f7219ff55",
+    "english/nge-fock-span-counterexample.tex": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8"
+  },
+  "pdf_pages": 11,
+  "pdf_bytes": 321702,
+  "rendered_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "active_findings": [],
+  "reviewer_manuscript_edits": [],
+  "source_reading": {
+    "original_version": "arXiv:2302.09354v2, 21 February 2023",
+    "canonical_construction": "Disclosed deterministic paid postorder Grassmannian batch refinement; no assertion of equivalence of all partial-single orders",
+    "literal_grading_mode": 1,
+    "worked_example_grading_mode": 2,
+    "source_grading_discrepancy_retained": true,
+    "exact_skein": "A*U_i+A^(-1)*Id",
+    "loop_parameter": "-(A^2+A^(-2))",
+    "parameter_relation_or_independence_imposed": false,
+    "extra_writhe_scalar_imposed": false,
+    "original_pdf_pages_reinspected_visually": [
+      97,
+      104,
+      106,
+      108
+    ],
+    "inherited_action_anchor": "Section3.1 printedp80/PDF98"
+  },
+  "claim_reviews": [
+    {
+      "label": "Definition4",
+      "claim": "All-size actual canonical matching/Fock/operator construction",
+      "status": "accept"
+    },
+    {
+      "label": "Lemma5",
+      "claim": "Laminar surplus and content-depth identities",
+      "status": "accept"
+    },
+    {
+      "label": "Lemma6",
+      "claim": "Minimal Young-parabolic word representatives and Gaussian polynomial sampling",
+      "status": "accept"
+    },
+    {
+      "label": "Lemma7",
+      "claim": "Graded configuration/queue bijection and paid full-slice geometry",
+      "status": "accept"
+    },
+    {
+      "label": "Lemma8",
+      "claim": "All-node coefficient-shift commutation, source contraction relations and degree",
+      "status": "accept"
+    },
+    {
+      "label": "Definition9",
+      "claim": "Full all-size TL relations and actual operator inclusion compatibility in one fixed context",
+      "status": "accept"
+    },
+    {
+      "label": "Theorem10",
+      "claim": "Uniform negation for every nonzero commutative unital complex coefficient algebra and both grading modes",
+      "status": "accept"
+    }
+  ],
+  "mathematical_checks": {
+    "all_n_all_matchings_all_nodes_retained": true,
+    "one_output_per_matching_not_union_over_traces": true,
+    "no_opaque_legality_or_numeric_only_factorization": true,
+    "local_surplus_nonnegative_and_roots_zero_proved": true,
+    "content_depth_independence_proved": true,
+    "Gaussian_factorization_proved_over_Z_q": true,
+    "origin_queue_bijection_has_explicit_q_weights": true,
+    "paid_internal_order_retained_through_regrouping": true,
+    "complete_slice_box_convention_explicit": true,
+    "annihilation_shifts_extended_to_fix_auxiliary_variables": true,
+    "all_q_coefficient_maps_commute": true,
+    "weighted_degree_properties_proved": true,
+    "source_positive_adjacent_sign_and_partition_transpose_retained": true,
+    "fixed_context_positive_not_attributed_universal_context_positive": true,
+    "full_TL_relations_and_actual_inclusion_square_present": true,
+    "negative_uniformity_covers_parameter_extensions_and_relations": true,
+    "n2_source_specialization_from_full_definitions_checked": true,
+    "functional": "t^2*([H]+[y^2])-t*[xy]",
+    "functional_values": [
+      "0",
+      "0",
+      "2"
+    ],
+    "nonzero_2_justified_over_K": true,
+    "all_rendered_content_readable": true
+  },
+  "owner_use": {
+    "S2_projectors_accurate": true,
+    "regular_Ind_trivial_to_Sm_all_permutation_dots_eligible": true,
+    "q_length_explicitly_external_to_ungraded_evaluation": true,
+    "no_owner_Heisenberg_functor_claim": true,
+    "no_full_Mackey_essentiality_claim": true
+  },
+  "historical_reviews": {
+    "v1": "Historical; incorrect grading-rule reading superseded",
+    "v2": "Historical finite-proof acceptance; not acceptance of new all-size appendix"
+  },
+  "limits": [
+    "No Lean endpoint/translation review or compiler/axiom/workflow credit.",
+    "No Lean/native-state/engine/manuscript edits or new agents.",
+    "No fresh prior-art, publication or posting-status search.",
+    "Acceptance of canonical construction is under the disclosed standard source reading; arbitrary unaugmented partial-single execution equivalence is not claimed or supplied."
+  ],
+  "artifacts": [
+    {
+      "path": "english/nge-fock-span-counterexample.tex",
+      "sha256": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8",
+      "bytes": 16664
+    },
+    {
+      "path": "english/full-source-appendix.tex",
+      "sha256": "7e1c82266b236060b3ec01d2197b9b67677e66ec32f8f634ffa99c2f7219ff55",
+      "bytes": 22701
+    },
+    {
+      "path": "english/nge-fock-span-counterexample.pdf",
+      "sha256": "6662890fc87e53418b41c48b57145bbac96ebc3e857911dae79c710bff73ec86",
+      "bytes": 321702
+    },
+    {
+      "path": "source/2302.09354v2.pdf",
+      "sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+      "bytes": 2058115
+    },
+    {
+      "path": "evidence/english-build/receipt.json",
+      "sha256": "4697906f6355a999abb0ff28bc98c1b0828f8662428c406abfe922b5cfcf7923",
+      "bytes": 870
+    },
+    {
+      "path": "evidence/english-build/build.log",
+      "sha256": "15357f400b6c2b0294bee2fed5c1dd6015367a65a35cc5835192e86547453e02",
+      "bytes": 26637
+    },
+    {
+      "path": "docs/research/canonical-batch-source-faithfulness-verdict.md",
+      "sha256": "4028469166d1820dd1e07665cac6e8d51a863071c025887eb4883fb1989556f5",
+      "bytes": 9577
+    },
+    {
+      "path": "docs/research/jones-context-source-reading.md",
+      "sha256": "30d829b4a2eb6ba72587d6c2154e0f943c4c1f2d669365e38021969f05d302ab",
+      "bytes": 9227
+    },
+    {
+      "path": "docs/research/english-independent-review-v3.md",
+      "sha256": "9d9113edba42e423edf6ded41e3e7e20278e6c59906f783c8da4b634984932ad",
+      "bytes": 10168
+    },
+    {
+      "path": "evidence/english-preview-v3/page-1.png",
+      "sha256": "7b5cd513ca6399c7def3ed7ee87b7aeecc7f7570d202e50555155d80ce8be43f",
+      "bytes": 159318
+    },
+    {
+      "path": "evidence/english-preview-v3/page-2.png",
+      "sha256": "ef4f9687e47724d6375849bfc1b6884426c9a0e694d2b1b825839f8889bf6fc3",
+      "bytes": 137145
+    },
+    {
+      "path": "evidence/english-preview-v3/page-3.png",
+      "sha256": "c213f2d97cf45fbd0acab43546682f65686a605b5fe33ad0ebc97d55b1551b94",
+      "bytes": 150300
+    },
+    {
+      "path": "evidence/english-preview-v3/page-4.png",
+      "sha256": "de35dba99a0555fcaf86984f4f8935ff1ae241bb481644c6dd9161131a76b738",
+      "bytes": 154260
+    },
+    {
+      "path": "evidence/english-preview-v3/page-5.png",
+      "sha256": "841c39ec1c7a0f26f419cec904aac4ab7396d7ec476db0f00d58993fdbfde5e3",
+      "bytes": 184885
+    },
+    {
+      "path": "evidence/english-preview-v3/page-6.png",
+      "sha256": "ba5608dcff2f9f3df0fde2fd3cb42bfed01da2e3ba4d36cd6113168c0c4e4ee1",
+      "bytes": 118131
+    },
+    {
+      "path": "evidence/english-preview-v3/page-7.png",
+      "sha256": "4728ea40b962f85d4d261bae77448f5a3330aaab3c32019054d04f2e4d4b9002",
+      "bytes": 145821
+    },
+    {
+      "path": "evidence/english-preview-v3/page-8.png",
+      "sha256": "4a327223b67b5dc8e723480407a786a9db8af06465bc22414d636c3d4237bbfc",
+      "bytes": 217093
+    },
+    {
+      "path": "evidence/english-preview-v3/page-9.png",
+      "sha256": "010f4f996bc6a7d154480d56c4e4145957a32b6be501296266d5563d247f0032",
+      "bytes": 181732
+    },
+    {
+      "path": "evidence/english-preview-v3/page-10.png",
+      "sha256": "0e8a49dd5ba0aa52ac94fde278cfc0bda62f9bda31b8e91faa8b0a9aa030a1ef",
+      "bytes": 141533
+    },
+    {
+      "path": "evidence/english-preview-v3/page-11.png",
+      "sha256": "4e5f0ed6d668871bf2ed8da1d16425e76b6e999b388822e06f13ba1eac7f7ad7",
+      "bytes": 69362
+    },
+    {
+      "path": "/home/lazyinspirit/Projects/mackey-bimodule-diagrams-lean/source/mackey-bimodules.tex",
+      "sha256": "e0e33e0ffe41479d6efa97a326e56486d12554154e802db1fee41cd327496327",
+      "bytes": 195502,
+      "reading_scope": "eligible linear group dots/regular induction from trivial subgroup; finite-parabolic and adjunction language; no upstream build"
+    }
+  ]
+}

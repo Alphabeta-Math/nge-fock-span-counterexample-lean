@@ -1,10 +1,10 @@
 {
   "ok": true,
   "source": "english/nge-fock-span-counterexample.tex",
-  "source_sha256": "a08869d86f86c90972d36804c9ea2deb615fccc885f300aa89989a7ea95f6b7b",
+  "source_sha256": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8",
   "pdf": "english/nge-fock-span-counterexample.pdf",
-  "pdf_sha256": "41f58114f0cce6e716465f7022efb7358f4f7ce4f53210c8c8bb427d9a72fc86",
-  "pdf_bytes": 229915,
+  "pdf_sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
+  "pdf_bytes": 321912,
   "command": [
     "pdflatex",
     "-interaction=nonstopmode",
@@ -13,6 +13,10 @@
   ],
   "passes": 2,
   "source_date_epoch": "1796169600",
-  "log_sha256": "49c5e46a480c7d52609fd0c7c73740960944e9cb443c1309dee488d82aa013da",
-  "lean_verification_claim": false
+  "log_sha256": "bb98e2d25dd5f2aa3dabc219026d4085e884730f7e3dc5e6bee124444e9bd0d9",
+  "lean_verification_claim": false,
+  "source_inputs": {
+    "english/full-source-appendix.tex": "8961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89",
+    "english/nge-fock-span-counterexample.tex": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8"
+  }
 }

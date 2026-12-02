@@ -1,0 +1,504 @@
+% Full-source appendix: canonical paid-batch convention and fixed Jones context.
+% Requires the main manuscript's amsmath/amssymb/amsthm/hyperref packages
+% and its existing theorem counter.
+\newtheorem{sourceconstruction}[theorem]{Definition}
+\newtheorem{sourceclaim}[theorem]{Definition}
+
+\appendix
+\section{An explicit all-size formulation of the inherited-action claim}
+\label{app:full-source}
+
+The source is Nge's arXiv:2302.09354v2~\cite{nge}:
+Section~3.1, printed pages~79--80, fixes the inherited action, and
+Sections~3.4--3.6, printed pages~83--91, specify its Fock and
+matching constructions. Section~3.6.2(7a), pages~87--88, leaves some
+single-mark deletion and column-regrouping bookkeeping implicit. We
+fix the following deterministic \emph{paid postorder batch reading}.
+Before merging columns with identical retained-row support, record
+the full Gaussian weight of their relative allocation and retain an
+ordered surplus queue. This is a disclosed refinement of the
+source's Grassmannian counting and same-column regrouping, rather
+than an assertion that it printed this algorithm verbatim or that
+all possible partial execution orders are equivalent. The
+source comparison is recorded separately in
+\href{https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/canonical-batch-source-faithfulness-verdict.md}{independent source-faithfulness review}.
+The definitions below retain every positive~$n$, every matching,
+and every source generator.
+
+\begin{sourceconstruction}[The all-size prescribed construction]
+\label{def:all-size-construction}
+Fix a nonzero commutative unital complex algebra~$K$ and units
+$t,A\in K^\times$. They are ambient parameters: no relation or
+algebraic independence between them is assumed. Fix a grading mode
+$\varepsilon\in\{1,2\}$. The literal displayed rule on source
+printed page~90 has $\varepsilon=1$; its worked alternating
+example's simplified exponents have $\varepsilon=2$.
+
+For $n\geq1$, a crossingless matching~$c$ is a perfect matching of
+$1,\ldots,2n$ by pairs $r=(a_r,\beta_r)$, $a_r<\beta_r$, without
+$a_r<a_s<\beta_r<\beta_s$. Put
+\[
+ I_r=\{a_r,\ldots,\beta_r-1\}\subseteq\{1,\ldots,2n-1\}.
+\]
+A marked configuration chooses $\alpha(r)\in I_r$ for every arc.
+Its content is $k_j=\#\{r:\alpha(r)=j\}$; let $\mathcal K(c)$
+be the finite set of attained contents. The intervals~$I_r$ are
+laminar. Their inclusion forest has children the maximal proper
+subinterval arcs of each arc~$v$. Let $s_v$ be its subtree size and
+let a column~$j$ be \emph{direct at~$v$} if $v$ is its smallest
+covering arc. For $k\in\mathcal K(c)$ set
+\[
+ K_v(k)=\sum_{j\in I_v}k_j,\qquad b_v=K_v(k)-s_v.
+\]
+The nonnegative surplus and local count identities used below are
+proved in Lemma~\ref{lem:surplus-depth}.
+
+For ordered nonnegative multiplicities $m_1,\ldots,m_h$ summing
+to~$m$, define the Gaussian multinomial by the finite sum
+\[
+ \mathsf M_q(m;m_1,\ldots,m_h)
+   =\sum_{\substack{\omega\text{ a word on }1,\ldots,h\\
+                    \#\omega^{-1}(\ell)=m_\ell}}
+                 q^{\operatorname{inv}(\omega)}.
+\]
+Write $\mathsf G_q(y,z)=\mathsf M_q(y;z,y-z)$ for the two-block
+Gaussian polynomial. Its parabolic factorization is proved in
+Lemma~\ref{lem:gaussian-parabolic}. At a node~$v$, order its child
+intervals and direct columns geometrically from left to right;
+their multiplicities are $b_w$ and $k_j$. Define
+\begin{equation}\label{eq:canonical-phi}
+ \phi_{c,k}(q)=\prod_{v\text{ arc of }c}
+  \mathsf M_q\!\left(b_v+1;
+     (b_w)_{w\text{ child of }v},
+     (k_j)_{j\text{ direct at }v}\right),
+\end{equation}
+where the entries inside each multinomial use that geometric order.
+An empty or one-color sampling contributes~$1$.
+
+Let $h_j=\#\{r:j\in I_r\}$ and let $P_c$ count strict
+ancestor--descendant pairs. Define
+\begin{equation}\label{eq:content-depth}
+ \ell(c,k)=\sum_j k_jh_j-n-P_c.
+\end{equation}
+Lemma~\ref{lem:surplus-depth} identifies this integer with the
+source's nonnegative total marked-cross depth.
+
+Use the free complete-creation ring
+\[
+ \mathcal P_n=K[h_{j,m}:1\leq j\leq2n-1,\ m\geq1],
+ \qquad \deg h_{j,m}=m,
+\]
+with $h_{j,0}=1$, negative-index $h_{j,m}=0$, and vacuum~$1$.
+Write $\mathcal F_n=(\mathcal P_n)_n$. For a partition~$\lambda$
+define its node-$j$ creation Schur polynomial by
+\[
+ s_{j,\lambda}=\det
+    (h_{j,\lambda_a-a+b})_{1\leq a,b\leq\operatorname{length}\lambda},
+ \qquad s_{j,\varnothing}=1.
+\]
+Let $\theta_\lambda(q)=\sum_Tq^{\operatorname{maj}(T)}$, summed
+over standard Young tableaux of shape~$\lambda$, with descent~$a$
+when $a+1$ lies in a lower row. Empty shape contributes~$1$.
+The chosen matching vector and its complete matching span are
+\begin{align}
+ v_{c,\varepsilon}
+ &=\sum_{k\in\mathcal K(c)}\ \sum_{\lambda_j\vdash k_j}
+   t^{-\ell(c,k)}\phi_{c,k}(t^2)
+       \prod_{j=1}^{2n-1}
+          \theta_{\lambda_j}(t^\varepsilon)s_{j,\lambda_j},
+       \label{eq:all-size-vector}\\
+ W_{n,\varepsilon}(K,t)
+ &=\operatorname{span}_K\{v_{c,\varepsilon}:
+                     c\text{ crossingless on }2n\text{ points}\}
+       \subseteq\mathcal F_n.\nonumber
+\end{align}
+Each content is counted once, not once per representative
+configuration. In mode~$1$ the weight is the displayed source rule
+$\theta(t)\phi(t^2)t^{-\ell}$; mode~$2$ also substitutes $t^2$
+into~$\theta$.
+
+For every node~$i$ define an algebra homomorphism
+$Q_i(u):\mathcal P_n\to\mathcal P_n[u]$ by
+\[
+ Q_i(u)(h_{j,m})
+    =\sum_{r=0}^{m}c_{ijr}h_{j,m-r}u^r,
+ \quad
+ c_{ijr}=\begin{cases}
+ \displaystyle\sum_{a=0}^{r}t^{-r+2a},&i=j,\\
+ 1,&|i-j|=1\text{ and }r\in\{0,1\},\\
+ 1,&|i-j|>1\text{ and }r=0,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Set $q_i^{(a)}=[u^a]Q_i(u)$, with negative-index operator~$0$.
+Define $q_{i,\lambda}$ by the Jacobi--Trudi permutation sum of
+compositions of these operators, with composition factors initially
+ordered by row index. Lemma~\ref{lem:fock-shifts} proves that the
+operators commute, so this is their usual determinant. For Durfee
+size~$r$ put
+\[
+ d_\lambda=2\sum_{a=1}^{r}\lambda_a-|\lambda|-r^2+r,
+ \qquad d_\varnothing=0,
+\]
+and define the exact source positive operator
+\begin{equation}\label{eq:all-size-sigma}
+ \Sigma_{i,n}(f)=
+  \sum_{\substack{\lambda\text{ a partition}\\|\lambda|\leq n}}
+   (-1)^{d_\lambda}t^{-d_\lambda}
+       s_{i,\lambda}\,q_{i,\lambda^{\mathsf T}}(f).
+\end{equation}
+Integer powers are powers of the Laurent units. The source
+relations and degree properties are verified in
+Lemma~\ref{lem:fock-shifts}; no braid or inverse relation is assumed.
+\end{sourceconstruction}
+
+\begin{lemma}[Surplus and depth identities]
+\label{lem:surplus-depth}
+For every attained content~$k$, the arc intervals are laminar,
+$b_v\geq0$, every root has $b_v=0$, and
+\begin{equation}\label{eq:local-surplus}
+ b_v+1=\sum_{w\text{ child of }v}b_w+
+          \sum_{j\text{ direct at }v}k_j.
+\end{equation}
+For every configuration~$\alpha$ of content~$k$, its total
+source marked-cross depth equals~$\ell(c,k)$ in
+\eqref{eq:content-depth}. In particular this number is nonnegative
+and independent of the configuration.
+\end{lemma}
+\begin{proof}
+Partial overlap of two arc intervals would interleave their
+endpoints, so distinct intervals are nested or disjoint. A fixed
+configuration of content~$k$ assigns all $s_v$ subtree arcs inside
+$I_v$, proving $K_v\geq s_v$. The child intervals and direct
+columns partition~$I_v$: a column lying in a proper descendant
+lies in its unique maximal such child, and every other column is
+direct. Therefore
+\[
+ K_v=\sum_w K_w+\sum_{j\text{ direct}}k_j,
+ \qquad s_v=1+\sum_w s_w,
+\]
+which gives \eqref{eq:local-surplus}. The root intervals are
+disjoint, all positive-content columns are covered, and their
+subtrees partition the $n$ arcs. Thus
+$\sum_{v\text{ root}}K_v=n=\sum_{v\text{ root}}s_v$;
+nonnegativity forces every root surplus to be~$0$.
+
+At a cross $(r,j)$, all covering arcs form a nested chain. They
+are $r$, all its ancestors, and precisely the inner arcs above
+that cross. If $d(r,j)$ counts the latter, then
+$h_j=1+\operatorname{anc}(r)+d(r,j)$. Sum this at
+$j=\alpha(r)$ over the $n$ arcs. The left side is
+$\sum_jk_jh_j$, and the ancestor counts sum to~$P_c$.
+Hence $\sum_rd(r,\alpha(r))=\sum_jk_jh_j-n-P_c$,
+which proves the stated depth formula and its consequences.
+\end{proof}
+
+\begin{lemma}[Parabolic Gaussian sampling]
+\label{lem:gaussian-parabolic}
+The origin words defining $\mathsf M_q(m;m_1,\ldots,m_h)$ label
+the minimal representatives of the left quotient
+$P\backslash\mathfrak S_m$, namely the cosets $Pd$, for the
+consecutive Young subgroup $P=\prod_\ell\mathfrak S_{m_\ell}$,
+with their inversion lengths. Writing
+$[r]_q!=\prod_{a=1}^{r}(1+q+\cdots+q^{a-1})$, one has
+\[
+ [m]_q!=\mathsf M_q(m;m_1,\ldots,m_h)
+                    \prod_\ell[m_\ell]_q!,
+ \qquad
+ \mathsf M_q=\prod_{\ell=1}^{h}
+   \mathsf G_q(M_\ell,m_\ell),
+ \quad M_\ell=\sum_{a=1}^{\ell}m_a.
+\]
+Each two-block factor is the standard Grassmannian Gaussian,
+so these are actual successive Gaussian sampling factors.
+\end{lemma}
+\begin{proof}
+In the owner's language, use a regular induction string from the
+trivial subgroup to $\mathfrak S_m$. Every permutation is an eligible
+group-dot label on this string, since its incoming subgroup is
+trivial. The factorization below separates an internal
+Young-subgroup label from a minimal shuffle label. Its $q$-weight
+is assigned by ordinary Coxeter length; it is not inferred from
+an ungraded bimodule evaluation.
+
+Label the $m_\ell$ tokens of each origin by a consecutive block
+of integers, with smaller origins using smaller blocks. For any
+permutation word~$w$, sort the labels of each origin in increasing
+order of their positions to obtain~$d$. There is a unique
+$p\in\prod_\ell\mathfrak S_{m_\ell}$ acting on token values
+with $w=p\circ d$. Inversions between different origins are the
+same in $w$ and $d$; inversions within origin~$\ell$ are exactly
+those of $p$ on that block. Consequently
+$\operatorname{inv}(w)=\operatorname{inv}(d)+
+\operatorname{inv}(p)$, and $d$ is the unique shortest element
+of its coset $Pd$. Its inversions are those of its origin word.
+Inserting the largest entry into a permutation on $r-1$ letters
+contributes $0,\ldots,r-1$ inversions; induction gives the
+length polynomial $[r]_q!$. Summing the unique decomposition
+proves the first identity.
+
+For two origins, if the smaller origin occupies positions
+$a_1<\cdots<a_z$, its inversions number
+$\sum_{r=1}^{z}(a_r-r)$. Reversing the sequence of differences
+gives a partition in a $z$ by $(y-z)$ rectangle of that size.
+This is the usual Gaussian/Grassmannian polynomial.
+The two-block case of the first identity gives
+$\mathsf G_q(y,z)=[y]_q!/([z]_q![y-z]_q!)$ in
+$\mathbb Q(q)$. Substituting the successive $M_\ell$ makes
+these factorials telescope to the first identity's ratio.
+Since all expressions are polynomials over~$\mathbb Z$, this
+proves the second identity as a polynomial identity too.
+\end{proof}
+
+\begin{lemma}[Configuration sampling and paid regrouping]
+\label{lem:queue-sampling}
+For fixed $c,k$, the postorder queue construction below is a
+bijection from the product of the local origin-word sets in
+\eqref{eq:canonical-phi} to the actual marked configurations
+of content~$k$. Equip a tuple $(\omega_v)_v$ of local origin words with weight
+$\prod_v q^{\operatorname{inv}(\omega_v)}
+=q^{\sum_v\operatorname{inv}(\omega_v)}$.
+Its weight generating polynomial is $\phi_{c,k}(q)$. After descendant processing, a node~$v$ has
+$b_v+1$ effective rows in its compatible rectangle; its child
+macrocolumns and direct columns are contiguous roles with
+identical retained-row support. Their Gaussian allocation can
+therefore be paid before their collapse without discarding the
+internal choices.
+\end{lemma}
+\begin{proof}
+Process the forest bottom-up. A child~$w$ returns an ordered
+surplus queue of $b_w$ original colors; a direct column~$j$
+supplies $k_j$ identical colors. At~$v$, its chosen origin word
+shuffles these queues, preserving each queue's internal order.
+By \eqref{eq:local-surplus} its length is $b_v+1$.
+Assign its head to~$v$ and return the tail of length~$b_v$.
+Roots return empty queues. Every assigned color lies in the
+receiving arc's interval, and every original color token is
+consumed exactly once. The resulting configuration has content~$k$.
+
+Conversely, from a configuration~$\alpha$, let the queue returned
+at~$v$ list the colors assigned inside~$I_v$ to its strict
+ancestors, ordered from nearest to farthest. Its length is~$b_v$:
+all $s_v$ subtree arcs choose inside~$I_v$, incomparable arcs
+cannot choose there, and $K_v$ total marks lie there.
+Prepend $\alpha(v)$. Each color now identifies a unique child
+interval or direct column, determining the origin word.
+Restriction to a child interval is that child's returned queue,
+in the same ancestor order. Thus the two constructions are
+inverse. The local word sets have fixed contents independent of
+other choices. Summing $q$ to the sum of their local inversion
+numbers factors into their generating polynomials, giving
+\eqref{eq:canonical-phi}.
+
+For the geometric assertion, after all proper descendants of~$v$
+have been removed, every retained row meeting~$I_v$ is $v$ or
+an ancestor and contains its entire horizontal slice.
+Precisely $K_v-(s_v-1)=b_v+1$ remaining marks lie in that slice.
+With the adopted complete-slice convention, take the bounding
+rectangle of these marks. It is compatible even across potential
+rows, which contain the full slice. Any compatible marked box
+containing the top mark on~$v$ must stay inside~$I_v$; extending
+its marked columns outside would leave a partial top row.
+All such boxes are contained in the one just constructed, so
+this is its unique maximal compatible rectangle and the top mark
+is a single witness. Here a compatible marked box means the
+minimal axis-aligned box of a nonempty mark subset whose
+intersection with each retained row is a full horizontal grid
+slice across every column between the box's horizontal bounds,
+or empty; incompatible subsets are omitted.
+
+Each child macrocolumn and direct column has support exactly
+$v$ and its retained ancestors. The positive roles inside~$I_v$
+are contiguous in geometric order. A collapsed allocation to
+$y=b_v+1$ effective rows can therefore be split among origins
+of multiplicities $m_1,\ldots,m_h$ by \emph{any} origin word of
+that content on those ordered rows: all origins are allowed on
+every one of them. Its local inversion weight is exactly
+$\mathsf M_q(y;m_1,\ldots,m_h)$ by definition and
+Lemma~\ref{lem:gaussian-parabolic}. Contiguity leaves all color
+comparisons with outside columns unchanged. Paying this factor
+before collapse records the full internal allocation; the queue
+retains that order, including remaining occurrences of the first
+color. The parent samples only the order of macrocolumns, not
+these already-recorded internal choices. The bijection above
+ensures that no allocation is lost or duplicated.
+\end{proof}
+
+\begin{lemma}[Canonical Fock shift identities]
+\label{lem:fock-shifts}
+The operators $q_i^{(a)}$ are $K$-linear and commute for all nodes
+and nonnegative indices. They satisfy $q_i^{(0)}=\mathrm{id}$,
+$q_i^{(a)}(1)=0$ for $a>0$, and, for $a,m\geq0$,
+\begin{equation}\label{eq:full-shift-contraction}
+ q_i^{(a)}(h_{j,m}f)=
+  \sum_{r=0}^{\min(a,m)}
+        c_{ijr}h_{j,m-r}q_i^{(a-r)}(f).
+\end{equation}
+They lower weighted degree by~$a$; the Schur creation and
+annihilation operators raise and lower degree by $|\lambda|$.
+Consequently every matching vector in
+\eqref{eq:all-size-vector} has degree~$n$, and each
+$\Sigma_{i,n}$ is a $K$-linear endomorphism of~$\mathcal F_n$.
+In particular \eqref{eq:full-shift-contraction} is the source's
+same-node, positive adjacent-node and distant-node relation.
+\end{lemma}
+\begin{proof}
+Coefficient extraction from the $K$-algebra homomorphism $Q_i(u)$
+is $K$-linear. Its constant term is the identity on every
+creation generator, hence on the whole ring; its value on~$1$
+is~$1$. Multiplicativity gives
+$Q_i(u)(h_{j,m}f)=Q_i(u)(h_{j,m})Q_i(u)(f)$.
+Extracting $u^a$ gives \eqref{eq:full-shift-contraction}.
+For adjacent nodes only $r=0,1$ survive, with coefficients~$1$;
+for distant nodes only $r=0$ survives; for equal nodes the
+coefficient is the specified shifted quantum-integer sum.
+Thus the signs and coefficients agree with the source relation.
+
+Extend the shifts to two auxiliary variables, fixing those
+variables. On a generator, the two orders of composition give
+\[
+ \sum_{r+s\leq m}
+   c_{ijr}c_{\ell js}h_{j,m-r-s}u^rv^s.
+\]
+The coefficient scalars commute. Interchanging the two finite
+indices proves equality of the two algebra homomorphisms on
+generators and hence on all polynomials. Comparing coefficients
+of $u^av^b$ proves commutation of all $q_i^{(a)}$ and
+$q_\ell^{(b)}$, justifying the annihilation determinants.
+
+Give $u$ weight~$1$. Every summand in $Q_i(u)(h_{j,m})$ has
+weight~$m$, so a homogeneous input of weight~$d$ has its $u^a$
+coefficient of weight~$d-a$, or~$0$ when this is negative.
+In a nonzero Jacobi--Trudi permutation term the creation
+indices sum to $\sum_a(\lambda_a-a+\pi(a))=|\lambda|$.
+The analogous compositions of annihilation coefficients lower
+weight by that same sum. Empty determinants have degree~$0$;
+negative-index terms are~$0$. This proves the Schur degree
+claims. Each multipartition in
+\eqref{eq:all-size-vector} has total size
+$\sum_jk_j=n$ and all its other factors are scalars in~$K$.
+Every summand of \eqref{eq:all-size-sigma} raises and lowers
+weight by the same $|\lambda|$. Its finite sum therefore gives
+the asserted endomorphism.
+\end{proof}
+
+The geometric sampling lemma makes precise the full-rectangle
+Gaussian counting of source page~87 and the remaining-column
+regrouping on page~88. Ancestor rows may be consumed later than
+in an informal partial deletion order: their paid internal
+allocation is retained, not counted again at the parent. We adopt
+this deterministic batch refinement under the source ambiguity;
+we do not attribute its queue bookkeeping to the source or assume
+independence of every partial fence order.
+
+The Young-subgroup words provide a direct parabolic interpretation
+of each Gaussian choice: sorting strings inside each consecutive
+origin block leaves the corresponding minimal coset shuffle.
+This is the owner's string/parabolic organization of the actual
+sampling, not a claimed functor between the owner's bimodule
+category and the Heisenberg category. No generalized Mackey theorem
+or global capacity-ratio theorem is used here.
+
+\begin{sourceclaim}[Full inherited TL assertion in a fixed context]
+\label{def:full-inherited-claim}
+In the fixed context and mode above put
+$\delta=-(A^2+A^{-2})$. Let
+$\mathcal C_\varepsilon(K,t,A)$ be the assertion that, for
+\emph{every} $n\geq1$, there exist endomorphisms
+\[
+ U_i\in\operatorname{End}_K(W_{n,\varepsilon}(K,t)),
+ \qquad 1\leq i\leq2n-1,
+\]
+satisfying all Temperley--Lieb relations
+\[
+ U_i^2=\delta U_i,\quad
+ U_iU_{i+1}U_i=U_i,\quad U_{i+1}U_iU_{i+1}=U_{i+1},\quad
+ U_iU_j=U_jU_i\ (|i-j|>1),
+\]
+whenever the indices are defined, and the exact compatibility
+\begin{equation}\label{eq:full-tl-square}
+ \Sigma_{i,n}\circ\iota_n
+   =\iota_n\circ(AU_i+A^{-1}\mathrm{id}),
+ \qquad
+ \iota_n:W_{n,\varepsilon}(K,t)\hookrightarrow\mathcal F_n.
+\end{equation}
+Equivalently these maps give a unital representation of the
+presented TL algebra, with the source's page~79 assignment
+$\pi_A(\sigma_i)=AU_i+A^{-1}\mathrm{id}$.
+The primary displayed-rule assertion is
+$\mathcal C_1(K,t,A)$; mode~$2$ records the worked-example reading.
+\end{sourceclaim}
+
+This is the full all-size \emph{fixed-context} inherited-action
+assertion, including algebra relations and factorization, rather
+than only its necessary preservation condition. It is not a claim
+that the source positively conjectured it for every complex algebra
+and every unrelated parameter pair. The source does not specify an
+$A$--$t$ relation; keeping the ambient parameters explicit avoids
+inventing one or excluding a parameter extension. The following
+negative theorem is stronger in being uniform in that context.
+It therefore covers every intended relation, specialization or
+square-root extension. It does not merely negate a strengthened
+positive universal context quantifier.
+
+\begin{theorem}[Uniform negation of the full all-size assertion]
+\label{thm:full-context-negation}
+For every nonzero commutative unital complex algebra~$K$, every
+$t,A\in K^\times$, and each $\varepsilon\in\{1,2\}$,
+\[
+             \neg\mathcal C_\varepsilon(K,t,A).
+\]
+\end{theorem}
+\begin{proof}
+The full assertion includes $n=i=2$. Its two matchings are
+$\{(1,2),(3,4)\}$ and $\{(1,4),(2,3)\}$. In the first, both
+arcs are forced short arcs. In the second, the inner arc is forced
+to column~$2$ and the outer arc selects $1$, $2$ or~$3$.
+All local Gaussian factors in Definition~\ref{def:all-size-construction}
+are~$1$. The mixed choices have depth~$0$; the repeated-column
+choice has depth~$1$ and tableau weights~$1,t^\varepsilon$.
+Thus, writing $x=h_{1,1}$, $y=h_{2,1}$, $z=h_{3,1}$,
+$H=h_{2,2}$ and $E=y^2-H$, the entire matching span is
+\[
+ W_{2,\varepsilon}
+   =K\,xz+K\bigl(xy+yz+t^{-1}H+t^{\varepsilon-1}E\bigr).
+\]
+The full operator sum \eqref{eq:all-size-sigma} specializes to
+$1-t^{-1}yq_2^{(1)}+t^{-2}Hq_{2,(1,1)}+E q_2^{(2)}$.
+The adjacent shift sends $x\mapsto x+u$, $z\mapsto z+u$.
+Consequently
+\[
+ q_2^{(1)}(xz)=x+z,\quad q_2^{(2)}(xz)=1,\quad
+ q_{2,(1,1)}(xz)=
+       \bigl((q_2^{(1)})^2-q_2^{(2)}\bigr)(xz)=1,
+\]
+and hence
+\[
+ \Sigma_{2,2}(xz)=xz-t^{-1}(xy+yz)+t^{-2}H+E.
+\]
+On the full free creation-polynomial ring the $K$-linear functional
+\[
+ L(f)=t^2\bigl([H]f+[y^2]f\bigr)-t[xy]f
+\]
+uses monomial coefficients with all other creation exponents zero.
+Since $E=y^2-H$, it satisfies $L(E)=0$. Direct substitution gives
+\[
+ L(xz)=0,\quad
+ L(xy+yz+t^{-1}H+cE)=0\quad(c\in K),\quad
+ L(\Sigma_{2,2}(xz))=2.
+\]
+Here $2\ne0$ because a nonzero unital complex algebra contains the
+image of $1/2$ as its multiplicative inverse. Thus the image of
+$xz\in W_{2,\varepsilon}$ is outside that span. Any compatibility
+square \eqref{eq:full-tl-square} would send it into the span,
+regardless of~$A$ and of the proposed TL maps. This contradicts
+the $n=2$ instance of the full assertion and proves its negation
+in every fixed context. No higher-size normalization or arbitrary
+partial-order independence is assumed in the contradiction.
+\end{proof}
+
+The positive compatibility square alone already fails. Requiring
+also that the source's separately printed inverse candidate agree
+with the negative braid generator, or requiring its Jones-polynomial
+proposal, cannot repair this failure. We make no separate claim
+about a changed construction or an unrelated abstract TL action.

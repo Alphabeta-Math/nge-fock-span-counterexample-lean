@@ -1,0 +1,83 @@
+{
+  "active_manuscript_findings": [],
+  "additional_source_typo": {
+    "affected_scope": "all-size Schur supplier notation; no change to manuscript endpoint or n2 generating-function identity",
+    "disposition": "root notified; standard row-indexed reading already in appendix; no ledger edit by reviewer",
+    "evidence": "j is unbound; fixing j=1 for lambda=(2,1) would incorrectly give weighted degree4 rather than3",
+    "printed_index": "lambda_j-k+l with determinant indices k,l",
+    "source": "arXiv:2302.09354v2 printed p.83 Jacobi\u2013Trudi display",
+    "standard_reading_used": "lambda_a-a+b",
+    "status": "confirmed nonblocking indexing typo"
+  },
+  "coverage": {
+    "appendix_tex_full": true,
+    "fresh_all_page_visual_layout_review": false,
+    "main_tex_full": true,
+    "pdf_bytes": 321702,
+    "pdf_final_sections_text_checked": true,
+    "pdf_pages": 11,
+    "source_faithfulness_verdict_read": true,
+    "source_printed_pages_revisited": [
+      79,
+      80,
+      82,
+      83,
+      84,
+      86,
+      87,
+      88,
+      90,
+      91
+    ]
+  },
+  "decision": "accept",
+  "dismissed_source_concerns": [
+    {
+      "claim": "q Jacobi\u2013Trudi determinant uses creation h, implying q_i^(1)=p_i^(1)",
+      "consistency": "positive and negative generating series and vacuum are consistent",
+      "disposition": "dismissed after fresh high-resolution source inspection",
+      "evidence": "source defines h_(i,+/-) from a_(i,+/-); p determinant uses h_(i,-), q determinant h_(i,+)",
+      "fresh_render": "/tmp/nge-source-p83-math-review.png",
+      "original_source_error": false,
+      "source": "arXiv:2302.09354v2 printed p.83 / PDF p.101"
+    }
+  ],
+  "inputs_sha256": {
+    "docs/research/canonical-batch-source-faithfulness-verdict.md": "4028469166d1820dd1e07665cac6e8d51a863071c025887eb4883fb1989556f5",
+    "english/full-source-appendix.tex": "7e1c82266b236060b3ec01d2197b9b67677e66ec32f8f634ffa99c2f7219ff55",
+    "english/nge-fock-span-counterexample.pdf": "6662890fc87e53418b41c48b57145bbac96ebc3e857911dae79c710bff73ec86",
+    "english/nge-fock-span-counterexample.tex": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8",
+    "source/2302.09354v2.pdf": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb"
+  },
+  "limits": {
+    "broad_tests_repeated": false,
+    "english_edits": false,
+    "later_work_search_repeated": false,
+    "lean_builds": false,
+    "native_formal_verification_credit": false,
+    "native_state_changes": false,
+    "new_agents": false,
+    "publication_or_submission_acceptance": false
+  },
+  "manuscript_edit_requested": false,
+  "markdown_sha256": "e8d943a5902a7aeca2fee1531a755e6889cbe6f472c57e4762ab8d88a7f62e09",
+  "mathematical_checks": {
+    "definition9_full_fixed_context_TL_assertion": "accepted; all sizes/nodes/matchings/TL relations and exact source Jones normalization",
+    "lemma5_surplus_and_depth": "accepted",
+    "lemma6_parabolic_gaussian_factorization": "accepted; explicit token-value action fixes coset convention",
+    "lemma7_maximal_compatible_box": "accepted under disclosed complete-slice convention",
+    "lemma7_paid_contiguous_regrouping": "accepted as disclosed deterministic batch refinement; arbitrary partial-order equivalence not claimed",
+    "lemma7_queue_bijection": "accepted; actual original-color queues, not numeric factors",
+    "lemma8_all_node_shift_commutation_contractions_degree": "accepted",
+    "theorem10_uniform_negation": "accepted for all nonzero commutative unital complex algebras and both grading modes"
+  },
+  "source_assessment": {
+    "all_literal_partial_orders_equivalent_claimed": false,
+    "all_trace_span_used": false,
+    "literal_and_worked_grading_distinguished": true,
+    "numeric_factor_list_replacement_used": false,
+    "p79_normalization": "A*U_i + A^-1*identity",
+    "paid_batch_reading": "independently accepted as disclosed standard refinement",
+    "source_vs_generated_findings_separated": true
+  }
+}

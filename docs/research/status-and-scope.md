@@ -28,3 +28,9 @@ the reviewed five-page English v2 argument, every existing main result, and its 
 two-arc refutation unchanged. See `formalization-scope-notes.md`.
 
 Native Lean translation and verification remain pending. English/PDF acceptance and exact-computation checks grant no native proof credit. For current formulas use the two v2 reviews; the [historical evidence index](README.md) identifies earlier unchanged records.
+
+## Owner-selected full original statement route and English v3
+
+The owner explicitly selected a full original all-size statement-and-proof PR, continuing general formalization first. The catalogue-notice option is canceled. The v3 English appendix now gives the complete positive fixed-context conjecture, canonical paid postorder construction and stronger uniform negative theorem. Two independent reviews accepted the source reading and mathematics. Original partial-order independence is not assumed; the paid queue data and local Young-parabolic Gaussian sampling make the chosen standard refinement explicit. The ambient K,t,A are fixed for the positive assertion, with no invented relation or independence; only the negative theorem quantifies uniformly over all contexts.
+
+The native extension decision `submission/full-source-extension.json` contains four necessary source-construction lemmas and the full refutation. It is staged for admission after the existing core settles, preserving prior endpoints and the same continuing Step4 coordinator. English acceptance does not grant Lean proof credit. The mandatory upstream statement-before-proof merge gate will be respected.

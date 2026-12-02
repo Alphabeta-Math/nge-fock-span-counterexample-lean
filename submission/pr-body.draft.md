@@ -1,3 +1,5 @@
+HISTORICAL DRAFT — NOT THE SELECTED SUBMISSION. On 2 December 2026 the owner chose a full original all-size statement-and-proof PR, continuing general formalization first. This status-notice draft is retained for provenance only. See route-decision.json.
+
 Nge’s Conjecture 3.6.4 proposes a Temperley–Lieb representation on the span of prescribed crossingless-matching Fock vectors. Section 3.1, printed p.80, explicitly requires preservation by the Section 3.5 operators. The new manuscript gives an exhaustive four-point counterexample to that requirement, so it refutes the original universal inherited-action assertion.
 
 Writing x=p1, y=p2, z=p3, H=p2^(2), E=y²−H, the two matching vectors under the source readings are
