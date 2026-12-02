@@ -1,0 +1,15 @@
+{
+  "status": "Proofs/publication complete; final contribution upload encountering GitHub server failures",
+  "plugin": "create_tree internal error; create_file ReadTimeout; branch creation succeeded",
+  "http": "GitTrees/GraphQL500/502 and empty responses",
+  "git": "Initial500, then fatal error in commit_refs_rules during CAS replacement of own newly created empty branch. No other branch or fork main touched.",
+  "next": "Back off, then retry only the checked two-file contribution upload and PR creation. No further mathematical work or compiler checks remain.",
+  "not_an_automatic_approval_review_rejection": true,
+  "time_utc": "2026-12-02T10:33:02.757570+00:00",
+  "repository_rulesets": [],
+  "fresh_two_file_commit": "35fed5ddb1ee6f1f7cb0e0916434093d9e7b2cd8",
+  "fresh_parent": "c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "fresh_tree": "648eef113859db45d17d8dabc4c207934a01fa21",
+  "git_fresh_fast_forward": "Remote rejected with fatal error in commit_refs_rules; no user branch outside this task touched.",
+  "explicit_service_error": "GitHub API429: The request could not be processed due to heavy server load. Please try again."
+}

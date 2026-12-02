@@ -24,7 +24,7 @@ Every proved endpoint and the actual disproof use only `propext`, `Classical.cho
 
 The PDF is [live on getcurious.cc](https://getcurious.cc/downloads/nge-fock-span-counterexample.pdf). HTTP 200 and exact byte equality were checked for the PDF, mathematics page and rebuilt search entry; previous download cards were preserved. [Publication receipt](../evidence/publication/getcurious-publication.json).
 
-The complete statement and disproof are prepared for one supported `[batch]` PR. Human source review, the site's axiom check and its credit-hold rules remain external acceptance requirements. Submission status is recorded under `submission/` and `evidence/submission/`; local compilation is not represented as upstream acceptance.
+The complete statement and disproof were submitted together in [LeftToSolve PR #183196](https://github.com/lefttosolve2/open-math-agents/pull/183196), using the supported `[batch]` route. The PR is open with the exact checked contribution commit; [submission receipt](../evidence/submission/submission-receipt.json). Human source review, the site's axiom check and its credit-hold rules remain external acceptance requirements. Submission status is recorded under `submission/` and `evidence/submission/`; local compilation is not represented as upstream acceptance.
 
 ## Source status and corrections
 

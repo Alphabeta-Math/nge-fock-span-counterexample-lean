@@ -1,0 +1,13 @@
+{
+  "submitted": true,
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/183196",
+  "number": 183196,
+  "state": "open",
+  "route": "Full original all-size statement plus disproof in one supported batch PR",
+  "native_step4": "22/22 compiled, recursively axiom-audited and final coordinator verified",
+  "local_official_checker": "Complete statement and actual one-file disproof accepted",
+  "pdf": "https://getcurious.cc/downloads/nge-fock-span-counterexample.pdf",
+  "repo": "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean",
+  "receipt": "evidence/submission/submission-receipt.json",
+  "limits": "Upstream CI acceptance and human source review are not claimed."
+}

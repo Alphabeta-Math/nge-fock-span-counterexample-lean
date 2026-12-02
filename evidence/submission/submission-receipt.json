@@ -1,0 +1,24 @@
+{
+  "time_utc": "2026-12-02T10:45:29.112213+00:00",
+  "url": "https://github.com/lefttosolve2/open-math-agents/pull/183196",
+  "number": 183196,
+  "state": "open",
+  "head_sha": "35fed5ddb1ee6f1f7cb0e0916434093d9e7b2cd8",
+  "head_branch": "nge-fock-span-full-20261202",
+  "base_branch": "main",
+  "confirmation": "Successful GitHub REST GET /pulls filtered by exact head returned PR183196, stateopen and the exact uploaded head SHA. Transcribed directly from that successful tool response. Later detail/files queries failed with service502/GraphQLerrors.",
+  "exact_local_tree_diff": [
+    "A proofs/arxiv-2302.09354.lean",
+    "A statements/arxiv-2302.09354.lean"
+  ],
+  "exact_local_tree_parent": "c18e30531e28f7aa093a86eeea84eb3cab5055f9",
+  "exact_local_tree_sha": "648eef113859db45d17d8dabc4c207934a01fa21",
+  "statement_sha256": "9356746450c03556c2816dce9d23d8a1860eddccb2e9dd5aa865b2ccb935bc7a",
+  "disproof_sha256": "5399d9f73d627049a83ce4c08c29fc1a67f1a2a92ea8ab552eb7fdccb70a0245",
+  "local_statement_checker": "accepted",
+  "local_disproof_checker": "accepted; propext,Classical.choice,Quot.sound only",
+  "upstream_ci_acceptance_claim": false,
+  "human_source_review_pending": true,
+  "batch_credit_hold_hours": 48,
+  "public_project_proof_commit": "059e86a6db8294b854dc44ccb1bb40a379ac218d"
+}

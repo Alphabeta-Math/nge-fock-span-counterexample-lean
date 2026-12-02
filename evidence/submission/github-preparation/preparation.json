@@ -1,0 +1,13 @@
+{
+  "commit": "35fed5ddb1ee6f1f7cb0e0916434093d9e7b2cd8",
+  "tree": "648eef113859db45d17d8dabc4c207934a01fa21",
+  "parents": [
+    "c18e30531e28f7aa093a86eeea84eb3cab5055f9"
+  ],
+  "branch": "nge-fock-span-full-20261202",
+  "changed_files": [
+    "A\tproofs/arxiv-2302.09354.lean",
+    "A\tstatements/arxiv-2302.09354.lean"
+  ],
+  "status": "Exactly two checked files on the fresh upstream tree; ordinary fast-forward contribution commit."
+}
