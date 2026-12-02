@@ -1,0 +1,2 @@
+import FockCounterexample.FourEndpointMarkedCrossConfigurations
+#print axioms FourEndpointMarkedCrossConfigurations

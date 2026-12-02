@@ -1,0 +1,1028 @@
+{
+  "routes": [
+    {
+      "id": "CreationPolynomialFockRealization",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L156",
+          "use": "Direct. For a semiring and integer exponent, T n is the Laurent monomial with coefficient one. Use T 1, T (-1) and T (-2) over ℂ for the exact source parameter and powers."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous",
+          "declaration": "MvPolynomial.weightedHomogeneousSubmodule",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean#L128-L132",
+          "use": "Direct. For [CommSemiring R], [AddCommMonoid M], w : σ → M and m : M, use the submodule of weighted-homogeneous polynomials. With M = ℕ and weight a on each p_i^(a), realize each source degree slice and in particular degree two."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous",
+          "declaration": "MvPolynomial.isWeightedHomogeneous_X",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean#L224",
+          "use": "With weights given by positive creation degree, a single creator has exactly its assigned weight."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.basisMonomials",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Basic.lean#L198-L204",
+          "use": "Over a commutative semiring the basis indexed by all finitely supported exponent vectors is monomial d 1. Use it on the full creator index."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.monomial_add_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L251",
+          "use": "Adding a single exponent is multiplication by the corresponding power of X."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.X_pow_eq_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L248",
+          "use": "Express a generator power as the monomial of an exponent singleton."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+          "declaration": "LinearIndependent.update",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean#L562",
+          "use": "For independent families in a module over a commutative ring, replace the last vector by its difference with the H vector. Both unit pivot coefficients meet the non-zero-divisor hypotheses."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval_X_left_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L606",
+          "use": "Evaluation at the polynomial variables is the identity, so multiplication by the vacuum 1 gives the required bijection."
+        }
+      ],
+      "approach": "Use the fixed reviewed definition value in translations and its CompiledEndpoint.lean receipt (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-2c56fd4b-00b2-4e20-a50e-731f45141fc1/CompiledEndpoint.lean). CheckPieces.lean isolates the finite homogeneity and independence work. Register that value through the normal engine path. Keep create r definitionally MvPolynomial.X, vacuum r = 1, and tPower = T, since downstream applications depend on these projections and on the weighted degree-two subtype. Nge §3.4 printed pp. 83–84 supplies the identification with the full free creation realization, with weights given by positive complete-creation degree. Replicate the manuscript's basis argument using the five full exponents and the unit elementary change y² ↦ y² − H. Give local names to the exponent signatures and homogeneous-family lemmas so the nested Sigma constructor only assembles them. Record the zero-based Fin node indexing and the full weighted polynomial model in provenance. The five selected vectors sit in the degree slice, which also contains the other creators of weight two. The checked translator file is definition evidence and the engine must register and audit the endpoint. Physicslib's lowering_commutation_raising concerns Schwartz oscillator maps with a Kronecker-delta commutator and does not supply these adjacent Dynkin-node shifts."
+    },
+    {
+      "id": "FourEndpointCrossinglessMatchings",
+      "deps": [],
+      "available": [
+        {
+          "module": "Mathlib.Combinatorics.SimpleGraph.Matching",
+          "declaration": "SimpleGraph.Subgraph.isPerfectMatching_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/SimpleGraph/Matching.lean#L254-L259",
+          "use": "Direct for the graph model. For arbitrary V, G : SimpleGraph V and M : G.Subgraph, M.IsPerfectMatching iff every vertex has a unique adjacent partner in M. Use V = Fin 4 and add Nge's ordered noninterleaving condition locally. The graph theorem alone imposes no crossing condition."
+        },
+        {
+          "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+          "declaration": "SimpleGraph.Subgraph.mem_edgeSet",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/SimpleGraph/Subgraph.lean#L267",
+          "use": "Convert each unordered edge membership to subgraph adjacency without making assumptions on the vertex set."
+        },
+        {
+          "module": "Mathlib.Data.Sym.Sym2",
+          "declaration": "Sym2.mk_eq_mk_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Sym/Sym2.lean#L199",
+          "use": "Equality of unordered edges fixes the ordered pair up to swapping. Rule out the swap using strict left-to-right endpoints."
+        }
+      ],
+      "approach": "Replicate English §3's partner-of-point-1 argument in the reviewed subgraph model. Take the unique partner of zero-based vertex 0 and rule out 0 by looplessness. For partner 1 use symmetry and uniqueness to force 2–3. For partner 3 force 1–2. For partner 2 force 1–3 and apply noninterleaving at (0,1,2,3). State a local adjacency lemma from the two known edges and unique partners before extending equality to Sym2 edge sets. In the reverse direction recover the adjacency table from the stipulated edge set, check each vertex has one partner, and check the only strictly increasing quadruple. Keep arbitrary M symbolic and split cases only on Fin 4 vertices. A proof comment should identify the finite adjacency computation as an encoding of the ordered arc argument."
+    },
+    {
+      "id": "OrdinaryAdjunctionCupAndCap",
+      "deps": [],
+      "available": [
+        {
+          "module": "MackeyDiagrams.Generators",
+          "declaration": "MackeyDiagrams.Generator.ordinaryCup",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Generators.lean#L96-L103",
+          "use": "Direct. Under [Group U], [CommSemiring R] and a : ConjEmbedding A B between subgroups, this is the existing balanced-biset Hom from regular A to restriction a tensor induction a. It sends the basis element h to the balanced pair (a.toHom h, 1), with no finite-index hypothesis. Use this map for the ordinary cup in the string notation."
+        },
+        {
+          "module": "MackeyDiagrams.Generators",
+          "declaration": "MackeyDiagrams.Generator.multiplicationCap",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Generators.lean#L86-L94",
+          "use": "Direct. Under [Group U], [CommSemiring R] and a : ConjEmbedding A B between subgroups, this is the balanced-biset Hom from induction a tensor restriction a to regular B, using multiplication on balanced pairs. Use this map for the ordinary cap in the string notation."
+        },
+        {
+          "module": "MackeyDiagrams.Mixed",
+          "declaration": "MackeyDiagrams.Generator.mixedEquiv",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Mixed.lean#L44",
+          "use": "For two embeddings into G the balanced restriction–induction carrier is equivalent to G by pair multiplication. Instantiate both with α."
+        },
+        {
+          "module": "MackeyDiagrams.Linear",
+          "declaration": "MackeyDiagrams.Biset.Hom.ofFunction_single",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Linear.lean#L84",
+          "use": "Evaluate each existing equivariant basis map on Finsupp.single g c for arbitrary complex c."
+        },
+        {
+          "module": "MackeyDiagrams.Linear",
+          "declaration": "MackeyDiagrams.Biset.actLinear_single",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Linear.lean#L38",
+          "use": "Reduce equivariance of the lifted multiplication identification to the balanced pair action on a basis element."
+        }
+      ],
+      "approach": "Use the reviewed value, with its checked witness in file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-a2d1e106-7801-493c-afa1-81822320e3c5/Check.lean. Import the configured MackeyDiagrams.AlgebraDot closure. Choose the existing ordinary cup and multiplication cap and lift mixedEquiv α α by Finsupp.domLCongr. The last clause uses the conjugated left–right H × H action. Reuse the reviewed quotient computation on representatives, then Finsupp linear extensionality to get the arbitrary-input formula. Cite Ian Xiao's ordinary-adjunction source and the staged manifest evidence/owner-reuse/manifest.json. I matched all 14 staged source and .olean/.ilean records to the manifest and the source to the owner revision. The required slot check of ordinaryCup and multiplicationCap yielded propext, Classical.choice and Quot.sound, and mixedEquiv yielded propext and Quot.sound. The configured closure supplies this endpoint for arbitrary α."
+    },
+    {
+      "id": "EligibleLinearGroupDotLabel",
+      "deps": [],
+      "available": [
+        {
+          "module": "MackeyDiagrams.Dot",
+          "declaration": "MackeyDiagrams.Dot",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Dot.lean#L16-L18",
+          "use": "Direct. For [Group U], H,G : Subgroup U and a,b : ConjEmbedding H G, the constructor needs an element d : G and the intertwining equality a.toHom h * d = d * b.toHom h for each h : H. Form the finite label on this type. For the S₂ example use the trivial-block subgroup, so both supported elements satisfy the equality individually."
+        },
+        {
+          "module": "MackeyDiagrams.LinearDots",
+          "declaration": "MackeyDiagrams.Diagram.eval_linearUpDot_single",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/LinearDots.lean#L33-L36",
+          "use": "Direct. For [Group U], subgroups H,K, [CommSemiring R], embeddings a,b : ConjEmbedding H K, c : Dot a b →₀ R and x : K, evaluate the actual linear up-dot on the basis input single x 1 by the supported sum with indices x * d.element. Use the checked basis law to compare the eligible label with right multiplication."
+        },
+        {
+          "module": "MackeyDiagrams.LinearDots",
+          "declaration": "MackeyDiagrams.Diagram.eval_linearDownDot_single",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/LinearDots.lean#L44-L47",
+          "use": "Direct. Under the same group, subgroup, embedding, scalar and finite-support hypotheses, the down-dot basis output is the sum with indices d.element⁻¹ * x. Use the owner convention for the corresponding downward drawing, with the same coefficients."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.single_mul_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L545-L547",
+          "use": "Direct. For [Semiring R] and [Mul G], multiply two group-algebra terms with coefficients r,s by multiplying their indices and coefficients. Use the order-two relation to verify the sum, orthogonality and idempotence of the two projectors."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+          "declaration": "MonoidAlgebra.coeffLinearEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Module.lean#L73",
+          "use": "Identify the group-algebra coefficient carrier with finitely supported functions, so the two evaluation laws compare linear maps on the same module."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Finsupp.Defs",
+          "declaration": "Finsupp.lhom_ext",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Finsupp/Defs.lean#L91",
+          "use": "Extend the equality on singles with arbitrary scalar coefficient to all finitely supported inputs."
+        },
+        {
+          "module": "Mathlib.GroupTheory.Subgroup.Centralizer",
+          "declaration": "Subgroup.mem_centralizer_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/GroupTheory/Subgroup/Centralizer.lean#L35",
+          "use": "Test the explicit witness α⁻¹ d β against every element of H using the actual intertwining field."
+        }
+      ],
+      "approach": "Use the reviewed value and its round-trip witness file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-2fa69a08-2c2a-4780-97cb-4a48f9c8a380/RoundTrip.lean. Keep the exact configured MackeyDiagrams.AlgebraDot import. The supported labels come from Dot a b and their intertwining comes from each d.intertwines. With both conjugacy hypotheses the coset witness is α⁻¹ d β. Apply the existing linear-up and linear-down evaluation laws at single x 1, transport the support-list sum to a Finset sum, extend by scalar linearity and extensionality, and retain d⁻¹ on the left in the down formula. Use these two owner evaluation laws on the actual labels. Owner source and artifact provenance is evidence/owner-reuse/manifest.json. Both basis laws were checked through the staged closure and their recursive axioms are propext, Classical.choice and Quot.sound. The owner GroupElementDotCriterion handles explicitly constructed conjugator embeddings through the broader owner aggregate, while the already reviewed value supplies the needed conditional coset clause in the minimal closure."
+    },
+    {
+      "id": "TwoBoxCreationSchurIdentity",
+      "deps": [
+        "CreationPolynomialFockRealization"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.mul_invOfUnit",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Inverse.lean#L82",
+          "use": "For a ring, not necessarily commutative, constant coefficient equal to the given unit gives P * invOfUnit P u = 1. Use u = 1."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Basic",
+          "declaration": "PowerSeries.coeff_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Basic.lean#L245",
+          "use": "For power series over any semiring, the antidiagonal convolution gives coefficients of the ordered product."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Basic",
+          "declaration": "PowerSeries.coeff_mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Basic.lean#L114",
+          "use": "Read the complete series coefficients at indices 0, 1 and 2 without reducing the whole formal power series."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.constantCoeff_invOfUnit",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Inverse.lean#L77",
+          "use": "The inverse series has constant coefficient u⁻¹, hence 1 when u = 1."
+        }
+      ],
+      "approach": "Replicate English §2, equation (3), using the actual formal PowerSeries inverse from Nge printed p. 83. In a small ring-polymorphic helper write A = PowerSeries.mk a and B = invOfUnit A 1. Require a 0 = 1, which follows from the complete generator definition. Read B₀ = 1, use the coefficient-one equation of A*B = 1 to get B₁ = −A₁, then coefficient two to get B₂ = A₁*A₁ − A₂. Use explicit antidiagonals of 1 and 2, and substitute the Fock series. Keep the result as the supplied inverse coefficient equality for the source elementary creator. If using coeff_invOfUnit directly the equivalent recurrence keeps the same ordered products. Record that the degree-two signed elementary coefficient has positive sign. Use the registered prerequisite modules FockCounterexample.CreationPolynomialFockRealization when dispatch makes them available."
+    },
+    {
+      "id": "SpecifiedDegreeTwoBraidOperator",
+      "deps": [
+        "CreationPolynomialFockRealization",
+        "TwoBoxCreationSchurIdentity"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L571-L574",
+          "use": "Direct. For commutative semirings R,S and [Algebra R S], any assignment σ → S extends to an R-algebra hom on MvPolynomial σ R. Use S = Polynomial (MvPolynomial σ R) and the source commutator shifts. aeval_X and aeval_C reduce the generators and constants."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.lcoeff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L70-L73",
+          "use": "Adapt. For any semiring S, Polynomial.lcoeff S a is S-linear on Polynomial S for a : ℕ. With S = MvPolynomial σ R, restrict scalars to R and compose with aeval to obtain the actual R-linear q coefficients."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_C_mul_X_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L132",
+          "use": "Over any semiring pick the degree-k coefficient of each substitution summand and discharge all other degrees."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L99-L101",
+          "use": "Direct. For a semiring and polynomials f,g, coefficient n of f*g is the sum of f.coeff i * g.coeff j over Finset.antidiagonal n. Use the symbolic products in degrees ≤ 2 for the source commutation recurrence and the complete/inverse Schur identity."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous",
+          "declaration": "MvPolynomial.isWeightedHomogeneous_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/WeightedHomogeneous.lean#L182-L184",
+          "use": "Direct. Under [CommSemiring R] and [AddCommMonoid M], if Finsupp.weight w d = m, monomial d r is homogeneous of degree m. Use this for degree-two basis monomials and for the degree changes in the annihilator coefficient calculation."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L162",
+          "use": "Identify T 0 with 1 over the Laurent coefficient ring."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.induction_on",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L385",
+          "use": "Constants, addition and right multiplication by a variable suffice for the vacuum-action uniqueness step on the free creation space."
+        }
+      ],
+      "approach": "Use the actual substitution endomorphism in the endpoint. First prove the source connection on a symbolic p_j^(b) times f. Expand aeval on that generator, extract coefficient a≤2 by convolution, and obtain the source shifted relation with terms k≤min(a,b). For j=middle the rth shift is the finite quantum-integer sum of printed p.82. For the two other nodes the cases k=0,1 have coefficient 1 and higher k have coefficient 0. Prove q₀ is identity (zero coefficient of the substitution), q_a(1)=0 for a>0, and justify agreement on creation words from the recurrence and vacuum. Use a local weight argument on homogeneous exponent monomials to explain the degree-two restriction and the disappearance of terms operating below weight zero. A polynomial auxiliary variable encodes the recurrence without a full Heisenberg presentation. Then follow English §4 and printed p.84. Compute the four Durfee values and the transpose at each index separately, and evaluate the four-term Fin 4 sum at symbolic f. Use the registered TwoBoxCreationSchurIdentity for the inverse-series E, and CreationPolynomialFockRealization for tPower and the degree slice. The reviewed conditional example in file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-ee653834-d935-402b-9a02-af2a608e85dd/ConnectionCheck.lean has the expected projection and small evaluateExpansion helper. Connect the imported supplier to discharge its hypothesis. Record in proof comments why the coefficient substitution realizes the required part of the source vacuum action and why the transpose is essential. Use the registered prerequisite modules FockCounterexample.CreationPolynomialFockRealization, FockCounterexample.TwoBoxCreationSchurIdentity when dispatch makes them available."
+    },
+    {
+      "id": "FourEndpointMarkedCrossConfigurations",
+      "deps": [
+        "FourEndpointCrossinglessMatchings",
+        "TwoBoxCreationSchurIdentity"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Data.Finset.Filter",
+          "declaration": "Finset.mem_filter",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Finset/Filter.lean#L126",
+          "use": "Keep line, earlier-arc and fiber filters symbolic and unfold membership only in finite index proofs."
+        },
+        {
+          "module": "Mathlib.Data.Finset.Prod",
+          "declaration": "Finset.mem_product",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Finset/Prod.lean#L61",
+          "use": "A configuration is a pair of marked lines, one in each arc’s line set."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L162",
+          "use": "Identify T 0 with 1 over the Laurent coefficient ring."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_add",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L165-L166",
+          "use": "Over a semiring turn products of the actual Laurent monomials into addition of signed integer exponents."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#fourendpointmarkedcrossconfigurations) and replicate Lemma 1, Steps 1–3, of English v2. Reuse FourEndpointCrossinglessMatchings, rewriting B's unordered pair order, and use TwoBoxCreationSchurIdentity for e 1. Prove the line sets, configuration products, sorted-word fibers and depth filters in separately typed finite lemmas. In zero-based coordinates A has (0,2); B has (1,0), (1,1), (1,2), with depths (0,0), (0,1), (0,0). Eliminate the forced short row, then the unique remaining row choice gives the second (1,1) Gaussian factor. Prove each first/remaining filter has card 1, so phi at both scales is 1. The two-box row and column each have the one increasing filling and major indices 0 and 1. Evaluate theta and the resulting Laurent factors using T_add and T_zero. Both singleton mixed factors are 1. Rewrite each finite sum by the independent choices lemma, then substitute the contribution values. Record that the source sums over distinct configuration words and that every fiber here is singleton, so the reviewed choice sum counts each word once. Record that the p.90 display evaluates only phi at t² while the simplified worked powers amount to theta at t² too. Use one common depth and counting computation. A comment should identify these finite filters with source §3.6.1–2 that give the vectors as outputs. Use the registered prerequisite modules FockCounterexample.FourEndpointCrossinglessMatchings, FockCounterexample.TwoBoxCreationSchurIdentity when dispatch makes them available."
+    },
+    {
+      "id": "TwoAnnihilationContractionAndAlternatingSplit",
+      "deps": [
+        "SpecifiedDegreeTwoBraidOperator",
+        "OrdinaryAdjunctionCupAndCap"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L571-L574",
+          "use": "Direct. For commutative semirings R,S and [Algebra R S], any assignment σ → S extends to an R-algebra hom on MvPolynomial σ R. Use S = Polynomial (MvPolynomial σ R) and the source commutator shifts. aeval_X and aeval_C reduce the generators and constants."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.lcoeff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L70-L73",
+          "use": "Adapt. For any semiring S, Polynomial.lcoeff S a is S-linear on Polynomial S for a : ℕ. With S = MvPolynomial σ R, restrict scalars to R and compose with aeval to obtain the actual R-linear q coefficients."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_C_mul_X_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L132",
+          "use": "Over any semiring pick the degree-k coefficient of each substitution summand and discharge all other degrees."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L99-L101",
+          "use": "Direct. For a semiring and polynomials f,g, coefficient n of f*g is the sum of f.coeff i * g.coeff j over Finset.antidiagonal n. Use the symbolic products in degrees ≤ 2 for the source commutation recurrence and the complete/inverse Schur identity."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.mul_invOfUnit",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Inverse.lean#L82",
+          "use": "For a ring, not necessarily commutative, constant coefficient equal to the given unit gives P * invOfUnit P u = 1. Use u = 1."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Basic",
+          "declaration": "PowerSeries.coeff_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Basic.lean#L245",
+          "use": "For power series over any semiring, the antidiagonal convolution gives coefficients of the ordered product."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Basic",
+          "declaration": "PowerSeries.coeff_mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Basic.lean#L114",
+          "use": "Read the complete series coefficients at indices 0, 1 and 2 without reducing the whole formal power series."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.constantCoeff_invOfUnit",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Inverse.lean#L77",
+          "use": "The inverse series has constant coefficient u⁻¹, hence 1 when u = 1."
+        }
+      ],
+      "approach": "Replicate Lemma 2, Step 2. For the adjacent generators x and z the source-positive substitution is C x + X and C z + X. The degree-zero, -one and -two coefficients of their product, and the degree-one coefficients of the two factors, give the exact single and double contractions by linearity, with the constant vacuum represented by 1. Keep the two factors symbolic and use named small coefficient lemmas. For the split, use the same inverse series argument as for creation, now in the ring Module.End R Fock with multiplication given by composition. The complete series constant coefficient is the identity by construction. Compute the inverse coefficient at one and then two using ordered products, yielding qAlt = (q 1).comp (q 1) − q 2; evaluate it on xz using the previous exact values. Use the same q maps as in SpecifiedDegreeTwoBraidOperator. Retain the existing OrdinaryAdjunctionCupAndCap edge for the manuscript's notation. The cap–cup convention describes the straightening, while the numeric scalar follows from the positive source relation and vacuum. Record the coefficient argument as the Lean form of straightening and keep the independent S₂ projector theorem outside this proof. Use the registered prerequisite modules FockCounterexample.SpecifiedDegreeTwoBraidOperator, FockCounterexample.OrdinaryAdjunctionCupAndCap when dispatch makes them available."
+    },
+    {
+      "id": "ActualPrescribedMatchingVectors",
+      "deps": [
+        "FourEndpointCrossinglessMatchings",
+        "FourEndpointMarkedCrossConfigurations",
+        "CreationPolynomialFockRealization"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Data.Sym.Sym2",
+          "declaration": "Sym2.mk_eq_mk_iff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Sym/Sym2.lean#L199",
+          "use": "Equality of unordered edges fixes the ordered pair up to swapping. Rule out the swap using strict left-to-right endpoints."
+        },
+        {
+          "module": "Mathlib.Combinatorics.SimpleGraph.Subgraph",
+          "declaration": "SimpleGraph.toSubgraph",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/SimpleGraph/Subgraph.lean#L586",
+          "use": "Turn a graph H ≤ ⊤ into the spanning subgraph required by the reviewed matching type."
+        },
+        {
+          "module": "Mathlib.Combinatorics.SimpleGraph.Basic",
+          "declaration": "SimpleGraph.edgeSet_fromEdgeSet",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Combinatorics/SimpleGraph/Basic.lean#L658",
+          "use": "The graph made from a set of unordered pairs has precisely those pairs minus the diagonal."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_union",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L289",
+          "use": "Identify the join of two singleton spans with the span of their union."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L79-L80",
+          "use": "For a submodule target it suffices to send each element of the generating set into that target."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#actualprescribedmatchingvectors). Import the reviewed FourEndpointCrossinglessMatchings and FourEndpointMarkedCrossConfigurations proofs once registered, and reuse the CreationPolynomialFockRealization degree membership facts. file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-0ae8f904-40fb-4478-a1b6-6c0a6e0c09cf/Connection.lean gives conditional helpers matchingHasOrderedArcs and evaluatesBothReadings. Supply their registered assumptions, and close the two gaps they leave. Canonical ordered arcs are unique for their edge set, and both A and B actually have witnesses in the reviewed Matching subtype. For uniqueness use Sym2.mk_eq_mk_iff on the two edges, strict orientation of the endpoints, then the length/left endpoint order; for existence use loopless fromEdgeSet on each pair, toSubgraph into top, and the reverse implication of matching exhaustion. Thus the exact source generating set is the two-vector union in each reading, so span_union gives the required join. Apply the model's degree-two membership to xz, xy, yz, H and y²−H, then use closure under addition and scalar multiplication. Register both readings using the marked configuration evaluation, including its e 1 = y²−H clause. Record that the ordered-arc witness makes explicit the source shorter-arc/left-to-right convention, and that this proof exhausts the source family and obtains both generators from the prescriptive sum. Use the registered prerequisite modules FockCounterexample.FourEndpointCrossinglessMatchings, FockCounterexample.FourEndpointMarkedCrossConfigurations, FockCounterexample.CreationPolynomialFockRealization when dispatch makes them available."
+    },
+    {
+      "id": "ContractionsAndBraidImage",
+      "deps": [
+        "SpecifiedDegreeTwoBraidOperator",
+        "TwoAnnihilationContractionAndAlternatingSplit",
+        "ActualPrescribedMatchingVectors"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L571-L574",
+          "use": "Direct. For commutative semirings R,S and [Algebra R S], any assignment σ → S extends to an R-algebra hom on MvPolynomial σ R. Use S = Polynomial (MvPolynomial σ R) and the source commutator shifts. aeval_X and aeval_C reduce the generators and constants."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_C_mul_X_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L132",
+          "use": "Over any semiring pick the degree-k coefficient of each substitution summand and discharge all other degrees."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Coeff",
+          "declaration": "Polynomial.coeff_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Coeff.lean#L99-L101",
+          "use": "Direct. For a semiring and polynomials f,g, coefficient n of f*g is the sum of f.coeff i * g.coeff j over Finset.antidiagonal n. Use the symbolic products in degrees ≤ 2 for the source commutation recurrence and the complete/inverse Schur identity."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L162",
+          "use": "Identify T 0 with 1 over the Laurent coefficient ring."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L74",
+          "use": "Direct. Under [Semiring R], [AddCommMonoid M] and [Module R M], s ⊆ span R s. Put the actual matching vector v_A in W₂ via its prescribed matching."
+        }
+      ],
+      "approach": "Replicate English v2 Lemma 2, Steps 1–3. At x,z the source adjacent rule is the positive shift C x+X and C z+X, so degree-one convolution gives x+z. Import the q₂ and inverse-split clauses from TwoAnnihilationContractionAndAlternatingSplit; use congrArg evaluation of its map equality to identify its inverse-defined qAlt at xz with the endpoint's composition-minus convention. Establish a local equality for the reviewed, uncorrected one-scale prescribed A in this endpoint and the corrected worked prescribed 2 A. The corrected sum includes mixedTheta 2, which is 1, and writes the scalar factors in the opposite order in the coincident-line branch. Compare the singleton choices of A by a finite sum lemma, then use the corrected ActualPrescribedMatchingVectors worked A equation and W₂ ≤ degreeTwo together with xz in the generator span. file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-a3cd235c-abe4-4d82-9116-92eedb8cf6e4/Connection.lean provides the older conditional membership/map/expansion adapters; its private matching assumption is the historical one-reading statement, so adapt that projection to the corrected theorem to obtain the new A and degree facts from the registered theorem. Apply SpecifiedDegreeTwoBraidOperator to the resulting degree-two subtype element and substitute the three contractions. Use commutativity to turn y(x+z) into xy+yz. Note the single-scale A compatibility and why both modes give the same value for A. Use the registered prerequisite modules FockCounterexample.SpecifiedDegreeTwoBraidOperator, FockCounterexample.TwoAnnihilationContractionAndAlternatingSplit, FockCounterexample.ActualPrescribedMatchingVectors when dispatch makes them available."
+    },
+    {
+      "id": "CreationPolynomialIndependence",
+      "deps": [
+        "CreationPolynomialFockRealization",
+        "TwoBoxCreationSchurIdentity"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Rename",
+          "declaration": "MvPolynomial.rename_injective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Rename.lean#L101-L103",
+          "use": "Direct. Under [CommSemiring R] an injective variable map f : σ → τ induces an injective rename. Use the explicit four-generator embedding into the full complete-creation index type, which includes all positive degrees."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.basisMonomials",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Basic.lean#L198-L204",
+          "use": "Over a commutative semiring the basis indexed by all finitely supported exponent vectors is monomial d 1. Use it on the full creator index."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.monomial_add_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L251",
+          "use": "Adding a single exponent is multiplication by the corresponding power of X."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.X_pow_eq_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L248",
+          "use": "Express a generator power as the monomial of an exponent singleton."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.LinearIndependent.Lemmas",
+          "declaration": "LinearIndependent.update",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/LinearIndependent/Lemmas.lean#L562",
+          "use": "For independent families in a module over a commutative ring, replace the last vector by its difference with the H vector. Both unit pivot coefficients meet the non-zero-divisor hypotheses."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.mul_invOfUnit",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Inverse.lean#L82",
+          "use": "For a ring, not necessarily commutative, constant coefficient equal to the given unit gives P * invOfUnit P u = 1. Use u = 1."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Basic",
+          "declaration": "PowerSeries.coeff_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Basic.lean#L245",
+          "use": "For power series over any semiring, the antidiagonal convolution gives coefficients of the ordered product."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Basic",
+          "declaration": "PowerSeries.coeff_mk",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Basic.lean#L114",
+          "use": "Read the complete series coefficients at indices 0, 1 and 2 without reducing the whole formal power series."
+        },
+        {
+          "module": "Mathlib.RingTheory.PowerSeries.Inverse",
+          "declaration": "PowerSeries.constantCoeff_invOfUnit",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/PowerSeries/Inverse.lean#L77",
+          "use": "The inverse series has constant coefficient u⁻¹, hence 1 when u = 1."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.aeval_X_left_apply",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L606",
+          "use": "On the full index type the reviewed realization is evaluation at X, hence the identity."
+        }
+      ],
+      "approach": "Follow English §5 using the full exponent basis. Prove the four-variable index map into Fin 3 × PNat is injective by separating the four pairs, then identify its aeval with rename by agreement on variables and use rename_injective. For the Laurent part reduce the reviewed realization to identity by the registered transparent Fock constructor; reuse its two finite LinearIndependent projections and use the exact TwoBoxCreationSchurIdentity to match its fifth Schur coordinate to the inverse-series E. For the rational part use the same full monomial basis over RatFunc ℂ, restrict it to the five explicit different exponent vectors and use a single unit-pivot basis update. Reuse the inverse-series coefficient computation over RatFunc ℂ using the same symbolic quadratic identity. Its Laurent-specialized statement alone does not assert a result for this coefficient ring. Note this local coefficient-parameter adaptation in the proof, and record that the full monomial basis includes every positive complete-creation degree, even though only four variables appear in the five displayed vectors. Use the registered prerequisite modules FockCounterexample.CreationPolynomialFockRealization, FockCounterexample.TwoBoxCreationSchurIdentity when dispatch makes them available."
+    },
+    {
+      "id": "InheritedActionNecessaryCondition",
+      "deps": [
+        "CreationPolynomialFockRealization"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Map",
+          "declaration": "Submodule.mem_map",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Submodule/Map.lean#L89",
+          "use": "Membership in the submodule image of the reviewed linear endomorphism provides a preimage in U."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#inheritedactionnecessarycondition). Follow English §1. For a preimage x∈U, apply the equality of composed linear maps to ⟨x,hx⟩ and use the membership of lift ⟨x,hx⟩ in U. This proves the generic typing implication, then apply it explicitly to each of the reviewed literal and worked generator spans and to the displayed sigma from this endpoint. The lemma proves the implication without evaluation of sigma or a matching span. Keep the existing independent route with only the creation definition upstream. In FullObstructionToTheConjecturedInheritedAction use ActualPrescribedMatchingVectors to rewrite both exact source spans to these instances and reduce the copies of sigma to the same sum. Record that the general typing lemma is used at the actual four-point instance in that endpoint chain, and requires no Jones parameter. Use the registered prerequisite modules FockCounterexample.CreationPolynomialFockRealization when dispatch makes them available."
+    },
+    {
+      "id": "TwoStrandGroupAlgebraProjectors",
+      "deps": [
+        "EligibleLinearGroupDotLabel"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Group.End",
+          "declaration": "Equiv.swap_mul_self",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/End.lean#L528-L529",
+          "use": "Direct. For [DecidableEq α] and i,j : α, the product of swap i j with itself in Equiv.Perm α is identity. Instantiate with the two distinct endpoints in Fin 2."
+        },
+        {
+          "module": "Mathlib.Data.Fintype.Perm",
+          "declaration": "Fintype.card_perm",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Data/Fintype/Perm.lean#L155-L156",
+          "use": "Direct. For [DecidableEq α] [Fintype α], the permutation count is (Fintype.card α)!. At Fin 2 this proves that the identity and the transposition exhaust the regular-group-algebra basis indices."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Module",
+          "declaration": "MonoidAlgebra.basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Module.lean#L189-L193",
+          "use": "The basis is indexed by the actual top subgroup G. Reindex along the two-element equivalence fixing 1 and s."
+        },
+        {
+          "module": "Mathlib.Algebra.MonoidAlgebra.Defs",
+          "declaration": "MonoidAlgebra.single_mul_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MonoidAlgebra/Defs.lean#L545-L547",
+          "use": "Direct. For [Semiring R] and [Mul G], multiply two group-algebra terms with coefficients r,s by multiplying their indices and coefficients. Use the order-two relation to verify the sum, orthogonality and idempotence of the two projectors."
+        },
+        {
+          "module": "Mathlib.Algebra.Group.Subgroup.Lattice",
+          "declaration": "Subgroup.topEquiv",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Group/Subgroup/Lattice.lean#L126",
+          "use": "Transport the cardinality of the ambient permutation group to the top subgroup appearing in the reviewed type."
+        },
+        {
+          "module": "MackeyDiagrams.Dot",
+          "declaration": "MackeyDiagrams.Dot.id",
+          "revision": "e365e037251b6961dd46aad7dd37066d28745dcf",
+          "url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean/blob/e365e037251b6961dd46aad7dd37066d28745dcf/MackeyDiagrams/Dot.lean#L30",
+          "use": "Use the existing checked identity dot in the two supported labels."
+        }
+      ],
+      "approach": "Follow English §2, using the actual trivial bottom subgroup and top subgroup of Equiv.Perm (Fin 2). Prove s²=1 in G using subtype extensionality and the swap lemma. The two basis indices 1 and s are distinct and exhaustive by card_perm and topEquiv, so reindex the regular basis by Fin 2 in that order. Expand products of their algebra basis elements to obtain the four projector identities, and write arbitrary x in this basis to prove x*e± lies on its claimed line. The opposite inclusions follow from e±²=e±. For the eigenline equivalences use x*s=±x to recover x*e±=x, and conversely use e±*s=±e±. The common eigenspace equals zero since 2 is invertible and the two ranges sum to all because ePlus+eMinus=1. The embedding of the bottom subgroup is trivial, hence both restrictions are trivial. Make d∈Dot a a using that pointwise triviality, then use EligibleLinearGroupDotLabel at the actual signed two-term Finsupp labels. Reduce its transparent upward projection to Diagram.linearUpDot and its label to the intended e±, checking the two different support indices. AlgebraUpDot.eval_apply also gives right multiplication for an AlgebraUpDot but the reviewed goal is an eval of Diagram.linearUpDot. The eligible-label projection already supplies the exact diagram bridge, so no second evaluator is needed. Keep the required MackeyDiagrams.AlgebraDot import and owner manifest provenance. The split organizes the H/E channel labels and the contraction route computes the action separately from the source relations. Use the registered prerequisite modules FockCounterexample.EligibleLinearGroupDotLabel when dispatch makes them available."
+    },
+    {
+      "id": "CoefficientCertificateOfNoninvariance",
+      "deps": [
+        "ActualPrescribedMatchingVectors",
+        "ContractionsAndBraidImage",
+        "CreationPolynomialIndependence",
+        "TwoBoxCreationSchurIdentity"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.lcoeff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L566-L570",
+          "use": "Use the linear coefficient maps at Finsupp exponents dH, dyy and dxy. Other coordinates are zero by the definitions of these exponents."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.coeff_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L579-L581",
+          "use": "With decidable equality on the creator index, extracting a coefficient of monomial d a returns a precisely when the full exponent vectors coincide."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.monomial_add_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L251",
+          "use": "Adding a single exponent is multiplication by the corresponding power of X."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.X_pow_eq_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L248",
+          "use": "Express a generator power as the monomial of an exponent singleton."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L162",
+          "use": "Identify T 0 with 1 over the Laurent coefficient ring."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_pow",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L171",
+          "use": "Convert (T 1)^2 to T 2 before adding signed exponents."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.T_add",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L165-L166",
+          "use": "Over a semiring turn products of the actual Laurent monomials into addition of signed integer exponents."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L79-L80",
+          "use": "For a submodule target it suffices to send each element of the generating set into that target."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_union",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L289",
+          "use": "Identify the join of two singleton spans with the span of their union."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Ker",
+          "declaration": "LinearMap.mem_ker",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Submodule/Ker.lean#L62-L63",
+          "use": "Direct. For a semilinear map between the indicated modules over semirings, membership in its kernel is equivalent to evaluation being zero. Use its linear same-ring specialization."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L530-L533",
+          "use": "Direct. For commutative semirings R,S, a ring hom R →+* S and a unit of S, evaluate Laurent coefficients. Use the complex identity and the unit from z ≠ 0 for specialization. Use the constants map and the nonzero indeterminate in RatFunc ℂ for the rational-function case."
+        },
+        {
+          "module": "Mathlib.FieldTheory.RatFunc.AsPolynomial",
+          "declaration": "RatFunc.X_ne_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/FieldTheory/RatFunc/AsPolynomial.lean#L126-L127",
+          "use": "Direct. For a field K the rational-function indeterminate is nonzero. Use K = ℂ to form the unit for the canonical Laurent-to-rational coefficient map."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂_T_n",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L540",
+          "use": "For evaluation at a target unit, identify T 1 and the nonnegative powers."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.coeff_map",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L383-L386",
+          "use": "Direct. For commutative semirings R,S and f : R →+* S, the coefficient after MvPolynomial.map f equals f applied to the original coefficient. Use this to prove base-change compatibility of the functional and the explicit specialized vectors and image."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#coefficientcertificateofnoninvariance) and replicate English §5, Steps 1–3. The reviewed w is sigma (xz). From ContractionsAndBraidImage normalize its prescribed A using the compatibility with the corrected ActualPrescribedMatchingVectors and rewrite the inverse E with TwoBoxCreationSchurIdentity. The conditional matching connector and defeq sigma check in file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-4dddfe54-ada5-44a1-94fc-af43e7c32cb8/Connection.lean identify these exact terms but cannot supply the matching theorem. Use CreationPolynomialIndependence for the monomial/channel provenance. For actual coefficient calculations reduce the transparent create projection to X and prove the small exponent equalities and inequalities on full Finsupp coordinates, using named comparisons and coeff_monomial. Compute L on xz, xy, yz, H, y² first, obtaining 0,−t,0,t²,t². Thus L(E)=0 and for symbolic c, L(vB(c))=0, while L(w)=t²T(-2)+tT(-1)=2. Normalize Laurent products with T_add/T_pow before ring normalization, and use characteristic zero. For K = RatFunc ℂ, use the exact toK of the statement and coeff_map to prove LK (extend f)=toK (L f) for arbitrary f, since toK (T 1)=RatFunc.X. Derive all image values from this identity. For any relevant U, use span_le and mem_ker on U, then apply the same two lemmas to the K-span of the image of the whole U. Every mapped member of U has LK value 0, while mapped w has value 2. Instantiate the matching-span equalities for literal and worked. Record the full coefficient exponents and the cancellation of the alternating channel in provenance. No assumption about c, coefficient identities, or nonmembership is an input. Use the registered prerequisite modules FockCounterexample.ActualPrescribedMatchingVectors, FockCounterexample.ContractionsAndBraidImage, FockCounterexample.CreationPolynomialIndependence, FockCounterexample.TwoBoxCreationSchurIdentity when dispatch makes them available."
+    },
+    {
+      "id": "FullObstructionToTheConjecturedInheritedAction",
+      "deps": [
+        "InheritedActionNecessaryCondition",
+        "ActualPrescribedMatchingVectors",
+        "CoefficientCertificateOfNoninvariance"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L74",
+          "use": "Direct. Under [Semiring R], [AddCommMonoid M] and [Module R M], s ⊆ span R s. Put the actual matching vector v_A in W₂ via its prescribed matching."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Map",
+          "declaration": "Submodule.mem_map_of_mem",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Submodule/Map.lean#L93",
+          "use": "For the same-ring endomorphisms, use the surjective identity scalar map to put op x in Submodule.map op U from x ∈ U."
+        },
+        {
+          "module": "Mathlib.RingTheory.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.basisMonomials",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/MvPolynomial/Basic.lean#L198-L204",
+          "use": "Over a commutative semiring the basis indexed by all finitely supported exponent vectors is monomial d 1. Use it on the full creator index."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Basis.Defs",
+          "declaration": "Module.Basis.constr_basis",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Basis/Defs.lean#L536",
+          "use": "Over K, evaluate the reviewed basis-defined extended operator on each full exponent monomial."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.induction_on'",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L339",
+          "use": "For every source polynomial, prove the operator intertwining by monomials with arbitrary coefficients and addition."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.map_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L332",
+          "use": "Coefficient mapping of a monomial transports its coefficient and fixes the exponent."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.smul_eq_C_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L210",
+          "use": "Turn scalar action into multiplication by the constant polynomial to commute coefficient map with scalar action."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L530-L533",
+          "use": "Direct. For commutative semirings R,S, a ring hom R →+* S and a unit of S, evaluate Laurent coefficients. Use the complex identity and the unit from z ≠ 0 for specialization. Use the constants map and the nonzero indeterminate in RatFunc ℂ for the rational-function case."
+        },
+        {
+          "module": "Mathlib.FieldTheory.RatFunc.AsPolynomial",
+          "declaration": "RatFunc.X_ne_zero",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/FieldTheory/RatFunc/AsPolynomial.lean#L126-L127",
+          "use": "Direct. For a field K the rational-function indeterminate is nonzero. Use K = ℂ to form the unit for the canonical Laurent-to-rational coefficient map."
+        },
+        {
+          "module": "Mathlib.FieldTheory.RatFunc.Basic",
+          "declaration": "RatFunc.algebraMap_injective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/FieldTheory/RatFunc/Basic.lean#L604-L606",
+          "use": "Direct. For a commutative domain K the polynomial algebra map K[X] → RatFunc K is injective. Use this for ℂ and localization to certify that the Laurent evaluation at the rational indeterminate is an embedding."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂_toLaurent",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L536",
+          "use": "Check the restriction of the reviewed Laurent-to-rational map to the ordinary polynomial inclusion."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "Polynomial.toLaurent_injective",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L323",
+          "use": "The complex-polynomial inclusion into Laurent polynomials is injective."
+        },
+        {
+          "module": "Mathlib.RingTheory.Localization.Defs",
+          "declaration": "IsLocalization.injective_iff_map_algebraMap_eq",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/Localization/Defs.lean#L580",
+          "use": "For the existing Laurent localization at powers of Polynomial.X, compare equality on the source polynomial images before and after toK."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#fullobstructiontotheconjecturedinheritedaction), replicating English §5, Step 3 and the introductory necessary condition. For each c, vA lies in W c by its singleton generator. The certificate gives sigma vA ∉ W c. Apply the same argument to W₂ 1 and W₂ 2 using the actual span equalities. For K use the exact Basis.constr operator in the reviewed type. Adapt extendOperator_onMonomial and extendOperator_onMappedPolynomial in file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-a7d38d7f-6b5a-42a0-a7b0-932810c14477/ScalarExtensionConnection.lean at the actual coefficient map and n=2. This identifies the image of mapped vA with mapped w and permits the rational nonmembership clause from the certificate to contradict preservation. If recording the coefficient embedding, compare the restriction of toK on polynomials with the polynomial algebra map by equality on constants and X, then use the existing Laurent localization and injectivity of both restrictions. The operator intertwining and span test use K-linearity and do not assume preservation under base extension. Reuse the conditional projections in file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-a7d38d7f-6b5a-42a0-a7b0-932810c14477/RegisteredConnections.lean with the three registered theorems. Rewrite W₂ 1 and W₂ 2 to the two explicit spans and apply the respective reviewed InheritedActionNecessaryCondition implications to the identical sigma. For both universal quantifiers in the reviewed proposition, specialize a hypothetical preservation family at n=2 and Fin 3 index 1; rewrite with the supplied span and operator equalities. Explain in the proof that this is the actual necessary instance of printed p.80 and Conjecture 3.6.4 p.91, identified from the reviewed actual matching and operator constructions. The operator expansion and exact braid image enter through the certificate chain. Higher-n families express the universal implication. No full fence algorithm or independent Jones parameter is needed. The result concerns the inherited action of the specified operator. Use the registered prerequisite modules FockCounterexample.InheritedActionNecessaryCondition, FockCounterexample.ActualPrescribedMatchingVectors, FockCounterexample.CoefficientCertificateOfNoninvariance when dispatch makes them available."
+    },
+    {
+      "id": "ObstructionAtEveryNonzeroComplexSpecialization",
+      "deps": [
+        "ActualPrescribedMatchingVectors",
+        "ContractionsAndBraidImage",
+        "CoefficientCertificateOfNoninvariance"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L530-L533",
+          "use": "Direct. For commutative semirings R,S, a ring hom R →+* S and a unit of S, evaluate Laurent coefficients. Use the complex identity and the unit from z ≠ 0 for specialization. Use the constants map and the nonzero indeterminate in RatFunc ℂ for the rational-function case."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂_T_n",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L540",
+          "use": "For evaluation at a target unit, identify T 1 and the nonnegative powers."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂_T_neg_n",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L543",
+          "use": "For evaluation at a target unit, identify the negative Laurent monomials at -1 and -2 as powers of its inverse."
+        },
+        {
+          "module": "Mathlib.Algebra.Polynomial.Laurent",
+          "declaration": "LaurentPolynomial.eval₂_C",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Polynomial/Laurent.lean#L558",
+          "use": "The coefficient hom alone acts on constants. At complex evaluation with RingHom.id, every c : ℂ has the constant Laurent lift C c."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.coeff_map",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L383-L386",
+          "use": "Direct. For commutative semirings R,S and f : R →+* S, the coefficient after MvPolynomial.map f equals f applied to the original coefficient. Use this to prove base-change compatibility of the functional and the explicit specialized vectors and image."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.smul_eq_C_mul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L210",
+          "use": "Turn scalar action into multiplication by the constant polynomial to commute coefficient map with scalar action."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_induction",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L136",
+          "use": "Propagate a property through generators, zero, addition and scalar multiplication in the span."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_union",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L289",
+          "use": "Identify the join of two singleton spans with the span of their union."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L79-L80",
+          "use": "For a submodule target it suffices to send each element of the generating set into that target."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Ker",
+          "declaration": "LinearMap.mem_ker",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Submodule/Ker.lean#L62-L63",
+          "use": "Direct. For a semilinear map between the indicated modules over semirings, membership in its kernel is equivalent to evaluation being zero. Use its linear same-ring specialization."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L74",
+          "use": "Direct. Under [Semiring R], [AddCommMonoid M] and [Module R M], s ⊆ span R s. Put the actual matching vector v_A in W₂ via its prescribed matching."
+        },
+        {
+          "module": "Mathlib.RingTheory.TensorProduct.MvPolynomial",
+          "declaration": "MvPolynomial.algebraTensorAlgEquiv_symm_map",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TensorProduct/MvPolynomial.lean#L121",
+          "use": "Under RingHom.toAlgebra evalAt the inverse polynomial tensor coordinates send a mapped polynomial to 1 ⊗ f."
+        },
+        {
+          "module": "Mathlib.RingTheory.TensorProduct.MvPolynomial",
+          "declaration": "MvPolynomial.algebraTensorAlgEquiv_tmul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/RingTheory/TensorProduct/MvPolynomial.lean#L99",
+          "use": "Send 1 ⊗ g back to the polynomial obtained by coefficient mapping along evalAt."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.TensorProduct.Tower",
+          "declaration": "LinearMap.baseChange_tmul",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/TensorProduct/Tower.lean#L659",
+          "use": "Base change of the actual Laurent linear endomorphism applies it on the polynomial factor of a pure tensor."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#obstructionateverynonzerocomplexspecialization). Follow English §5's last sentence by transporting the Laurent certificate through the reviewed tensor specialization. Instantiate specialize_operator, specialize_powers and specialize_correction_functional from file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-a26f13b9-606e-4498-b023-1139808d45dd/Endpoint.lean at the actual polynomial carrier, sigma and u≠0. These local lemmas check the tensor conjugation, powers and commuting coefficient functional, and leave the endpoint conclusions to prove. Use the actual matching equations from ActualPrescribedMatchingVectors, and the same braid-image formula and corrected coefficient values from ContractionsAndBraidImage and CoefficientCertificateOfNoninvariance. Map the image formula using the Laurent inverse-power laws, and keep specialized E as yAt²−HAt. For arbitrary c:ℂ apply the Laurent vanishing to C c and ev(C c)=c, so the proof covers all c as stated. Show span of the image of the actual entire Laurent submodule equals the reviewed complex join. One inclusion is by span induction in W₂ rewritten to its two generators, using specialize's preservation of sums and its scalar compatibility with evalAt. The other is by the images of the two actual generators. Both source spans use the same local lemma, with c=1 and c=u, respectively. Use LAt values 0 and 2 and the input generator membership to contradict preservation. Record the tensor-coordinate use on 1 ⊗ f as the Lean version of specializing the actual operator. Use the registered prerequisite modules FockCounterexample.ActualPrescribedMatchingVectors, FockCounterexample.ContractionsAndBraidImage, FockCounterexample.CoefficientCertificateOfNoninvariance when dispatch makes them available."
+    },
+    {
+      "id": "ObstructionAtUnitSpecialization",
+      "deps": [
+        "ObstructionAtEveryNonzeroComplexSpecialization",
+        "ActualPrescribedMatchingVectors",
+        "ContractionsAndBraidImage"
+      ],
+      "available": [
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Eval",
+          "declaration": "MvPolynomial.map_X",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Eval.lean#L344",
+          "use": "Coefficient transport preserves every creator, with its full original index."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.lcoeff",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L566-L570",
+          "use": "Use the linear coefficient maps at Finsupp exponents dH, dyy and dxy. Other coordinates are zero by the definitions of these exponents."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.coeff_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L579-L581",
+          "use": "With decidable equality on the creator index, extracting a coefficient of monomial d a returns a precisely when the full exponent vectors coincide."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.monomial_add_single",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L251",
+          "use": "Adding a single exponent is multiplication by the corresponding power of X."
+        },
+        {
+          "module": "Mathlib.Algebra.MvPolynomial.Basic",
+          "declaration": "MvPolynomial.X_pow_eq_monomial",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/MvPolynomial/Basic.lean#L248",
+          "use": "Express a generator power as the monomial of an exponent singleton."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_le",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L79-L80",
+          "use": "For a submodule target it suffices to send each element of the generating set into that target."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.span_union",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L289",
+          "use": "Identify the join of two singleton spans with the span of their union."
+        },
+        {
+          "module": "Mathlib.Algebra.Module.Submodule.Ker",
+          "declaration": "LinearMap.mem_ker",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/Algebra/Module/Submodule/Ker.lean#L62-L63",
+          "use": "Direct. For a semilinear map between the indicated modules over semirings, membership in its kernel is equivalent to evaluation being zero. Use its linear same-ring specialization."
+        },
+        {
+          "module": "Mathlib.LinearAlgebra.Span.Defs",
+          "declaration": "Submodule.subset_span",
+          "revision": "65d730f7150f21fdfa32f3e73a3f549c1f96a0e9",
+          "url": "https://github.com/leanprover-community/mathlib4/blob/65d730f7150f21fdfa32f3e73a3f549c1f96a0e9/Mathlib/LinearAlgebra/Span/Defs.lean#L74",
+          "use": "Direct. Under [Semiring R], [AddCommMonoid M] and [Module R M], s ⊆ span R s. Put the actual matching vector v_A in W₂ via its prescribed matching."
+        }
+      ],
+      "approach": "Use the corrected portal endpoint (file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/docs/research/corrected-endpoints-v2.md#obstructionatunitspecialization). Apply the registered general complex theorem to u=1 and one_ne_zero, and reuse the algebra regrouping and specialization projections in file:///home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-98943ae0-89f8-4e77-867e-e1f46a4f4249/Connection.lean. This conditional connection covers both source readings, their shared specialized span, and the factored image. Use it with the registered theorem and finish the coefficient clauses on the full complex creation polynomial space. By the transparent creation definition and map_X, xAt,yAt,zAt are the corresponding full-index variables. Expand the factored image to get [y²]=1 and [xy]=−1 by coeff_monomial. Both coefficients of vAAt are zero, and on yAt*(xAt+yAt+zAt) they equal 1. Apply span_le to the kernel of their difference for the universal equality on WAt. Contradict the equality using the two image coefficients, or apply the general noninvariance to the generator after the same span identifications. Keep the previously planned direct source and image edges for this reconstruction; the specialized theorem already carries their conclusions, so only report those edges as used in verify if their declarations occur in the final proof. Record that the factored identity is the final illustration from v2 §5 and that both source readings coincide at t=1. Use the registered prerequisite modules FockCounterexample.ObstructionAtEveryNonzeroComplexSpecialization, FockCounterexample.ActualPrescribedMatchingVectors, FockCounterexample.ContractionsAndBraidImage when dispatch makes them available."
+    }
+  ],
+  "repairs": []
+}

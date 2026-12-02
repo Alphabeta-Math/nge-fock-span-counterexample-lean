@@ -20,6 +20,7 @@ graph TD
   ActualPrescribedMatchingVectors["ActualPrescribedMatchingVectors"]
   FourEndpointCrossinglessMatchings --> ActualPrescribedMatchingVectors
   FourEndpointMarkedCrossConfigurations --> ActualPrescribedMatchingVectors
+  CreationPolynomialFockRealization --> ActualPrescribedMatchingVectors
   SpecifiedDegreeTwoBraidOperator["SpecifiedDegreeTwoBraidOperator"]
   CreationPolynomialFockRealization --> SpecifiedDegreeTwoBraidOperator
   TwoBoxCreationSchurIdentity --> SpecifiedDegreeTwoBraidOperator
@@ -37,6 +38,7 @@ graph TD
   ActualPrescribedMatchingVectors --> CoefficientCertificateOfNoninvariance
   ContractionsAndBraidImage --> CoefficientCertificateOfNoninvariance
   CreationPolynomialIndependence --> CoefficientCertificateOfNoninvariance
+  TwoBoxCreationSchurIdentity --> CoefficientCertificateOfNoninvariance
   FullObstructionToTheConjecturedInheritedAction["FullObstructionToTheConjecturedInheritedAction"]
   InheritedActionNecessaryCondition --> FullObstructionToTheConjecturedInheritedAction
   ActualPrescribedMatchingVectors --> FullObstructionToTheConjecturedInheritedAction
@@ -49,4 +51,17 @@ graph TD
   ObstructionAtEveryNonzeroComplexSpecialization --> ObstructionAtUnitSpecialization
   ActualPrescribedMatchingVectors --> ObstructionAtUnitSpecialization
   ContractionsAndBraidImage --> ObstructionAtUnitSpecialization
+  CanonicalAllSizeSurplusAndDepthIdentities["CanonicalAllSizeSurplusAndDepthIdentities"]
+  YoungParabolicGaussianSampling["YoungParabolicGaussianSampling"]
+  EligibleLinearGroupDotLabel --> YoungParabolicGaussianSampling
+  CanonicalPaidPostorderConfigurationSampling["CanonicalPaidPostorderConfigurationSampling"]
+  CanonicalAllSizeSurplusAndDepthIdentities --> CanonicalPaidPostorderConfigurationSampling
+  YoungParabolicGaussianSampling --> CanonicalPaidPostorderConfigurationSampling
+  CanonicalAllSizeFockShiftIdentities["CanonicalAllSizeFockShiftIdentities"]
+  OriginalAllSizeInheritedTemperleyLiebConjectureRefutation["OriginalAllSizeInheritedTemperleyLiebConjectureRefutation"]
+  CanonicalAllSizeSurplusAndDepthIdentities --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
+  YoungParabolicGaussianSampling --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
+  CanonicalPaidPostorderConfigurationSampling --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
+  CanonicalAllSizeFockShiftIdentities --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
+  FourEndpointCrossinglessMatchings --> OriginalAllSizeInheritedTemperleyLiebConjectureRefutation
 ```

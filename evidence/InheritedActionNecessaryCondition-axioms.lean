@@ -1,0 +1,2 @@
+import FockCounterexample.InheritedActionNecessaryCondition
+#print axioms InheritedActionNecessaryCondition

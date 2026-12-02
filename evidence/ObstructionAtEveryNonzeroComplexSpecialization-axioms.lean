@@ -1,0 +1,2 @@
+import FockCounterexample.ObstructionAtEveryNonzeroComplexSpecialization
+#print axioms ObstructionAtEveryNonzeroComplexSpecialization

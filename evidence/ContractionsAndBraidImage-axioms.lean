@@ -1,0 +1,2 @@
+import FockCounterexample.ContractionsAndBraidImage
+#print axioms ContractionsAndBraidImage

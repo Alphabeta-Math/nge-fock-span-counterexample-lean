@@ -1,0 +1,70 @@
+import MackeyDiagrams.AlgebraDot
+import Mathlib.RingTheory.PowerSeries.Inverse
+import Mathlib.RingTheory.TensorProduct.MvPolynomial
+import Mathlib.LinearAlgebra.TensorProduct.Tower
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.Algebra.Polynomial.Coeff
+import Mathlib.Combinatorics.SimpleGraph.Matching
+import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import Mathlib.Data.Fintype.Perm
+
+#check PowerSeries.coeff_invOfUnit
+#check PowerSeries.mul_invOfUnit
+#check PowerSeries.coeff_mul
+#check MvPolynomial.algebraTensorAlgEquiv_tmul
+#check LinearMap.baseChange_tmul
+#check Module.Basis.constr_basis
+#check MvPolynomial.induction_on'
+#check MvPolynomial.isWeightedHomogeneous_X
+#check MvPolynomial.IsWeightedHomogeneous.mul
+#check MvPolynomial.aeval_X_left_apply
+#check MvPolynomial.aeval_X
+#check MvPolynomial.rename_injective
+#check MvPolynomial.coeff_map
+#check Submodule.span_union
+#check Submodule.span_induction
+#check Submodule.mem_map_of_mem
+#check Submodule.map_le_iff_le_comap
+#check LinearMap.mem_ker
+#check SimpleGraph.Subgraph.isPerfectMatching_iff
+#check SimpleGraph.Subgraph.mem_edgeSet
+#check SimpleGraph.toSubgraph
+#check SimpleGraph.edgeSet_fromEdgeSet
+#check Sym2.mk_eq_mk_iff
+#check LaurentPolynomial.T_add
+#check LaurentPolynomial.eval₂_T
+#check Polynomial.toLaurent_injective
+#check RatFunc.X_ne_zero
+#check Fintype.card_perm
+#check MackeyDiagrams.Diagram.eval_linearUpDot_single
+#check MackeyDiagrams.Diagram.eval_linearDownDot_single
+#check MackeyDiagrams.Biset.Hom.ofFunction_single
+#check MackeyDiagrams.Generator.mixedEquiv
+#check MackeyDiagrams.Generator.ordinaryCup
+#check MackeyDiagrams.Generator.multiplicationCap
+#print axioms MackeyDiagrams.Diagram.eval_linearUpDot_single
+#print axioms MackeyDiagrams.Diagram.eval_linearDownDot_single
+#print axioms MackeyDiagrams.Generator.mixedEquiv
+#print axioms MackeyDiagrams.Generator.ordinaryCup
+#print axioms MackeyDiagrams.Generator.multiplicationCap
+#check Polynomial.coeff_C_mul_X_pow
+#check Polynomial.lcoeff
+#check PowerSeries.constantCoeff_mk
+#check MvPolynomial.algebraTensorAlgEquiv_symm_map
+#check MvPolynomial.smul_eq_C_mul
+#check MvPolynomial.induction_on
+#check LaurentPolynomial.T_zero
+#check LaurentPolynomial.eval₂_toLaurent
+#check LaurentPolynomial.eval₂_T_n
+#check LaurentPolynomial.eval₂_T_neg_n
+#check RatFunc.algebraMap_injective
+#check IsLocalization.lift_injective_iff
+#check Equiv.swap_mul_self
+#check Subgroup.topEquiv
+#check MonoidAlgebra.basis
+#check MonoidAlgebra.coeffLinearEquiv
+#check MackeyDiagrams.AlgebraUpDot.eval_apply
+#check MackeyDiagrams.Biset.actLinear_single
+#check LinearIndependent.update

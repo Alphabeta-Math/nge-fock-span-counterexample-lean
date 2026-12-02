@@ -1,0 +1,2 @@
+import FockCounterexample.TwoStrandGroupAlgebraProjectors
+#print axioms TwoStrandGroupAlgebraProjectors

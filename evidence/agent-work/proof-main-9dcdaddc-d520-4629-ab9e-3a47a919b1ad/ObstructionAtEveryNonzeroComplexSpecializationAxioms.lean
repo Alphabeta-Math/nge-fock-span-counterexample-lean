@@ -1,0 +1,2 @@
+import ObstructionAtEveryNonzeroComplexSpecialization
+#print axioms ObstructionAtEveryNonzeroComplexSpecialization

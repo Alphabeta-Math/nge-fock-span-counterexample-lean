@@ -1,0 +1,2 @@
+import FockCounterexample.ObstructionAtUnitSpecialization
+#print axioms ObstructionAtUnitSpecialization

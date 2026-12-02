@@ -1,0 +1,15 @@
+MackeyDiagrams.Dot.intertwines.{u_1} {U : Type u_1} [Group U] {H G : Subgroup U}
+  {a b : MackeyDiagrams.ConjEmbedding H G} (self : MackeyDiagrams.Dot a b) (h : ↥H) :
+  a.toHom h * self.element = self.element * b.toHom h
+MackeyDiagrams.Diagram.eval_linearUpDot_single.{u, v} {U : Type u} [Group U] {K H : Subgroup U} {R : Type v}
+  [CommSemiring R] {a b : MackeyDiagrams.ConjEmbedding H K} (c : MackeyDiagrams.Dot a b →₀ R) (x : ↥K) :
+  (MackeyDiagrams.Diagram.linearUpDot c).eval.toLinearMap (Finsupp.single x 1) =
+    (List.map (fun d => c d • Finsupp.single (x * d.element) 1) c.support.toList).sum
+MackeyDiagrams.Diagram.eval_linearDownDot_single.{u, v} {U : Type u} [Group U] {K H : Subgroup U} {R : Type v}
+  [CommSemiring R] {a b : MackeyDiagrams.ConjEmbedding H K} (c : MackeyDiagrams.Dot a b →₀ R) (x : ↥K) :
+  (MackeyDiagrams.Diagram.linearDownDot c).eval.toLinearMap (Finsupp.single x 1) =
+    (List.map (fun d => c d • Finsupp.single (d.element⁻¹ * x) 1) c.support.toList).sum
+'MackeyDiagrams.Dot.intertwines' depends on axioms: [propext]
+'MackeyDiagrams.Diagram.eval_linearUpDot_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Diagram.eval_linearDownDot_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EligibleLinearGroupDotLabel' depends on axioms: [propext, Classical.choice, Quot.sound]

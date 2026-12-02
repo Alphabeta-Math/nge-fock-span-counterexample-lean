@@ -1,0 +1,34 @@
+{
+  "source_sha256": "4c0e2aff0d2f862799e5c2ad91a8546029eb2903fc078b64af5b0de0eec8b02d",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FockCounterexample/CreationPolynomialIndependence.olean",
+      "FockCounterexample/CreationPolynomialIndependence.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/CreationPolynomialIndependence-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'CreationPolynomialIndependence' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "56506208034478d577762072549fc154c0f9715c9253e2395ee6d00b2b331712",
+  "olean_sha256": "06eeb6c6a88fc5be5b4619c502a83fc6795db9d221f96810f17af3e056cc5ae3"
+}

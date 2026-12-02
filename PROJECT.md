@@ -2,7 +2,7 @@
 
 ## CreationPolynomialFockRealization: Free creation-polynomial realization of the source Fock space
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -152,13 +152,13 @@ Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: LaurentMonomial, WeightedFockDegree (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: LaurentMonomial, WeightedFockDegree, CreationMonomialBasis, CreationSchurBasisUpdate (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/CreationPolynomialFockRealization.json), [proof](FockCounterexample/CreationPolynomialFockRealization.lean), [compilation evidence](evidence/CreationPolynomialFockRealization-compile.json).
 
 ## EligibleLinearGroupDotLabel: Eligible linear group-dot labels
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -296,7 +296,7 @@ Files: [reviewed translation](translations/EligibleLinearGroupDotLabel.json), [p
 
 ## OrdinaryAdjunctionCupAndCap: Ordinary induction–restriction cup and multiplication cap
 
-Prerequisite; pending.
+Prerequisite; compiled and axiom-checked.
 
 ### Article
 
@@ -391,13 +391,13 @@ Immediate internal dependencies: none.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: OwnerOrdinaryCup, OwnerMultiplicationCap (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: OwnerOrdinaryCup, OwnerMultiplicationCap, OwnerMixedEquiv, OwnerHomOfFunctionSingle, OwnerActLinearSingle (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/OrdinaryAdjunctionCupAndCap.json), [proof](FockCounterexample/OrdinaryAdjunctionCupAndCap.lean), [compilation evidence](evidence/OrdinaryAdjunctionCupAndCap-compile.json).
 
 ## InheritedActionNecessaryCondition: Necessary preservation condition for Conjecture 3.6.4
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -421,21 +421,84 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The Alphabeta Research Portal item InheritedActionNecessaryCondition is selected by the owner’s 2 December 2026 authoritative v2 amendment in input.request, recorded in project source-correction receipt InheritedActionNecessaryCondition-8cfb355da669. The context supplies no separate request ID. The corrected item instantiates the ordinary compatible-restriction implication at each actual four-point matching span. The literal p. 90 rule theta(t) phi(t²) t⁻ˡ gives c = 1 and the worked simplified exponents give c = t. The two spans use the evaluated generators whose source identification belongs to ActualPrescribedMatchingVectors. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#inheritedactionnecessarycondition
+
+The supplied defect report confirms the p. 90 grading discrepancy and documents the introductory typing implication as formalization guidance. The reviewed manuscript PDF, original thesis, portal item and defect report were accessible. The public manuscript PDF matched the owner’s v2 SHA256. English v2 §1 and Nge §3.1 p. 80 and Conjecture 3.6.4 p. 91 fix the inherited-action interpretation. The same unprimed §3.5 middle operator acts on both spans. Its four-partition sum uses the Durfee statistic, transposes the annihilation partition and uses the positive adjacent commutators in the registered free creation-polynomial model. Lean elaborated the endpoint through the shared slot against the earlier compiled CreationPolynomialFockRealization. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=1 https://arxiv.org/pdf/2302.09354v2#page=98 https://arxiv.org/pdf/2302.09354v2#page=102 https://arxiv.org/pdf/2302.09354v2#page=108 https://arxiv.org/pdf/2302.09354v2#page=109 [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem InheritedActionNecessaryCondition : let R := _root_.LaurentPolynomial _root_.Complex
+let I := _root_.Fin 3 × _root_.PNat
+let Fock := _root_.MvPolynomial I R
+let End := Fock →ₗ[R] Fock
+let tPower := _root_.CreationPolynomialFockRealization.1
+let create : I → Fock := _root_.CreationPolynomialFockRealization.2.2.1 3
+let middle : _root_.Fin 3 := 1
+let complete (j : _root_.Fin 3) (m : _root_.Nat) : Fock :=
+  if h : 0 < m then create (j, ⟨m, h⟩) else 1
+let shift (j : _root_.Fin 3) (k : _root_.Nat) : R :=
+  if j = middle then
+    _root_.Finset.sum (_root_.Finset.range (k + 1)) (fun b => tPower (2 * (b : _root_.Int) - (k : _root_.Int)))
+  else if k ≤ 1 then 1 else 0
+let substitute (a : I) : _root_.Polynomial Fock :=
+  _root_.Finset.sum (_root_.Finset.range (a.2.val + 1)) (fun k =>
+    _root_.Polynomial.C (shift a.1 k • complete a.1 (a.2.val - k)) * _root_.Polynomial.X ^ k)
+let q (k : _root_.Nat) : End :=
+  _root_.LinearMap.comp
+    (_root_.LinearMap.restrictScalars R (_root_.Polynomial.lcoeff Fock k))
+    (_root_.AlgHom.toLinearMap (_root_.MvPolynomial.aeval substitute))
+let qAlt : End := _root_.LinearMap.comp (q 1) (q 1) - q 2
+let y := create (middle, 1)
+let H := create (middle, 2)
+let rows : _root_.Fin 4 → _root_.List _root_.Nat := ![[], [1], [2], [1, 1]]
+let d (s : _root_.Fin 4) : _root_.Int :=
+  let parts := rows s
+  let r := _root_.List.length
+    (_root_.List.filter (fun row => _root_.Decidable.decide (row.2 < row.1))
+      (_root_.List.zipIdx parts))
+  let horizontal := _root_.List.sum (_root_.List.map (fun n => n - r) (_root_.List.take r parts))
+  let vertical := _root_.List.sum (_root_.List.drop r parts)
+  (horizontal : _root_.Int) - (vertical : _root_.Int) + (r : _root_.Int)
+let transpose : _root_.Equiv.Perm (_root_.Fin 4) := _root_.Equiv.swap 2 3
+let pSchur : _root_.Fin 4 → Fock := ![1, y, H, y ^ 2 - H]
+let qSchur : _root_.Fin 4 → End := ![_root_.LinearMap.id, q 1, q 2, qAlt]
+let sigma : End :=
+  _root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 4)) (fun s =>
+    (((-1 : R) ^ (_root_.Int.natAbs (d s))) * tPower (-d s)) •
+      _root_.LinearMap.comp (_root_.LinearMap.mulLeft R (pSchur s)) (qSchur (transpose s)))
+let x := create (0, 1)
+let z := create (2, 1)
+let E := y ^ 2 - H
+let vA := x * z
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let vB (c : R) : Fock :=
+  x * y + y * z + T (-1) • H + c • E
+let W (c : R) : _root_.Submodule R Fock :=
+  _root_.Submodule.span R ({vA} : _root_.Set Fock) ⊔
+    _root_.Submodule.span R ({vB c} : _root_.Set Fock)
+let literalSpan := W 1
+let workedSpan := W (T 1)
+let necessary {M : Type} [_root_.AddCommGroup M] [_root_.Module R M]
+    (U : _root_.Submodule R M) (op : _root_.Module.End R M) : Prop :=
+  (∃ lift : _root_.Module.End R U,
+    _root_.LinearMap.comp (_root_.Submodule.subtype U) lift =
+      _root_.LinearMap.comp op (_root_.Submodule.subtype U)) →
+    _root_.Submodule.map op U ≤ U
+(∀ (M : Type) [_root_.AddCommGroup M] [_root_.Module R M]
+    (U : _root_.Submodule R M) (op : _root_.Module.End R M), necessary U op) ∧
+  necessary literalSpan sigma ∧ necessary workedSpan sigma
 ```
 
 Immediate internal dependencies: CreationPolynomialFockRealization.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: SubmoduleImageMembership (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/InheritedActionNecessaryCondition.lean), [compilation evidence](evidence/InheritedActionNecessaryCondition-compile.json).
+Files: [reviewed translation](translations/InheritedActionNecessaryCondition.json), [proof](FockCounterexample/InheritedActionNecessaryCondition.lean), [compilation evidence](evidence/InheritedActionNecessaryCondition-compile.json).
 
 ## TwoBoxCreationSchurIdentity: The two-box creation Schur identity
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -475,13 +538,13 @@ Immediate internal dependencies: CreationPolynomialFockRealization.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: QuadraticProductCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: QuadraticProductCoefficient, PowerSeriesUnitInverseProduct, PowerSeriesProductCoefficient, PowerSeriesUnitInverseConstantCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/TwoBoxCreationSchurIdentity.json), [proof](FockCounterexample/TwoBoxCreationSchurIdentity.lean), [compilation evidence](evidence/TwoBoxCreationSchurIdentity-compile.json).
 
 ## TwoStrandGroupAlgebraProjectors: Symmetric and alternating two-strand projectors
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -547,13 +610,13 @@ Immediate internal dependencies: EligibleLinearGroupDotLabel.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: TwoStrandSwapSquare, TwoStrandPermutationCount, GroupAlgebraBasis, GroupAlgebraBasisProduct, OwnerGroupAlgebraUpDot (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: TwoStrandSwapSquare, TwoStrandPermutationCount, GroupAlgebraBasis, GroupAlgebraBasisProduct, OwnerGroupAlgebraUpDot, OwnerEligibleDot (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/TwoStrandGroupAlgebraProjectors.json), [proof](FockCounterexample/TwoStrandGroupAlgebraProjectors.lean), [compilation evidence](evidence/TwoStrandGroupAlgebraProjectors-compile.json).
 
 ## FourEndpointCrossinglessMatchings: Exhaustion of crossingless perfect matchings on four points
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -592,7 +655,7 @@ Files: [reviewed translation](translations/FourEndpointCrossinglessMatchings.jso
 
 ## FourEndpointMarkedCrossConfigurations: Four-endpoint marked-cross configurations and their spreading factors
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -612,21 +675,111 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The owner’s “AUTHORITATIVE V2 SOURCE CORRECTION (2 Dec 2026)” in input.request selects the corrected Alphabeta FourEndpointMarkedCrossConfigurations item and requires both grading readings. The correction is recorded in source-correction-FourEndpointMarkedCrossConfigurations-f7aace2146a0.json. The designated literature-error report records nge-p90-tableau-grading-discrepancy. In Nge §3.6.2, item 7(d), printed p. 90, the displayed substitution applies to φ, while the final alternating example simplifies as if θ were evaluated at t² as well. The independently reviewed English v2 manuscript, §3, Lemma 1, uses both readings. The Gaussian factorial typo is independent of these singleton counts. The cited materials were checked in the local checkout.
+
+Zero-based indices encode boundary points and gap lines in their displayed order. The arcs are ordered by length and then from left to right. In these two diagrams, depth counts earlier arcs intersecting the same line. Sorted line pairs identify the fibers of the full creation monomials, with exponent zero on all unused generators. Each fiber is a singleton, so summing once per configuration gives the prescribed sum once per word. The same rule computes both gradings with Gaussian exponent 2 and major-index exponent 1 or 2. The two Schur channels use the complete and inverse series in the registered free creation-polynomial Fock model. The exact Lean type elaborated through the shared compilation slot with the existing compiled Fock realization.
+
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#fourendpointmarkedcrossconfigurations
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=3
+https://arxiv.org/pdf/2302.09354v2#page=108 [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem FourEndpointMarkedCrossConfigurations : let R := _root_.LaurentPolynomial _root_.Complex
+let Fock := _root_.MvPolynomial (_root_.Fin 3 × _root_.PNat) R
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let create := _root_.CreationPolynomialFockRealization.2.2.1 3
+let p := fun i : _root_.Fin 3 => create (i, 1)
+let h := fun i : _root_.Fin 3 => create (i, 2)
+let complete := fun i : _root_.Fin 3 =>
+  (_root_.PowerSeries.mk (fun n => if hn : 0 < n then create (i, ⟨n, hn⟩) else 1) :
+    _root_.PowerSeries Fock)
+let e := fun i : _root_.Fin 3 =>
+  _root_.PowerSeries.coeff 2 (_root_.PowerSeries.invOfUnit (complete i) 1)
+let A : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(0, 1), (2, 3)]
+let B : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(1, 2), (0, 3)]
+let edges := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  ({_root_.Sym2.mk (arcs 0).1 (arcs 0).2, _root_.Sym2.mk (arcs 1).1 (arcs 1).2} :
+    _root_.Set (_root_.Sym2 (_root_.Fin 4)))
+let lines := fun arc : _root_.Fin 4 × _root_.Fin 4 =>
+  _root_.Finset.filter (fun i : _root_.Fin 3 => arc.1.val ≤ i.val ∧ i.val < arc.2.val)
+    _root_.Finset.univ
+let depth := fun (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4)
+    (r : _root_.Fin 2) (i : _root_.Fin 3) =>
+  _root_.Finset.card
+    (_root_.Finset.filter (fun s : _root_.Fin 2 => s < r ∧ i ∈ lines (arcs s))
+      _root_.Finset.univ)
+let choices := fun arcs => _root_.Finset.product (lines (arcs 0)) (lines (arcs 1))
+let word := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  (_root_.Min.min c.1 c.2, _root_.Max.max c.1 c.2)
+let fiber := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  _root_.Finset.filter (fun d => word d = word c) (choices arcs)
+let gaussianOne := fun (scale : _root_.Int) (n : _root_.Nat) =>
+  _root_.Finset.sum (_root_.Finset.range n) (fun j => T (scale * _root_.Int.ofNat j))
+let phi := fun (scale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  let first := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r = 0 ∧ lines (arcs r) = {c.1}) _root_.Finset.univ
+  let remaining := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r ≠ 0 ∧ c.2 ∈ lines (arcs r)) _root_.Finset.univ
+  gaussianOne scale (_root_.Finset.card first) * gaussianOne scale (_root_.Finset.card remaining)
+let tableaux := _root_.Finset.filter
+  (fun f : _root_.Fin 2 × _root_.Fin 2 => f.1 < f.2) _root_.Finset.univ
+let theta := fun (scale : _root_.Int) (column : _root_.Bool) =>
+  _root_.Finset.sum tableaux
+    (fun f => T (scale * (if column = true ∧ f.1 < f.2 then 1 else 0)))
+let mixedTheta := fun (scale : _root_.Int) =>
+  (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 1))
+    (fun _ => T (scale * 0))) ^ 2
+let weight := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  phi 2 arcs c * T (- _root_.Int.ofNat (depth arcs 0 c.1 + depth arcs 1 c.2))
+let spreading := fun (thetaScale : _root_.Int) column arcs c =>
+  theta thetaScale column * weight arcs c
+let completeWord := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  p (word c).1 * p (word c).2
+let contribution := fun (thetaScale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  if c.1 = c.2 then
+    spreading thetaScale false arcs c • h c.1 + spreading thetaScale true arcs c • e c.1
+  else (mixedTheta thetaScale * weight arcs c) • completeWord c
+let mixed := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) (v : Fock) =>
+  fiber arcs c = {c} ∧
+  depth arcs 0 c.1 = 0 ∧ depth arcs 1 c.2 = 0 ∧
+  phi 1 arcs c = 1 ∧ phi 2 arcs c = 1 ∧ weight arcs c = 1 ∧
+  completeWord c = v ∧ contribution 1 arcs c = v ∧ contribution 2 arcs c = v
+let prescribed := fun (thetaScale : _root_.Int) arcs =>
+  _root_.Finset.sum (choices arcs) (contribution thetaScale arcs)
+let vB := fun c : R => p 0 * p 1 + p 1 * p 2 + T (-1) • h 1 + c • e 1
+(∀ M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph (_root_.Fin 4)),
+  (_root_.SimpleGraph.Subgraph.IsPerfectMatching M ∧
+    (∀ a b c d : _root_.Fin 4, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧ _root_.SimpleGraph.Subgraph.Adj M b d))) ↔
+  (_root_.SimpleGraph.Subgraph.edgeSet M = edges A ∨ _root_.SimpleGraph.Subgraph.edgeSet M = edges B)) ∧
+(lines (A 0) = {0} ∧ lines (A 1) = {2} ∧ choices A = {(0, 2)} ∧
+  mixed A (0, 2) (p 0 * p 2)) ∧
+(lines (B 0) = {1} ∧ lines (B 1) = {0, 1, 2} ∧ choices B = {(1, 0), (1, 1), (1, 2)} ∧
+  mixed B (1, 0) (p 0 * p 1) ∧ mixed B (1, 2) (p 1 * p 2)) ∧
+(fiber B (1, 1) = {(1, 1)} ∧ depth B 0 1 = 0 ∧ depth B 1 1 = 1 ∧
+  depth B 0 1 + depth B 1 1 = 1 ∧ completeWord (1, 1) = p 1 ^ 2 ∧
+  e 1 = p 1 ^ 2 - h 1 ∧ phi 1 B (1, 1) = 1 ∧ phi 2 B (1, 1) = 1 ∧
+  theta 1 false = 1 ∧ theta 1 true = T 1 ∧
+  spreading 1 false B (1, 1) = T (-1) ∧ spreading 1 true B (1, 1) = 1 ∧
+  spreading 2 false B (1, 1) = T (-1) ∧ spreading 2 true B (1, 1) = T 1 ∧
+  contribution 1 B (1, 1) = T (-1) • h 1 + e 1 ∧
+  contribution 2 B (1, 1) = T (-1) • h 1 + T 1 • e 1) ∧
+(prescribed 1 A = p 0 * p 2 ∧ prescribed 1 B = vB 1 ∧
+  prescribed 2 A = p 0 * p 2 ∧ prescribed 2 B = vB (T 1))
 ```
 
 Immediate internal dependencies: FourEndpointCrossinglessMatchings, TwoBoxCreationSchurIdentity.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: LaurentMonomialProduct (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/FourEndpointMarkedCrossConfigurations.lean), [compilation evidence](evidence/FourEndpointMarkedCrossConfigurations-compile.json).
+Files: [reviewed translation](translations/FourEndpointMarkedCrossConfigurations.json), [proof](FockCounterexample/FourEndpointMarkedCrossConfigurations.lean), [compilation evidence](evidence/FourEndpointMarkedCrossConfigurations-compile.json).
 
 ## ActualPrescribedMatchingVectors: The actual prescribed matching vectors
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -646,21 +799,113 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The owner’s AUTHORITATIVE V2 SOURCE CORRECTION (2 Dec 2026) in input.request explicitly selects the corrected Alphabeta Research Portal item ActualPrescribedMatchingVectors. The project records the amendment under source-correction receipt ActualPrescribedMatchingVectors-7d4375a36f24. The supplied request has no separate request ID. The designated literature-error report documents the exact discrepancy in Nge §3.6.2, item 7(d), printed p. 90. The displayed θ(t)φ(t²)t⁻ˡ gives c = 1, and the worked example’s simplified exponents give c = t. The report identifies the older manuscript’s worked-only interpretation. The current English v2 §3, Lemma 1 and equation (4) give both vector identities and the complete matching span for each grading. The published PDF matches the owner’s v2 SHA256. The portal correction, named defect report and original printed passage were accessible.
+
+The source sum uses the registered FourEndpointMarkedCrossConfigurations prescription with Gaussian exponent 2 and tableau exponent 1 or 2. The spanning family ranges over all crossingless perfect matching subgraphs via arcs ordered by endpoint difference and then left to right. The vectors live in the registered free creation-polynomial ring over the complex Laurent ring, with the vacuum suppressed and the weighted degree-two condition expressed by submodule inclusion. The explicit alternating vector is E = y² − H. The type elaborated through the shared compilation slot with the earlier compiled CreationPolynomialFockRealization. The ordered-arc coverage and both evaluations were checked against the exact registered matching and configuration signatures because their compiled modules were unavailable.
+
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#actualprescribedmatchingvectors
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=2
+https://arxiv.org/pdf/2302.09354v2#page=108 [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem ActualPrescribedMatchingVectors : let R := _root_.LaurentPolynomial _root_.Complex
+let Fock := _root_.MvPolynomial (_root_.Fin 3 × _root_.PNat) R
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let create := _root_.CreationPolynomialFockRealization.2.2.1 3
+let p := fun i : _root_.Fin 3 => create (i, 1)
+let h := fun i : _root_.Fin 3 => create (i, 2)
+let complete := fun i : _root_.Fin 3 =>
+  (_root_.PowerSeries.mk (fun n => if hn : 0 < n then create (i, ⟨n, hn⟩) else 1) :
+    _root_.PowerSeries Fock)
+let e := fun i : _root_.Fin 3 =>
+  _root_.PowerSeries.coeff 2 (_root_.PowerSeries.invOfUnit (complete i) 1)
+let A : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(0, 1), (2, 3)]
+let B : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(1, 2), (0, 3)]
+let edges := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  ({_root_.Sym2.mk (arcs 0).1 (arcs 0).2, _root_.Sym2.mk (arcs 1).1 (arcs 1).2} :
+    _root_.Set (_root_.Sym2 (_root_.Fin 4)))
+let lines := fun arc : _root_.Fin 4 × _root_.Fin 4 =>
+  _root_.Finset.filter (fun i : _root_.Fin 3 => arc.1.val ≤ i.val ∧ i.val < arc.2.val)
+    _root_.Finset.univ
+let depth := fun (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4)
+    (r : _root_.Fin 2) (i : _root_.Fin 3) =>
+  _root_.Finset.card
+    (_root_.Finset.filter (fun s : _root_.Fin 2 => s < r ∧ i ∈ lines (arcs s))
+      _root_.Finset.univ)
+let choices := fun arcs => _root_.Finset.product (lines (arcs 0)) (lines (arcs 1))
+let word := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  (_root_.Min.min c.1 c.2, _root_.Max.max c.1 c.2)
+let gaussianOne := fun (scale : _root_.Int) (n : _root_.Nat) =>
+  _root_.Finset.sum (_root_.Finset.range n) (fun j => T (scale * _root_.Int.ofNat j))
+let phi := fun (scale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  let first := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r = 0 ∧ lines (arcs r) = {c.1}) _root_.Finset.univ
+  let remaining := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r ≠ 0 ∧ c.2 ∈ lines (arcs r)) _root_.Finset.univ
+  gaussianOne scale (_root_.Finset.card first) * gaussianOne scale (_root_.Finset.card remaining)
+let tableaux := _root_.Finset.filter
+  (fun f : _root_.Fin 2 × _root_.Fin 2 => f.1 < f.2) _root_.Finset.univ
+let theta := fun (scale : _root_.Int) (column : _root_.Bool) =>
+  _root_.Finset.sum tableaux
+    (fun f => T (scale * (if column = true ∧ f.1 < f.2 then 1 else 0)))
+let mixedTheta := fun (scale : _root_.Int) =>
+  (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 1))
+    (fun _ => T (scale * 0))) ^ 2
+let weight := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  phi 2 arcs c * T (- _root_.Int.ofNat (depth arcs 0 c.1 + depth arcs 1 c.2))
+let spreading := fun (thetaScale : _root_.Int) column arcs c =>
+  theta thetaScale column * weight arcs c
+let completeWord := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  p (word c).1 * p (word c).2
+let contribution := fun (thetaScale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  if c.1 = c.2 then
+    spreading thetaScale false arcs c • h c.1 + spreading thetaScale true arcs c • e c.1
+  else (mixedTheta thetaScale * weight arcs c) • completeWord c
+let prescribed := fun (thetaScale : _root_.Int) arcs =>
+  _root_.Finset.sum (choices arcs) (contribution thetaScale arcs)
+let arcLength := fun arc : _root_.Fin 4 × _root_.Fin 4 => arc.2.val - arc.1.val
+let ordered := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  (arcs 0).1 < (arcs 0).2 ∧ (arcs 1).1 < (arcs 1).2 ∧
+  (arcLength (arcs 0) < arcLength (arcs 1) ∨
+    (arcLength (arcs 0) = arcLength (arcs 1) ∧ (arcs 0).1 < (arcs 1).1))
+let Matching := { M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph (_root_.Fin 4)) //
+  _root_.SimpleGraph.Subgraph.IsPerfectMatching M ∧
+    (∀ a b c d : _root_.Fin 4, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧ _root_.SimpleGraph.Subgraph.Adj M b d)) }
+let W₂ := fun thetaScale : _root_.Int =>
+  _root_.Submodule.span R
+    {v : Fock | ∃ (M : Matching) (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4),
+      edges arcs = _root_.SimpleGraph.Subgraph.edgeSet M.val ∧ ordered arcs ∧
+        v = prescribed thetaScale arcs}
+let x := p 0
+let y := p 1
+let z := p 2
+let H := h 1
+let E := y ^ 2 - H
+let vA := x * z
+let vB := fun c : R => x * y + y * z + T (-1) • H + c • E
+let degreeTwo := _root_.CreationPolynomialFockRealization.2.2.2.2.2.1 3 2
+let realizes := fun (thetaScale : _root_.Int) (c : R) =>
+  prescribed thetaScale A = vA ∧ prescribed thetaScale B = vB c ∧
+  W₂ thetaScale =
+    _root_.Submodule.span R ({vA} : _root_.Set Fock) ⊔
+      _root_.Submodule.span R ({vB c} : _root_.Set Fock) ∧
+  W₂ thetaScale ≤ degreeTwo
+realizes 1 1 ∧ realizes 2 (T 1)
 ```
 
-Immediate internal dependencies: FourEndpointCrossinglessMatchings, FourEndpointMarkedCrossConfigurations.
+Immediate internal dependencies: FourEndpointCrossinglessMatchings, FourEndpointMarkedCrossConfigurations, CreationPolynomialFockRealization.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: Sym2OrderedArcEquality, SimpleGraphSpanningSubgraph, SimpleGraphCanonicalEdgeSet (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/ActualPrescribedMatchingVectors.lean), [compilation evidence](evidence/ActualPrescribedMatchingVectors-compile.json).
+Files: [reviewed translation](translations/ActualPrescribedMatchingVectors.json), [proof](FockCounterexample/ActualPrescribedMatchingVectors.lean), [compilation evidence](evidence/ActualPrescribedMatchingVectors-compile.json).
 
 ## SpecifiedDegreeTwoBraidOperator: The specified degree-two braid operator
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -744,7 +989,7 @@ Files: [reviewed translation](translations/SpecifiedDegreeTwoBraidOperator.json)
 
 ## TwoAnnihilationContractionAndAlternatingSplit: Double annihilation and the alternating annihilator
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -799,13 +1044,13 @@ Immediate internal dependencies: SpecifiedDegreeTwoBraidOperator, OrdinaryAdjunc
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: PolynomialCreationSubstitution, QuadraticProductCoefficient, PowerSeriesUnitInverseProduct, PowerSeriesProductCoefficient, PowerSeriesUnitInverseConstantCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/TwoAnnihilationContractionAndAlternatingSplit.json), [proof](FockCounterexample/TwoAnnihilationContractionAndAlternatingSplit.lean), [compilation evidence](evidence/TwoAnnihilationContractionAndAlternatingSplit-compile.json).
 
 ## ContractionsAndBraidImage: Contractions and braid image
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -925,13 +1170,13 @@ Immediate internal dependencies: SpecifiedDegreeTwoBraidOperator, TwoAnnihilatio
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: PolynomialCreationSubstitution, QuadraticProductCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [saved translation; fresh review pending](translations/ContractionsAndBraidImage.json), [proof](FockCounterexample/ContractionsAndBraidImage.lean), [compilation evidence](evidence/ContractionsAndBraidImage-compile.json).
+Files: [reviewed translation](translations/ContractionsAndBraidImage.json), [proof](FockCounterexample/ContractionsAndBraidImage.lean), [compilation evidence](evidence/ContractionsAndBraidImage-compile.json).
 
 ## CreationPolynomialIndependence: Injective creation-polynomial realization and independence
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -976,13 +1221,13 @@ Immediate internal dependencies: CreationPolynomialFockRealization, TwoBoxCreati
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: PolynomialRenameInjective, CreationMonomialBasis (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: PolynomialRenameInjective, CreationMonomialBasis, CreationSchurBasisUpdate, PowerSeriesUnitInverseProduct, PowerSeriesProductCoefficient, PowerSeriesUnitInverseConstantCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
 Files: [reviewed translation](translations/CreationPolynomialIndependence.json), [proof](FockCounterexample/CreationPolynomialIndependence.lean), [compilation evidence](evidence/CreationPolynomialIndependence-compile.json).
 
 ## CoefficientCertificateOfNoninvariance: Coefficient certificate of noninvariance
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1012,21 +1257,161 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The owner’s AUTHORITATIVE V2 SOURCE CORRECTION (2 Dec 2026) in input.request explicitly selects the corrected Alphabeta Research Portal item CoefficientCertificateOfNoninvariance. The project records this amendment under source-correction receipt CoefficientCertificateOfNoninvariance-c3d2f5f84062. The supplied request has no separate request ID. The designated defect report records the grading discrepancy in Nge §3.6.2, item 7(d), printed p. 90, and the earlier English manuscript’s treatment of the worked grading as the only reading. The display θ(t)φ(t²)t⁻ˡ gives c = 1, and the worked simplified exponents give c = t. The owner-selected v2 endpoint, English §5, p. 4, equation (8), uses t²([H] + [y²]) − t[xy] for both readings and every Laurent c. The portal correction and defect report were accessible, and the public v2 PDF matches the owner’s SHA256.
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#coefficientcertificateofnoninvariance
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4
+https://arxiv.org/pdf/2302.09354v2#page=108
+
+The exponent vectors give zero to every unlisted creation generator. The rational certificate uses the same exponents after mapping Laurent coefficients into RatFunc Complex, sending t to its indeterminate, and taking the rational span of each mapped submodule. The type elaborated through the shared compilation slot against the earlier compiled CreationPolynomialFockRealization. The immediate prerequisite modules were unavailable as compiled artifacts. The connection checks used the registered matching and contraction signatures to check the two source-defined span identifications and the operator definition. [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem CoefficientCertificateOfNoninvariance : let R := _root_.LaurentPolynomial _root_.Complex
+let I := _root_.Fin 3 × _root_.PNat
+let Fock := _root_.MvPolynomial I R
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let create := _root_.CreationPolynomialFockRealization.2.2.1 3
+let p := fun i : _root_.Fin 3 => create (i, 1)
+let h := fun i : _root_.Fin 3 => create (i, 2)
+let complete := fun i : _root_.Fin 3 =>
+  (_root_.PowerSeries.mk (fun n => if hn : 0 < n then create (i, ⟨n, hn⟩) else 1) :
+    _root_.PowerSeries Fock)
+let e := fun i : _root_.Fin 3 =>
+  _root_.PowerSeries.coeff 2 (_root_.PowerSeries.invOfUnit (complete i) 1)
+let edges := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  ({_root_.Sym2.mk (arcs 0).1 (arcs 0).2, _root_.Sym2.mk (arcs 1).1 (arcs 1).2} :
+    _root_.Set (_root_.Sym2 (_root_.Fin 4)))
+let lines := fun arc : _root_.Fin 4 × _root_.Fin 4 =>
+  _root_.Finset.filter (fun i : _root_.Fin 3 => arc.1.val ≤ i.val ∧ i.val < arc.2.val)
+    _root_.Finset.univ
+let depth := fun (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4)
+    (r : _root_.Fin 2) (i : _root_.Fin 3) =>
+  _root_.Finset.card
+    (_root_.Finset.filter (fun s : _root_.Fin 2 => s < r ∧ i ∈ lines (arcs s))
+      _root_.Finset.univ)
+let choices := fun arcs => _root_.Finset.product (lines (arcs 0)) (lines (arcs 1))
+let word := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  (_root_.Min.min c.1 c.2, _root_.Max.max c.1 c.2)
+let gaussianOne := fun (scale : _root_.Int) (n : _root_.Nat) =>
+  _root_.Finset.sum (_root_.Finset.range n) (fun j => T (scale * _root_.Int.ofNat j))
+let phi := fun (scale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  let first := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r = 0 ∧ lines (arcs r) = {c.1}) _root_.Finset.univ
+  let remaining := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r ≠ 0 ∧ c.2 ∈ lines (arcs r)) _root_.Finset.univ
+  gaussianOne scale (_root_.Finset.card first) * gaussianOne scale (_root_.Finset.card remaining)
+let tableaux := _root_.Finset.filter
+  (fun f : _root_.Fin 2 × _root_.Fin 2 => f.1 < f.2) _root_.Finset.univ
+let theta := fun (scale : _root_.Int) (column : _root_.Bool) =>
+  _root_.Finset.sum tableaux
+    (fun f => T (scale * (if column = true ∧ f.1 < f.2 then 1 else 0)))
+let mixedTheta := fun (scale : _root_.Int) =>
+  (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 1))
+    (fun _ => T (scale * 0))) ^ 2
+let weight := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  phi 2 arcs c * T (- _root_.Int.ofNat (depth arcs 0 c.1 + depth arcs 1 c.2))
+let spreading := fun (thetaScale : _root_.Int) column arcs c =>
+  theta thetaScale column * weight arcs c
+let completeWord := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  p (word c).1 * p (word c).2
+let contribution := fun (thetaScale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  if c.1 = c.2 then
+    spreading thetaScale false arcs c • h c.1 + spreading thetaScale true arcs c • e c.1
+  else (mixedTheta thetaScale * weight arcs c) • completeWord c
+let prescribed := fun (thetaScale : _root_.Int) arcs =>
+  _root_.Finset.sum (choices arcs) (contribution thetaScale arcs)
+let arcLength := fun arc : _root_.Fin 4 × _root_.Fin 4 => arc.2.val - arc.1.val
+let ordered := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  (arcs 0).1 < (arcs 0).2 ∧ (arcs 1).1 < (arcs 1).2 ∧
+  (arcLength (arcs 0) < arcLength (arcs 1) ∨
+    (arcLength (arcs 0) = arcLength (arcs 1) ∧ (arcs 0).1 < (arcs 1).1))
+let Matching := { M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph (_root_.Fin 4)) //
+  _root_.SimpleGraph.Subgraph.IsPerfectMatching M ∧
+    (∀ a b c d : _root_.Fin 4, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧ _root_.SimpleGraph.Subgraph.Adj M b d)) }
+let W₂ := fun thetaScale : _root_.Int =>
+  _root_.Submodule.span R
+    {v : Fock | ∃ (M : Matching) (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4),
+      edges arcs = _root_.SimpleGraph.Subgraph.edgeSet M.val ∧ ordered arcs ∧
+        v = prescribed thetaScale arcs}
+let x := p 0
+let y := p 1
+let z := p 2
+let H := h 1
+let E := y ^ 2 - H
+let vA := x * z
+let vB := fun c : R => x * y + y * z + T (-1) • H + c • E
+let End := Fock →ₗ[R] Fock
+let tPower := _root_.CreationPolynomialFockRealization.1
+let middle : _root_.Fin 3 := 1
+let complete (j : _root_.Fin 3) (m : _root_.Nat) : Fock :=
+  if h : 0 < m then create (j, ⟨m, h⟩) else 1
+let shift (j : _root_.Fin 3) (k : _root_.Nat) : R :=
+  if j = middle then
+    _root_.Finset.sum (_root_.Finset.range (k + 1)) (fun b => tPower (2 * (b : _root_.Int) - (k : _root_.Int)))
+  else if k ≤ 1 then 1 else 0
+let substitute (a : I) : _root_.Polynomial Fock :=
+  _root_.Finset.sum (_root_.Finset.range (a.2.val + 1)) (fun k =>
+    _root_.Polynomial.C (shift a.1 k • complete a.1 (a.2.val - k)) * _root_.Polynomial.X ^ k)
+let q (k : _root_.Nat) : End :=
+  ((_root_.Polynomial.lcoeff Fock k).restrictScalars R).comp (_root_.MvPolynomial.aeval substitute).toLinearMap
+let qAlt : End := (q 1).comp (q 1) - q 2
+let rows : _root_.Fin 4 → _root_.List _root_.Nat := ![[], [1], [2], [1, 1]]
+let d (s : _root_.Fin 4) : _root_.Int :=
+  let parts := rows s
+  let r := (parts.zipIdx.filter (fun row => _root_.Decidable.decide (row.2 < row.1))).length
+  let horizontal := ((parts.take r).map (fun n => n - r)).sum
+  let vertical := (parts.drop r).sum
+  (horizontal : _root_.Int) - (vertical : _root_.Int) + (r : _root_.Int)
+let transpose : _root_.Equiv.Perm (_root_.Fin 4) := _root_.Equiv.swap 2 3
+let pSchur : _root_.Fin 4 → Fock := ![1, y, H, y ^ 2 - H]
+let qSchur : _root_.Fin 4 → End := ![_root_.LinearMap.id, q 1, q 2, qAlt]
+let sigma : End :=
+  _root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 4)) (fun s =>
+    (((-1 : R) ^ (_root_.Int.natAbs (d s))) * tPower (-d s)) •
+      (_root_.LinearMap.mulLeft R (pSchur s)).comp (qSchur (transpose s)))
+let W := fun c : R =>
+  _root_.Submodule.span R ({vA} : _root_.Set Fock) ⊔
+    _root_.Submodule.span R ({vB c} : _root_.Set Fock)
+let w := sigma vA
+let dH : I →₀ _root_.Nat := _root_.Finsupp.single (1, 2) 1
+let dyy : I →₀ _root_.Nat := _root_.Finsupp.single (1, 1) 2
+let dxy : I →₀ _root_.Nat :=
+  _root_.Finsupp.single (0, 1) 1 + _root_.Finsupp.single (1, 1) 1
+let L : Fock →ₗ[R] R :=
+  (T 1) ^ 2 • (_root_.MvPolynomial.lcoeff R dH + _root_.MvPolynomial.lcoeff R dyy) -
+    T 1 • _root_.MvPolynomial.lcoeff R dxy
+let K := _root_.RatFunc _root_.Complex
+let tK : K := _root_.RatFunc.X
+let toK : R →+* K :=
+  _root_.LaurentPolynomial.eval₂ _root_.RatFunc.C (_root_.Units.mk0 tK _root_.RatFunc.X_ne_zero)
+let extend : Fock →+* _root_.MvPolynomial I K := _root_.MvPolynomial.map toK
+let extendSpan := fun U : _root_.Submodule R Fock =>
+  _root_.Submodule.span K (_root_.Set.image (fun f : Fock => extend f) (U : _root_.Set Fock))
+let LK : _root_.MvPolynomial I K →ₗ[K] K :=
+  tK ^ 2 • (_root_.MvPolynomial.lcoeff K dH + _root_.MvPolynomial.lcoeff K dyy) -
+    tK • _root_.MvPolynomial.lcoeff K dxy
+let certifies := fun U : _root_.Submodule R Fock =>
+  U ≤ _root_.LinearMap.ker L ∧ w ∉ U ∧
+    extendSpan U ≤ _root_.LinearMap.ker LK ∧ extend w ∉ extendSpan U
+w = vA - T (-1) • (x * y + y * z) + T (-2) • H + E ∧
+L E = 0 ∧ L vA = 0 ∧ L w = 2 ∧ L w ≠ 0 ∧
+LK (extend E) = 0 ∧ LK (extend vA) = 0 ∧ LK (extend w) = 2 ∧ LK (extend w) ≠ 0 ∧
+(∀ c : R, L (vB c) = 0 ∧ LK (extend (vB c)) = 0 ∧ certifies (W c)) ∧
+certifies (W₂ 1) ∧ certifies (W₂ 2)
 ```
 
-Immediate internal dependencies: ActualPrescribedMatchingVectors, ContractionsAndBraidImage, CreationPolynomialIndependence.
+Immediate internal dependencies: ActualPrescribedMatchingVectors, ContractionsAndBraidImage, CreationPolynomialIndependence, TwoBoxCreationSchurIdentity.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: CreationCoefficient, CreationMonomialCoefficient, PolynomialRenameCoefficient, SpanInKernel, CoefficientKernelMembership, LaurentMonomialProduct (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: CreationCoefficient, CreationMonomialCoefficient, PolynomialRenameCoefficient, SpanInKernel, CoefficientKernelMembership, LaurentMonomialProduct, LaurentEvaluationMonomial, MappedCreationCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/CoefficientCertificateOfNoninvariance.lean), [compilation evidence](evidence/CoefficientCertificateOfNoninvariance-compile.json).
+Files: [reviewed translation](translations/CoefficientCertificateOfNoninvariance.json), [proof](FockCounterexample/CoefficientCertificateOfNoninvariance.lean), [compilation evidence](evidence/CoefficientCertificateOfNoninvariance-compile.json).
 
 ## FullObstructionToTheConjecturedInheritedAction: Full obstruction to the conjectured inherited action
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1044,21 +1429,177 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The owner’s AUTHORITATIVE V2 SOURCE CORRECTION (2 December 2026) in input.request selects the corrected Alphabeta Research Portal item FullObstructionToTheConjecturedInheritedAction. The project records the amendment as source-correction receipt FullObstructionToTheConjecturedInheritedAction-b05eaea7ec6f. The supplied context omits a separate request ID. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#fullobstructiontotheconjecturedinheritedaction
+
+The designated defect report confirms that Nge’s §3.6.2 step 7(d), printed p. 90, displays θ(t)φ(t²)t⁻ℓ, while the worked simplified exponents use θ(t²). The corrected endpoint covers the literal c = 1 and the worked c = t and the revised certificate works for every Laurent c. The correction addresses the grading discrepancy and the earlier English manuscript’s worked-only reading. The report records no statement defect in current English v2 Theorem 3. The article PDF matched the owner’s v2 SHA256. The designated defect report, the corrected portal endpoint and the original thesis were accessible. https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4 https://arxiv.org/pdf/2302.09354v2#page=108
+
+The four-point spans use the full registered matching prescription. The operator uses the source’s positive adjacent relation, Durfee statistic and transpose on the annihilation partition. Over C(t) the type uses the rational span of the coefficient images and the scalar extension of the same operator on the creation-monomial basis. The universal preservation clause ranges over every n ≥ 1 and every node 1 through 2n−1. It uses families indexed by all crossingless perfect matchings in degree n and fixes their span and the operator at n = i = 2 for each actual reading. This encodes the necessary preservation condition in English §1, equation (1), using the owner’s compatible-restriction clarification. The certificate’s ordinary coefficient convention is supplied by CoefficientCertificateOfNoninvariance. The endpoint and the connections to the three registered prerequisite signatures elaborated in the shared slot using the earlier compiled CreationPolynomialFockRealization. https://arxiv.org/pdf/2302.09354v2#page=98 https://arxiv.org/pdf/2302.09354v2#page=102 https://arxiv.org/pdf/2302.09354v2#page=109 [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem FullObstructionToTheConjecturedInheritedAction : let R := _root_.LaurentPolynomial _root_.Complex
+let I := _root_.Fin 3 × _root_.PNat
+let Fock := _root_.MvPolynomial I R
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let create := _root_.CreationPolynomialFockRealization.2.2.1 3
+let p := fun i : _root_.Fin 3 => create (i, 1)
+let h := fun i : _root_.Fin 3 => create (i, 2)
+let complete := fun i : _root_.Fin 3 =>
+  (_root_.PowerSeries.mk (fun n => if hn : 0 < n then create (i, ⟨n, hn⟩) else 1) :
+    _root_.PowerSeries Fock)
+let e := fun i : _root_.Fin 3 =>
+  _root_.PowerSeries.coeff 2 (_root_.PowerSeries.invOfUnit (complete i) 1)
+let edges := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  ({_root_.Sym2.mk (arcs 0).1 (arcs 0).2, _root_.Sym2.mk (arcs 1).1 (arcs 1).2} :
+    _root_.Set (_root_.Sym2 (_root_.Fin 4)))
+let lines := fun arc : _root_.Fin 4 × _root_.Fin 4 =>
+  _root_.Finset.filter (fun i : _root_.Fin 3 => arc.1.val ≤ i.val ∧ i.val < arc.2.val)
+    _root_.Finset.univ
+let depth := fun (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4)
+    (r : _root_.Fin 2) (i : _root_.Fin 3) =>
+  _root_.Finset.card
+    (_root_.Finset.filter (fun s : _root_.Fin 2 => s < r ∧ i ∈ lines (arcs s))
+      _root_.Finset.univ)
+let choices := fun arcs => _root_.Finset.product (lines (arcs 0)) (lines (arcs 1))
+let word := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  (_root_.Min.min c.1 c.2, _root_.Max.max c.1 c.2)
+let gaussianOne := fun (scale : _root_.Int) (n : _root_.Nat) =>
+  _root_.Finset.sum (_root_.Finset.range n) (fun j => T (scale * _root_.Int.ofNat j))
+let phi := fun (scale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  let first := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r = 0 ∧ lines (arcs r) = {c.1}) _root_.Finset.univ
+  let remaining := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r ≠ 0 ∧ c.2 ∈ lines (arcs r)) _root_.Finset.univ
+  gaussianOne scale (_root_.Finset.card first) * gaussianOne scale (_root_.Finset.card remaining)
+let tableaux := _root_.Finset.filter
+  (fun f : _root_.Fin 2 × _root_.Fin 2 => f.1 < f.2) _root_.Finset.univ
+let theta := fun (scale : _root_.Int) (column : _root_.Bool) =>
+  _root_.Finset.sum tableaux
+    (fun f => T (scale * (if column = true ∧ f.1 < f.2 then 1 else 0)))
+let mixedTheta := fun (scale : _root_.Int) =>
+  (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 1))
+    (fun _ => T (scale * 0))) ^ 2
+let weight := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  phi 2 arcs c * T (- _root_.Int.ofNat (depth arcs 0 c.1 + depth arcs 1 c.2))
+let spreading := fun (thetaScale : _root_.Int) column arcs c =>
+  theta thetaScale column * weight arcs c
+let completeWord := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  p (word c).1 * p (word c).2
+let contribution := fun (thetaScale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  if c.1 = c.2 then
+    spreading thetaScale false arcs c • h c.1 + spreading thetaScale true arcs c • e c.1
+  else (mixedTheta thetaScale * weight arcs c) • completeWord c
+let prescribed := fun (thetaScale : _root_.Int) arcs =>
+  _root_.Finset.sum (choices arcs) (contribution thetaScale arcs)
+let arcLength := fun arc : _root_.Fin 4 × _root_.Fin 4 => arc.2.val - arc.1.val
+let ordered := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  (arcs 0).1 < (arcs 0).2 ∧ (arcs 1).1 < (arcs 1).2 ∧
+  (arcLength (arcs 0) < arcLength (arcs 1) ∨
+    (arcLength (arcs 0) = arcLength (arcs 1) ∧ (arcs 0).1 < (arcs 1).1))
+let Matching (n : _root_.Nat) := { M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph (_root_.Fin (2 * n))) //
+  _root_.SimpleGraph.Subgraph.IsPerfectMatching M ∧
+    (∀ a b c d : _root_.Fin (2 * n), a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧ _root_.SimpleGraph.Subgraph.Adj M b d)) }
+let W₂ := fun thetaScale : _root_.Int =>
+  _root_.Submodule.span R
+    {v : Fock | ∃ (M : Matching 2) (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4),
+      edges arcs = _root_.SimpleGraph.Subgraph.edgeSet M.val ∧ ordered arcs ∧
+        v = prescribed thetaScale arcs}
+let x := p 0
+let y := p 1
+let z := p 2
+let H := h 1
+let E := y ^ 2 - H
+let vA := x * z
+let vB := fun c : R => x * y + y * z + T (-1) • H + c • E
+let End := Fock →ₗ[R] Fock
+let tPower := _root_.CreationPolynomialFockRealization.1
+let middle : _root_.Fin 3 := 1
+let completeGenerator (j : _root_.Fin 3) (m : _root_.Nat) : Fock :=
+  if h : 0 < m then create (j, ⟨m, h⟩) else 1
+let shift (j : _root_.Fin 3) (k : _root_.Nat) : R :=
+  if j = middle then
+    _root_.Finset.sum (_root_.Finset.range (k + 1)) (fun b => tPower (2 * (b : _root_.Int) - (k : _root_.Int)))
+  else if k ≤ 1 then 1 else 0
+let substitute (a : I) : _root_.Polynomial Fock :=
+  _root_.Finset.sum (_root_.Finset.range (a.2.val + 1)) (fun k =>
+    _root_.Polynomial.C (shift a.1 k • completeGenerator a.1 (a.2.val - k)) * _root_.Polynomial.X ^ k)
+let q (k : _root_.Nat) : End :=
+  _root_.LinearMap.comp
+    (_root_.LinearMap.restrictScalars R (_root_.Polynomial.lcoeff Fock k))
+    (_root_.AlgHom.toLinearMap (_root_.MvPolynomial.aeval substitute))
+let qAlt : End := _root_.LinearMap.comp (q 1) (q 1) - q 2
+let rows : _root_.Fin 4 → _root_.List _root_.Nat := ![[], [1], [2], [1, 1]]
+let d (s : _root_.Fin 4) : _root_.Int :=
+  let parts := rows s
+  let r := _root_.List.length
+    (_root_.List.filter (fun row => _root_.Decidable.decide (row.2 < row.1))
+      (_root_.List.zipIdx parts))
+  let horizontal := _root_.List.sum (_root_.List.map (fun n => n - r) (_root_.List.take r parts))
+  let vertical := _root_.List.sum (_root_.List.drop r parts)
+  (horizontal : _root_.Int) - (vertical : _root_.Int) + (r : _root_.Int)
+let transpose : _root_.Equiv.Perm (_root_.Fin 4) := _root_.Equiv.swap 2 3
+let pSchur : _root_.Fin 4 → Fock := ![1, y, H, y ^ 2 - H]
+let qSchur : _root_.Fin 4 → End := ![_root_.LinearMap.id, q 1, q 2, qAlt]
+let sigma : End :=
+  _root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 4)) (fun s =>
+    (((-1 : R) ^ (_root_.Int.natAbs (d s))) * tPower (-d s)) •
+      _root_.LinearMap.comp (_root_.LinearMap.mulLeft R (pSchur s)) (qSchur (transpose s)))
+let W (c : R) :=
+  _root_.Submodule.span R ({vA} : _root_.Set Fock) ⊔
+    _root_.Submodule.span R ({vB c} : _root_.Set Fock)
+let K := _root_.RatFunc _root_.Complex
+let toK : R →+* K :=
+  _root_.LaurentPolynomial.eval₂ _root_.RatFunc.C
+    (_root_.Units.mk0 (_root_.RatFunc.X : K) _root_.RatFunc.X_ne_zero)
+let F (n : _root_.Nat) := _root_.MvPolynomial (_root_.Fin (2 * n - 1) × _root_.PNat) R
+let FK (n : _root_.Nat) := _root_.MvPolynomial (_root_.Fin (2 * n - 1) × _root_.PNat) K
+let degree (n : _root_.Nat) :=
+  _root_.CreationPolynomialFockRealization.2.2.2.2.2.1 (2 * n - 1) n
+let extendSpan {n : _root_.Nat} (U : _root_.Submodule R (F n)) : _root_.Submodule K (FK n) :=
+  _root_.Submodule.span K
+    (_root_.Set.image (fun f : F n => _root_.MvPolynomial.map toK f) (U : _root_.Set (F n)))
+let extendOp {n : _root_.Nat} (op : _root_.Module.End R (F n)) : _root_.Module.End K (FK n) :=
+  _root_.Module.Basis.constr (_root_.MvPolynomial.basisMonomials
+    (_root_.Fin (2 * n - 1) × _root_.PNat) K) K
+    (fun a => _root_.MvPolynomial.map toK (op (_root_.MvPolynomial.monomial a 1)))
+let fails (U : _root_.Submodule R Fock) : Prop :=
+  ¬ (_root_.Submodule.map sigma U ≤ U)
+let failsAfterExtension (U : _root_.Submodule R Fock) : Prop :=
+  ¬ (_root_.Submodule.map (extendOp (n := 2) sigma) (extendSpan (n := 2) U) ≤
+    extendSpan (n := 2) U)
+let noCompatibleRestriction (U : _root_.Submodule R Fock) : Prop :=
+  ¬ ∃ lift : _root_.Module.End R U,
+    _root_.LinearMap.comp (_root_.Submodule.subtype U) lift =
+      _root_.LinearMap.comp sigma (_root_.Submodule.subtype U)
+let refutesUniversalPreservation (U : _root_.Submodule R Fock) : Prop :=
+  ∀ (vectors : (n : _root_.Nat) → Matching n → degree n)
+    (operators : (n : _root_.Nat) → _root_.Fin (2 * n - 1) → _root_.Module.End R (F n)),
+    let spans (n : _root_.Nat) : _root_.Submodule R (F n) :=
+      _root_.Submodule.span R (_root_.Set.range (fun m : Matching n => (vectors n m).val))
+    spans 2 = U → operators 2 1 = sigma →
+      (¬ ∀ n : _root_.Nat, 1 ≤ n → ∀ i : _root_.Fin (2 * n - 1),
+        _root_.Submodule.map (operators n i) (spans n) ≤ spans n) ∧
+      (¬ ∀ n : _root_.Nat, 1 ≤ n → ∀ i : _root_.Fin (2 * n - 1),
+        _root_.Submodule.map (extendOp (operators n i)) (extendSpan (spans n)) ≤
+          extendSpan (spans n))
+let obstructsPrescribedSpan (thetaScale : _root_.Int) : Prop :=
+  let U := W₂ thetaScale
+  fails U ∧ failsAfterExtension U ∧ noCompatibleRestriction U ∧ refutesUniversalPreservation U
+(∀ c : R, fails (W c) ∧ failsAfterExtension (W c)) ∧
+  obstructsPrescribedSpan 1 ∧ obstructsPrescribedSpan 2
 ```
 
 Immediate internal dependencies: InheritedActionNecessaryCondition, ActualPrescribedMatchingVectors, CoefficientCertificateOfNoninvariance.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: MatchingGeneratorMembership, LaurentEvaluation, LaurentEvaluationMonomial, RationalFunctionVariableNonzero, PolynomialEmbedsInRationalFunctions, LaurentLocalizationInjectivity, MappedCreationCoefficient (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: MatchingGeneratorMembership, LaurentEvaluation, LaurentEvaluationMonomial, RationalFunctionVariableNonzero, PolynomialEmbedsInRationalFunctions, LaurentLocalizationInjectivity, MappedCreationCoefficient, FockMonomialBasisExtension, FockMonomialInduction (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/FullObstructionToTheConjecturedInheritedAction.lean), [compilation evidence](evidence/FullObstructionToTheConjecturedInheritedAction-compile.json).
+Files: [reviewed translation](translations/FullObstructionToTheConjecturedInheritedAction.json), [proof](FockCounterexample/FullObstructionToTheConjecturedInheritedAction.lean), [compilation evidence](evidence/FullObstructionToTheConjecturedInheritedAction-compile.json).
 
 ## ObstructionAtEveryNonzeroComplexSpecialization: Obstruction at every nonzero complex specialization
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1074,21 +1615,187 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The owner’s AUTHORITATIVE V2 SOURCE CORRECTION (2 Dec 2026) in input.request selects the corrected Alphabeta Research Portal item ObstructionAtEveryNonzeroComplexSpecialization. The project records the amendment under source-correction receipt ObstructionAtEveryNonzeroComplexSpecialization-d345e8c73775. The supplied request has no separate request ID. The designated defect report documents Nge’s printed p. 90 grading discrepancy. The displayed θ(t)φ(t²)t⁻ˡ gives c = 1 and the worked example’s simplified powers give c = t. At t = u these give c = 1 and c = u. The current English v2, §5, Theorem 3, final sentence of Step 3, states failure at every nonzero complex specialization under both readings. The selected portal endpoint specifies the arbitrary-complex-c statement and the corrected functional u²([H]+[y²])−u[xy]. The portal correction and defect report were accessible in the public repository, and the public PDF matches the owner’s v2 SHA-256.
+
+The specialized operator is the scalar extension of the specified Laurent operator transported through Mathlib’s polynomial tensor equivalence. The source spans are the complex spans of the coefficientwise images of the two prescribed Laurent spans. Each coefficient exponent is zero at all unlisted creation generators. The type elaborated in the shared Lean compilation slot with the archived compiled CreationPolynomialFockRealization. The symbolic checks verified the operator transport, Laurent powers and coefficient functional under evaluation. The immediate theorem prerequisites had registered signatures and their compiled modules were unavailable.
+
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#obstructionateverynonzerocomplexspecialization
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4
+https://arxiv.org/pdf/2302.09354v2#page=108 [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem ObstructionAtEveryNonzeroComplexSpecialization : let R := _root_.LaurentPolynomial _root_.Complex
+let I := _root_.Fin 3 × _root_.PNat
+let Fock := _root_.MvPolynomial I R
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let create := _root_.CreationPolynomialFockRealization.2.2.1 3
+let p := fun i : _root_.Fin 3 => create (i, 1)
+let h := fun i : _root_.Fin 3 => create (i, 2)
+let complete := fun i : _root_.Fin 3 =>
+  (_root_.PowerSeries.mk (fun n => if hn : 0 < n then create (i, ⟨n, hn⟩) else 1) :
+    _root_.PowerSeries Fock)
+let e := fun i : _root_.Fin 3 =>
+  _root_.PowerSeries.coeff 2 (_root_.PowerSeries.invOfUnit (complete i) 1)
+let A : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(0, 1), (2, 3)]
+let B : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(1, 2), (0, 3)]
+let edges := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  ({_root_.Sym2.mk (arcs 0).1 (arcs 0).2, _root_.Sym2.mk (arcs 1).1 (arcs 1).2} :
+    _root_.Set (_root_.Sym2 (_root_.Fin 4)))
+let lines := fun arc : _root_.Fin 4 × _root_.Fin 4 =>
+  _root_.Finset.filter (fun i : _root_.Fin 3 => arc.1.val ≤ i.val ∧ i.val < arc.2.val)
+    _root_.Finset.univ
+let depth := fun (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4)
+    (r : _root_.Fin 2) (i : _root_.Fin 3) =>
+  _root_.Finset.card
+    (_root_.Finset.filter (fun s : _root_.Fin 2 => s < r ∧ i ∈ lines (arcs s))
+      _root_.Finset.univ)
+let choices := fun arcs => _root_.Finset.product (lines (arcs 0)) (lines (arcs 1))
+let word := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  (_root_.Min.min c.1 c.2, _root_.Max.max c.1 c.2)
+let gaussianOne := fun (scale : _root_.Int) (n : _root_.Nat) =>
+  _root_.Finset.sum (_root_.Finset.range n) (fun j => T (scale * _root_.Int.ofNat j))
+let phi := fun (scale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  let first := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r = 0 ∧ lines (arcs r) = {c.1}) _root_.Finset.univ
+  let remaining := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r ≠ 0 ∧ c.2 ∈ lines (arcs r)) _root_.Finset.univ
+  gaussianOne scale (_root_.Finset.card first) * gaussianOne scale (_root_.Finset.card remaining)
+let tableaux := _root_.Finset.filter
+  (fun f : _root_.Fin 2 × _root_.Fin 2 => f.1 < f.2) _root_.Finset.univ
+let theta := fun (scale : _root_.Int) (column : _root_.Bool) =>
+  _root_.Finset.sum tableaux
+    (fun f => T (scale * (if column = true ∧ f.1 < f.2 then 1 else 0)))
+let mixedTheta := fun (scale : _root_.Int) =>
+  (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 1))
+    (fun _ => T (scale * 0))) ^ 2
+let weight := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  phi 2 arcs c * T (- _root_.Int.ofNat (depth arcs 0 c.1 + depth arcs 1 c.2))
+let spreading := fun (thetaScale : _root_.Int) column arcs c =>
+  theta thetaScale column * weight arcs c
+let completeWord := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  p (word c).1 * p (word c).2
+let contribution := fun (thetaScale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  if c.1 = c.2 then
+    spreading thetaScale false arcs c • h c.1 + spreading thetaScale true arcs c • e c.1
+  else (mixedTheta thetaScale * weight arcs c) • completeWord c
+let prescribed := fun (thetaScale : _root_.Int) arcs =>
+  _root_.Finset.sum (choices arcs) (contribution thetaScale arcs)
+let arcLength := fun arc : _root_.Fin 4 × _root_.Fin 4 => arc.2.val - arc.1.val
+let ordered := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  (arcs 0).1 < (arcs 0).2 ∧ (arcs 1).1 < (arcs 1).2 ∧
+  (arcLength (arcs 0) < arcLength (arcs 1) ∨
+    (arcLength (arcs 0) = arcLength (arcs 1) ∧ (arcs 0).1 < (arcs 1).1))
+let Matching := { M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph (_root_.Fin 4)) //
+  _root_.SimpleGraph.Subgraph.IsPerfectMatching M ∧
+    (∀ a b c d : _root_.Fin 4, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧ _root_.SimpleGraph.Subgraph.Adj M b d)) }
+let W₂ := fun thetaScale : _root_.Int =>
+  _root_.Submodule.span R
+    {v : Fock | ∃ (M : Matching) (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4),
+      edges arcs = _root_.SimpleGraph.Subgraph.edgeSet M.val ∧ ordered arcs ∧
+        v = prescribed thetaScale arcs}
+let x := p 0
+let y := p 1
+let z := p 2
+let H := h 1
+let E := y ^ 2 - H
+let vA := x * z
+let vB := fun c : R => x * y + y * z + T (-1) • H + c • E
+let End := Fock →ₗ[R] Fock
+let tPower := _root_.CreationPolynomialFockRealization.1
+let middle : _root_.Fin 3 := 1
+let completeAtNode (j : _root_.Fin 3) (m : _root_.Nat) : Fock :=
+  if h : 0 < m then create (j, ⟨m, h⟩) else 1
+let shift (j : _root_.Fin 3) (k : _root_.Nat) : R :=
+  if j = middle then
+    _root_.Finset.sum (_root_.Finset.range (k + 1)) (fun b => tPower (2 * (b : _root_.Int) - (k : _root_.Int)))
+  else if k ≤ 1 then 1 else 0
+let substitute (a : I) : _root_.Polynomial Fock :=
+  _root_.Finset.sum (_root_.Finset.range (a.2.val + 1)) (fun k =>
+    _root_.Polynomial.C (shift a.1 k • completeAtNode a.1 (a.2.val - k)) * _root_.Polynomial.X ^ k)
+let q (k : _root_.Nat) : End :=
+  _root_.LinearMap.comp (_root_.LinearMap.restrictScalars R (_root_.Polynomial.lcoeff Fock k))
+    (_root_.AlgHom.toLinearMap (_root_.MvPolynomial.aeval substitute))
+let qAlt : End := _root_.LinearMap.comp (q 1) (q 1) - q 2
+let rows : _root_.Fin 4 → _root_.List _root_.Nat := ![[], [1], [2], [1, 1]]
+let d (s : _root_.Fin 4) : _root_.Int :=
+  let parts := rows s
+  let r := _root_.List.length
+    (_root_.List.filter (fun row => _root_.Decidable.decide (row.2 < row.1))
+      (_root_.List.zipIdx parts))
+  let horizontal := _root_.List.sum (_root_.List.map (fun n => n - r) (_root_.List.take r parts))
+  let vertical := _root_.List.sum (_root_.List.drop r parts)
+  (horizontal : _root_.Int) - (vertical : _root_.Int) + (r : _root_.Int)
+let transpose : _root_.Equiv.Perm (_root_.Fin 4) := _root_.Equiv.swap 2 3
+let pSchur : _root_.Fin 4 → Fock := ![1, y, H, y ^ 2 - H]
+let qSchur : _root_.Fin 4 → End := ![_root_.LinearMap.id, q 1, q 2, qAlt]
+let sigma : End :=
+  _root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 4)) (fun s =>
+    (((-1 : R) ^ (_root_.Int.natAbs (d s))) * tPower (-d s)) •
+      _root_.LinearMap.comp (_root_.LinearMap.mulLeft R (pSchur s)) (qSchur (transpose s)))
+let dH : I →₀ _root_.Nat := _root_.Finsupp.single (1, 2) 1
+let dyy : I →₀ _root_.Nat := _root_.Finsupp.single (1, 1) 2
+let dxy : I →₀ _root_.Nat :=
+  _root_.Finsupp.single (0, 1) 1 + _root_.Finsupp.single (1, 1) 1
+∀ (u : _root_.Complex) (hu : u ≠ 0),
+  let evalAt : R →+* _root_.Complex :=
+    _root_.LaurentPolynomial.eval₂ (_root_.RingHom.id _root_.Complex) (_root_.Units.mk0 u hu)
+  letI : _root_.Algebra R _root_.Complex := _root_.RingHom.toAlgebra evalAt
+  let FockAt := _root_.MvPolynomial I _root_.Complex
+  let specialize : Fock →+* FockAt := _root_.MvPolynomial.map evalAt
+  let coords := _root_.AlgEquiv.toLinearEquiv
+    (_root_.MvPolynomial.algebraTensorAlgEquiv (σ := I) R _root_.Complex)
+  let sigmaAt : FockAt →ₗ[_root_.Complex] FockAt :=
+    _root_.LinearMap.comp (_root_.LinearEquiv.toLinearMap coords)
+      (_root_.LinearMap.comp (_root_.LinearMap.baseChange _root_.Complex sigma)
+        (_root_.LinearEquiv.toLinearMap (_root_.LinearEquiv.symm coords)))
+  let xAt := specialize x
+  let yAt := specialize y
+  let zAt := specialize z
+  let HAt := specialize H
+  let EAt := yAt ^ 2 - HAt
+  let vAAt := xAt * zAt
+  let vBAt := fun c : _root_.Complex =>
+    xAt * yAt + yAt * zAt + u⁻¹ • HAt + c • EAt
+  let w := sigmaAt vAAt
+  let LAt : FockAt →ₗ[_root_.Complex] _root_.Complex :=
+    (u ^ 2) • (_root_.MvPolynomial.lcoeff _root_.Complex dH +
+      _root_.MvPolynomial.lcoeff _root_.Complex dyy) -
+      u • _root_.MvPolynomial.lcoeff _root_.Complex dxy
+  let WAt := fun c : _root_.Complex =>
+    _root_.Submodule.span _root_.Complex ({vAAt} : _root_.Set FockAt) ⊔
+      _root_.Submodule.span _root_.Complex ({vBAt c} : _root_.Set FockAt)
+  let sourceSpanAt := fun thetaScale : _root_.Int =>
+    _root_.Submodule.span _root_.Complex
+      (_root_.Set.image (fun f : Fock => specialize f) (W₂ thetaScale : _root_.Set Fock))
+  let fails := fun U : _root_.Submodule _root_.Complex FockAt =>
+    ¬ (∀ f ∈ U, sigmaAt f ∈ U)
+  let actualReading := fun (thetaScale : _root_.Int) (cLaurent : R) (c : _root_.Complex) =>
+    specialize (prescribed thetaScale A) = vAAt ∧
+    specialize (prescribed thetaScale B) = specialize (vB cLaurent) ∧
+    specialize (vB cLaurent) = vBAt c ∧
+    sourceSpanAt thetaScale = WAt c ∧
+    fails (sourceSpanAt thetaScale)
+  specialize vA = vAAt ∧
+  specialize (sigma vA) = w ∧
+  w = xAt * zAt - u⁻¹ • (xAt * yAt + yAt * zAt) + (u⁻¹) ^ 2 • HAt + EAt ∧
+  LAt vAAt = 0 ∧ LAt w = 2 ∧
+  (∀ c : _root_.Complex, LAt (vBAt c) = 0 ∧ fails (WAt c)) ∧
+  actualReading 1 1 1 ∧ actualReading 2 (T 1) u
 ```
 
 Immediate internal dependencies: ActualPrescribedMatchingVectors, ContractionsAndBraidImage, CoefficientCertificateOfNoninvariance.
 
 Existing repository dependencies: none.
 
-Immediate external dependencies: LaurentEvaluation, LaurentEvaluationMonomial, MappedCreationCoefficient, SpanInKernel, CoefficientKernelMembership, MatchingGeneratorMembership (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+Immediate external dependencies: LaurentEvaluation, LaurentEvaluationMonomial, MappedCreationCoefficient, SpanInKernel, CoefficientKernelMembership, MatchingGeneratorMembership, LaurentSpecializationPowers, LaurentSpecializationConstants, PolynomialTensorSpecialization, LinearMapTensorSpecialization, SpecializedMatchingSpanInduction (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.lean), [compilation evidence](evidence/ObstructionAtEveryNonzeroComplexSpecialization-compile.json).
+Files: [reviewed translation](translations/ObstructionAtEveryNonzeroComplexSpecialization.json), [proof](FockCounterexample/ObstructionAtEveryNonzeroComplexSpecialization.lean), [compilation evidence](evidence/ObstructionAtEveryNonzeroComplexSpecialization-compile.json).
 
 ## ObstructionAtUnitSpecialization: Four-point vectors and obstruction at t = 1
 
-Main result; pending.
+Main result; compiled and axiom-checked.
 
 ### Article
 
@@ -1108,8 +1815,161 @@ Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization fo
 
 ### Lean statement
 
+Translation source: portal. The owner’s AUTHORITATIVE V2 SOURCE CORRECTION (2 Dec 2026) in input.request explicitly selects the corrected Alphabeta Research Portal item ObstructionAtUnitSpecialization. The repository records this amendment in source-correction receipt ObstructionAtUnitSpecialization-9680fcc2c7f3. The supplied owner request has no separate request ID. The designated defect report records the grading discrepancy on Nge’s printed p. 90. The displayed rule θ(t)φ(t²)t⁻ˡ gives c = 1 in the Laurent vector, and the worked grading with θ(t²) gives c = t. The English v2 calculation in §5, p. 4 gives the same unit formulas for both readings. The defect report identifies no defect in that unit calculation. The public portal correction and defect report match the local copies, and the public English PDF matches the owner’s v2 SHA-256.
+
+The Lean type evaluates the Laurent coefficients at 1 in ℂ, transports the scalar extension of the specified braid operator to the complex creation-polynomial space, and identifies the complex spans of the images of the two complete prescribed Laurent matching spans with the same two-generator span. The two coefficient exponents are zero at each unlisted creation generator. The type elaborated in the shared Lean compilation slot using the archived compiled CreationPolynomialFockRealization. The two specialized prescribed vectors, matching spans and braid-image formula were checked against the registered type of ObstructionAtEveryNonzeroComplexSpecialization using that type as a local hypothesis.
+
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#obstructionatunitspecialization
+https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md
+https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=4
+https://arxiv.org/pdf/2302.09354v2#page=108 [Defect report](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/literature-errors.md).
+
 ```lean
--- pending
+theorem ObstructionAtUnitSpecialization : let R := _root_.LaurentPolynomial _root_.Complex
+let I := _root_.Fin 3 × _root_.PNat
+let Fock := _root_.MvPolynomial I R
+let T : _root_.Int → R := _root_.LaurentPolynomial.T
+let create := _root_.CreationPolynomialFockRealization.2.2.1 3
+let p := fun i : _root_.Fin 3 => create (i, 1)
+let h := fun i : _root_.Fin 3 => create (i, 2)
+let complete := fun i : _root_.Fin 3 =>
+  (_root_.PowerSeries.mk (fun n => if hn : 0 < n then create (i, ⟨n, hn⟩) else 1) :
+    _root_.PowerSeries Fock)
+let e := fun i : _root_.Fin 3 =>
+  _root_.PowerSeries.coeff 2 (_root_.PowerSeries.invOfUnit (complete i) 1)
+let A : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(0, 1), (2, 3)]
+let B : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 := ![(1, 2), (0, 3)]
+let edges := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  ({_root_.Sym2.mk (arcs 0).1 (arcs 0).2, _root_.Sym2.mk (arcs 1).1 (arcs 1).2} :
+    _root_.Set (_root_.Sym2 (_root_.Fin 4)))
+let lines := fun arc : _root_.Fin 4 × _root_.Fin 4 =>
+  _root_.Finset.filter (fun i : _root_.Fin 3 => arc.1.val ≤ i.val ∧ i.val < arc.2.val)
+    _root_.Finset.univ
+let depth := fun (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4)
+    (r : _root_.Fin 2) (i : _root_.Fin 3) =>
+  _root_.Finset.card
+    (_root_.Finset.filter (fun s : _root_.Fin 2 => s < r ∧ i ∈ lines (arcs s))
+      _root_.Finset.univ)
+let choices := fun arcs => _root_.Finset.product (lines (arcs 0)) (lines (arcs 1))
+let word := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  (_root_.Min.min c.1 c.2, _root_.Max.max c.1 c.2)
+let gaussianOne := fun (scale : _root_.Int) (n : _root_.Nat) =>
+  _root_.Finset.sum (_root_.Finset.range n) (fun j => T (scale * _root_.Int.ofNat j))
+let phi := fun (scale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  let first := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r = 0 ∧ lines (arcs r) = {c.1}) _root_.Finset.univ
+  let remaining := _root_.Finset.filter
+    (fun r : _root_.Fin 2 => r ≠ 0 ∧ c.2 ∈ lines (arcs r)) _root_.Finset.univ
+  gaussianOne scale (_root_.Finset.card first) * gaussianOne scale (_root_.Finset.card remaining)
+let tableaux := _root_.Finset.filter
+  (fun f : _root_.Fin 2 × _root_.Fin 2 => f.1 < f.2) _root_.Finset.univ
+let theta := fun (scale : _root_.Int) (column : _root_.Bool) =>
+  _root_.Finset.sum tableaux
+    (fun f => T (scale * (if column = true ∧ f.1 < f.2 then 1 else 0)))
+let mixedTheta := fun (scale : _root_.Int) =>
+  (_root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 1))
+    (fun _ => T (scale * 0))) ^ 2
+let weight := fun arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  phi 2 arcs c * T (- _root_.Int.ofNat (depth arcs 0 c.1 + depth arcs 1 c.2))
+let spreading := fun (thetaScale : _root_.Int) column arcs c =>
+  theta thetaScale column * weight arcs c
+let completeWord := fun c : _root_.Fin 3 × _root_.Fin 3 =>
+  p (word c).1 * p (word c).2
+let contribution := fun (thetaScale : _root_.Int) arcs (c : _root_.Fin 3 × _root_.Fin 3) =>
+  if c.1 = c.2 then
+    spreading thetaScale false arcs c • h c.1 + spreading thetaScale true arcs c • e c.1
+  else (mixedTheta thetaScale * weight arcs c) • completeWord c
+let prescribed := fun (thetaScale : _root_.Int) arcs =>
+  _root_.Finset.sum (choices arcs) (contribution thetaScale arcs)
+let arcLength := fun arc : _root_.Fin 4 × _root_.Fin 4 => arc.2.val - arc.1.val
+let ordered := fun arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4 =>
+  (arcs 0).1 < (arcs 0).2 ∧ (arcs 1).1 < (arcs 1).2 ∧
+  (arcLength (arcs 0) < arcLength (arcs 1) ∨
+    (arcLength (arcs 0) = arcLength (arcs 1) ∧ (arcs 0).1 < (arcs 1).1))
+let Matching := { M : _root_.SimpleGraph.Subgraph (⊤ : _root_.SimpleGraph (_root_.Fin 4)) //
+  _root_.SimpleGraph.Subgraph.IsPerfectMatching M ∧
+    (∀ a b c d : _root_.Fin 4, a < b → b < c → c < d →
+      ¬ (_root_.SimpleGraph.Subgraph.Adj M a c ∧ _root_.SimpleGraph.Subgraph.Adj M b d)) }
+let W₂ := fun thetaScale : _root_.Int =>
+  _root_.Submodule.span R
+    {v : Fock | ∃ (M : Matching) (arcs : _root_.Fin 2 → _root_.Fin 4 × _root_.Fin 4),
+      edges arcs = _root_.SimpleGraph.Subgraph.edgeSet M.val ∧ ordered arcs ∧
+        v = prescribed thetaScale arcs}
+let x := p 0
+let y := p 1
+let z := p 2
+let H := h 1
+let E := y ^ 2 - H
+let vB := fun c : R => x * y + y * z + T (-1) • H + c • E
+let End := Fock →ₗ[R] Fock
+let tPower := _root_.CreationPolynomialFockRealization.1
+let middle : _root_.Fin 3 := 1
+let completeAtNode (j : _root_.Fin 3) (m : _root_.Nat) : Fock :=
+  if h : 0 < m then create (j, ⟨m, h⟩) else 1
+let shift (j : _root_.Fin 3) (k : _root_.Nat) : R :=
+  if j = middle then
+    _root_.Finset.sum (_root_.Finset.range (k + 1)) (fun b => tPower (2 * (b : _root_.Int) - (k : _root_.Int)))
+  else if k ≤ 1 then 1 else 0
+let substitute (a : I) : _root_.Polynomial Fock :=
+  _root_.Finset.sum (_root_.Finset.range (a.2.val + 1)) (fun k =>
+    _root_.Polynomial.C (shift a.1 k • completeAtNode a.1 (a.2.val - k)) * _root_.Polynomial.X ^ k)
+let q (k : _root_.Nat) : End :=
+  _root_.LinearMap.comp (_root_.LinearMap.restrictScalars R (_root_.Polynomial.lcoeff Fock k))
+    (_root_.AlgHom.toLinearMap (_root_.MvPolynomial.aeval substitute))
+let qAlt : End := _root_.LinearMap.comp (q 1) (q 1) - q 2
+let rows : _root_.Fin 4 → _root_.List _root_.Nat := ![[], [1], [2], [1, 1]]
+let d (s : _root_.Fin 4) : _root_.Int :=
+  let parts := rows s
+  let r := _root_.List.length
+    (_root_.List.filter (fun row => _root_.Decidable.decide (row.2 < row.1))
+      (_root_.List.zipIdx parts))
+  let horizontal := _root_.List.sum (_root_.List.map (fun n => n - r) (_root_.List.take r parts))
+  let vertical := _root_.List.sum (_root_.List.drop r parts)
+  (horizontal : _root_.Int) - (vertical : _root_.Int) + (r : _root_.Int)
+let transpose : _root_.Equiv.Perm (_root_.Fin 4) := _root_.Equiv.swap 2 3
+let pSchur : _root_.Fin 4 → Fock := ![1, y, H, y ^ 2 - H]
+let qSchur : _root_.Fin 4 → End := ![_root_.LinearMap.id, q 1, q 2, qAlt]
+let sigma : End :=
+  _root_.Finset.sum (_root_.Finset.univ : _root_.Finset (_root_.Fin 4)) (fun s =>
+    (((-1 : R) ^ (_root_.Int.natAbs (d s))) * tPower (-d s)) •
+      _root_.LinearMap.comp (_root_.LinearMap.mulLeft R (pSchur s)) (qSchur (transpose s)))
+let dyy : I →₀ _root_.Nat := _root_.Finsupp.single (1, 1) 2
+let dxy : I →₀ _root_.Nat :=
+  _root_.Finsupp.single (0, 1) 1 + _root_.Finsupp.single (1, 1) 1
+let evalAt : R →+* _root_.Complex :=
+  _root_.LaurentPolynomial.eval₂ (_root_.RingHom.id _root_.Complex) (_root_.Units.mk0 (1 : _root_.Complex) _root_.one_ne_zero)
+letI : _root_.Algebra R _root_.Complex := _root_.RingHom.toAlgebra evalAt
+let FockAt := _root_.MvPolynomial I _root_.Complex
+let specialize : Fock →+* FockAt := _root_.MvPolynomial.map evalAt
+let coords := _root_.AlgEquiv.toLinearEquiv
+  (_root_.MvPolynomial.algebraTensorAlgEquiv (σ := I) R _root_.Complex)
+let sigmaAt : FockAt →ₗ[_root_.Complex] FockAt :=
+  _root_.LinearMap.comp (_root_.LinearEquiv.toLinearMap coords)
+    (_root_.LinearMap.comp (_root_.LinearMap.baseChange _root_.Complex sigma)
+      (_root_.LinearEquiv.toLinearMap (_root_.LinearEquiv.symm coords)))
+let xAt := specialize x
+let yAt := specialize y
+let zAt := specialize z
+let vAAt := xAt * zAt
+let vBAt := yAt * (xAt + yAt + zAt)
+let w := sigmaAt vAAt
+let WAt := _root_.Submodule.span _root_.Complex ({vAAt} : _root_.Set FockAt) ⊔
+  _root_.Submodule.span _root_.Complex ({vBAt} : _root_.Set FockAt)
+let sourceSpanAt := fun thetaScale : _root_.Int =>
+  _root_.Submodule.span _root_.Complex
+    (_root_.Set.image (fun f : Fock => specialize f) (W₂ thetaScale : _root_.Set Fock))
+let actualReading := fun (thetaScale : _root_.Int) (cLaurent : R) =>
+  specialize (prescribed thetaScale A) = vAAt ∧
+  specialize (prescribed thetaScale B) = specialize (vB cLaurent) ∧
+  specialize (vB cLaurent) = vBAt ∧
+  sourceSpanAt thetaScale = WAt
+actualReading 1 1 ∧ actualReading 2 (T 1) ∧
+w = (xAt - yAt) * (zAt - yAt) ∧
+_root_.MvPolynomial.lcoeff _root_.Complex dyy w = 1 ∧
+_root_.MvPolynomial.lcoeff _root_.Complex dxy w = -1 ∧
+(∀ f ∈ WAt, _root_.MvPolynomial.lcoeff _root_.Complex dyy f =
+  _root_.MvPolynomial.lcoeff _root_.Complex dxy f) ∧
+w ∉ WAt
 ```
 
 Immediate internal dependencies: ObstructionAtEveryNonzeroComplexSpecialization, ActualPrescribedMatchingVectors, ContractionsAndBraidImage.
@@ -1118,4 +1978,222 @@ Existing repository dependencies: none.
 
 Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
 
-Files: [proof](FockCounterexample/ObstructionAtUnitSpecialization.lean), [compilation evidence](evidence/ObstructionAtUnitSpecialization-compile.json).
+Files: [reviewed translation](translations/ObstructionAtUnitSpecialization.json), [proof](FockCounterexample/ObstructionAtUnitSpecialization.lean), [compilation evidence](evidence/ObstructionAtUnitSpecialization-compile.json).
+
+## CanonicalAllSizeSurplusAndDepthIdentities: Surplus and depth identities
+
+Main result; pending.
+
+### Article
+
+All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. For every attained content~$k$, the arc intervals are laminar,
+$b_v\geq0$, every root has $b_v=0$, and
+\begin{equation}\label{eq:local-surplus}
+ b_v+1=\sum_{w\text{ child of }v}b_w+
+          \sum_{j\text{ direct at }v}k_j.
+\end{equation}
+For every configuration~$\alpha$ of content~$k$, its total
+source marked-cross depth equals~$\ell(c,k)$ in
+\eqref{eq:content-depth}. In particular this number is nonnegative
+and independent of the configuration.
+
+[English v3 appendixA, Surplus and depth identities (lem:surplus-depth); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page7.](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=7)
+
+### Alphabeta Math
+
+No Alphabeta Math source recorded.
+
+### Lean statement
+
+```lean
+-- pending
+```
+
+Immediate internal dependencies: none.
+
+Existing repository dependencies: none.
+
+Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+
+Files: [proof](FockCounterexample/CanonicalAllSizeSurplusAndDepthIdentities.lean), [compilation evidence](evidence/CanonicalAllSizeSurplusAndDepthIdentities-compile.json).
+
+## YoungParabolicGaussianSampling: Parabolic Gaussian sampling
+
+Main result; pending.
+
+### Article
+
+All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. The origin words defining $\mathsf M_q(m;m_1,\ldots,m_h)$ label
+the minimal representatives of the left quotient
+$P\backslash\mathfrak S_m$, namely the cosets $Pd$, for the
+consecutive Young subgroup $P=\prod_\ell\mathfrak S_{m_\ell}$,
+with their inversion lengths. Writing
+$[r]_q!=\prod_{a=1}^{r}(1+q+\cdots+q^{a-1})$, one has
+\[
+ [m]_q!=\mathsf M_q(m;m_1,\ldots,m_h)
+                    \prod_\ell[m_\ell]_q!,
+ \qquad
+ \mathsf M_q=\prod_{\ell=1}^{h}
+   \mathsf G_q(M_\ell,m_\ell),
+ \quad M_\ell=\sum_{a=1}^{\ell}m_a.
+\]
+Each two-block factor is the standard Grassmannian Gaussian,
+so these are actual successive Gaussian sampling factors. The proof also uses the owner’s eligible regular-induction group-dot language for the trivial subgroup of S_m, where every permutation label is eligible; q-weight is ordinary Coxeter length, not an ungraded diagram evaluation. Reuse the owner’s already compiled OneSidedTableauCosetRepresentatives structural supplier where applicable; exact source/artifact/import-AX evidence is staged in evidence/owner-tableau-reuse. New inversion grading must be proved, not assumed from that ungraded supplier.
+
+[English v3 appendixA, Parabolic Gaussian sampling (lem:gaussian-parabolic); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page7.](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=7)
+
+### Alphabeta Math
+
+No Alphabeta Math source recorded.
+
+### Lean statement
+
+```lean
+-- pending
+```
+
+Immediate internal dependencies: EligibleLinearGroupDotLabel.
+
+Existing repository dependencies: none.
+
+Immediate external dependencies: OwnerEligibleDot (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+
+Files: [proof](FockCounterexample/YoungParabolicGaussianSampling.lean), [compilation evidence](evidence/YoungParabolicGaussianSampling-compile.json).
+
+## CanonicalPaidPostorderConfigurationSampling: Configuration sampling and paid regrouping
+
+Main result; pending.
+
+### Article
+
+All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. For fixed $c,k$, the postorder queue construction below is a
+bijection from the product of the local origin-word sets in
+\eqref{eq:canonical-phi} to the actual marked configurations
+of content~$k$. Equip a tuple $(\omega_v)_v$ of local origin words with weight
+$\prod_v q^{\operatorname{inv}(\omega_v)}
+=q^{\sum_v\operatorname{inv}(\omega_v)}$.
+Its weight generating polynomial is $\phi_{c,k}(q)$. After descendant processing, a node~$v$ has
+$b_v+1$ effective rows in its compatible rectangle; its child
+macrocolumns and direct columns are contiguous roles with
+identical retained-row support. Their Gaussian allocation can
+therefore be paid before their collapse without discarding the
+internal choices.
+
+[English v3 appendixA, Configuration sampling and paid regrouping (lem:queue-sampling); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page8.](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=8)
+
+### Alphabeta Math
+
+No Alphabeta Math source recorded.
+
+### Lean statement
+
+```lean
+-- pending
+```
+
+Immediate internal dependencies: CanonicalAllSizeSurplusAndDepthIdentities, YoungParabolicGaussianSampling.
+
+Existing repository dependencies: none.
+
+Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+
+Files: [proof](FockCounterexample/CanonicalPaidPostorderConfigurationSampling.lean), [compilation evidence](evidence/CanonicalPaidPostorderConfigurationSampling-compile.json).
+
+## CanonicalAllSizeFockShiftIdentities: Canonical Fock shift identities
+
+Main result; pending.
+
+### Article
+
+All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. The operators $q_i^{(a)}$ are $K$-linear and commute for all nodes
+and nonnegative indices. They satisfy $q_i^{(0)}=\mathrm{id}$,
+$q_i^{(a)}(1)=0$ for $a>0$, and, for $a,m\geq0$,
+\begin{equation}\label{eq:full-shift-contraction}
+ q_i^{(a)}(h_{j,m}f)=
+  \sum_{r=0}^{\min(a,m)}
+        c_{ijr}h_{j,m-r}q_i^{(a-r)}(f).
+\end{equation}
+They lower weighted degree by~$a$; the Schur creation and
+annihilation operators raise and lower degree by $|\lambda|$.
+Consequently every matching vector in
+\eqref{eq:all-size-vector} has degree~$n$, and each
+$\Sigma_{i,n}$ is a $K$-linear endomorphism of~$\mathcal F_n$.
+In particular \eqref{eq:full-shift-contraction} is the source's
+same-node, positive adjacent-node and distant-node relation.
+
+[English v3 appendixA, Canonical Fock shift identities (lem:fock-shifts); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page9.](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=9)
+
+### Alphabeta Math
+
+No Alphabeta Math source recorded.
+
+### Lean statement
+
+```lean
+-- pending
+```
+
+Immediate internal dependencies: none.
+
+Existing repository dependencies: none.
+
+Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+
+Files: [proof](FockCounterexample/CanonicalAllSizeFockShiftIdentities.lean), [compilation evidence](evidence/CanonicalAllSizeFockShiftIdentities-compile.json).
+
+## OriginalAllSizeInheritedTemperleyLiebConjectureRefutation: Uniform negation of the full all-size assertion
+
+Main result; pending.
+
+### Article
+
+All notation and definitions are those of Definition4 in the same v3 English appendix: every positive n, all crossingless perfect matchings on2npoints, intervalforest, attainedcontent, exact finite Young-parabolic Gaussianword sums, canonicalpaidpostorder rule, explicit free creation-polynomial space and source coefficient-shift operators. Read Definition4 in full; do not use opaque supplied construction/fence/weight functions. For every nonzero commutative unital complex algebra~$K$, every
+$t,A\in K^\times$, and each $\varepsilon\in\{1,2\}$,
+\[
+             \neg\mathcal C_\varepsilon(K,t,A).
+\] Complete positive target is Definition9 in the fixed ambient context, not merely preservation or arbitrary families: In the fixed context and mode above put
+$\delta=-(A^2+A^{-2})$. Let
+$\mathcal C_\varepsilon(K,t,A)$ be the assertion that, for
+\emph{every} $n\geq1$, there exist endomorphisms
+\[
+ U_i\in\operatorname{End}_K(W_{n,\varepsilon}(K,t)),
+ \qquad 1\leq i\leq2n-1,
+\]
+satisfying all Temperley--Lieb relations
+\[
+ U_i^2=\delta U_i,\quad
+ U_iU_{i+1}U_i=U_i,\quad U_{i+1}U_iU_{i+1}=U_{i+1},\quad
+ U_iU_j=U_jU_i\ (|i-j|>1),
+\]
+whenever the indices are defined, and the exact compatibility
+\begin{equation}\label{eq:full-tl-square}
+ \Sigma_{i,n}\circ\iota_n
+   =\iota_n\circ(AU_i+A^{-1}\mathrm{id}),
+ \qquad
+ \iota_n:W_{n,\varepsilon}(K,t)\hookrightarrow\mathcal F_n.
+\end{equation}
+Equivalently these maps give a unital representation of the
+presented TL algebra, with the source's page~79 assignment
+$\pi_A(\sigma_i)=AU_i+A^{-1}\mathrm{id}$.
+The primary displayed-rule assertion is
+$\mathcal C_1(K,t,A)$; mode~$2$ records the worked-example reading. Ambient context parameters K,t,A are fixed inside the positive source assertion C. The stronger negative theorem is proved for EVERY context; do not instead prove only the negation of a strengthened universal positive context assertion. The full positive predicate and all construction/operator functions must be explicit/exportable for the original LeftToSolve all-size statement. Preserve every n, node, matching and TL relation. Use primary literal theta mode1, and retain worked-mode2 companion. No arbitrary vector assignment or supplied admissibility/outcome predicate.
+
+[English v3 appendixA, Uniform negation of the full all-size assertion (thm:full-context-negation); Definition4/9 as applicable. Included appendix SHA2568961e45335cd3d0d751f38c519ffdbc47445989c2a0a7bc5bd642eb0953eaa89; full11page PDF SHA25647218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b. Both independent v3 English/source reviews ACCEPT. PDF page10.](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf#page=10)
+
+### Alphabeta Math
+
+No Alphabeta Math source recorded.
+
+### Lean statement
+
+```lean
+-- pending
+```
+
+Immediate internal dependencies: CanonicalAllSizeSurplusAndDepthIdentities, YoungParabolicGaussianSampling, CanonicalPaidPostorderConfigurationSampling, CanonicalAllSizeFockShiftIdentities, FourEndpointCrossinglessMatchings.
+
+Existing repository dependencies: none.
+
+Immediate external dependencies: none declared (see [ledger](EXTERNAL_PROOFS.md)); mathlib is imported as the base library.
+
+Files: [proof](FockCounterexample/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation.lean), [compilation evidence](evidence/OriginalAllSizeInheritedTemperleyLiebConjectureRefutation-compile.json).

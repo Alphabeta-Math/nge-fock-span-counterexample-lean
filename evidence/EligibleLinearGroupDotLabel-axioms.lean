@@ -1,0 +1,2 @@
+import FockCounterexample.EligibleLinearGroupDotLabel
+#print axioms EligibleLinearGroupDotLabel

@@ -1,0 +1,140 @@
+PowerSeries.coeff_invOfUnit.{u_1} {R : Type u_1} [Ring R] (n : ℕ) (φ : PowerSeries R) (u : Rˣ) :
+  (PowerSeries.coeff n) (φ.invOfUnit u) =
+    if n = 0 then ↑u⁻¹
+    else
+      -↑u⁻¹ *
+        ∑ x ∈ Finset.antidiagonal n,
+          if x.2 < n then (PowerSeries.coeff x.1) φ * (PowerSeries.coeff x.2) (φ.invOfUnit u) else 0
+PowerSeries.mul_invOfUnit.{u_1} {R : Type u_1} [Ring R] (φ : PowerSeries R) (u : Rˣ)
+  (h : PowerSeries.constantCoeff φ = ↑u) : φ * φ.invOfUnit u = 1
+PowerSeries.coeff_mul.{u_1} {R : Type u_1} [Semiring R] (n : ℕ) (φ ψ : PowerSeries R) :
+  (PowerSeries.coeff n) (φ * ψ) = ∑ p ∈ Finset.antidiagonal n, (PowerSeries.coeff p.1) φ * (PowerSeries.coeff p.2) ψ
+MvPolynomial.algebraTensorAlgEquiv_tmul.{u, u_1, u_4} (R : Type u) [CommSemiring R] {σ : Type u_1} (A : Type u_4)
+  [CommSemiring A] [Algebra R A] (a : A) (p : MvPolynomial σ R) :
+  (MvPolynomial.algebraTensorAlgEquiv R A) (a ⊗ₜ[R] p) = a • (MvPolynomial.map (algebraMap R A)) p
+LinearMap.baseChange_tmul.{u_1, u_2, u_4, u_5} {R : Type u_1} {A : Type u_2} {M : Type u_4} {N : Type u_5}
+  [CommSemiring R] [Semiring A] [Algebra R A] [AddCommMonoid M] [AddCommMonoid N] [Module R M] [Module R N]
+  (f : M →ₗ[R] N) (a : A) (x : M) : (LinearMap.baseChange A f) (a ⊗ₜ[R] x) = a ⊗ₜ[R] f x
+Module.Basis.constr_basis.{u_5, u_7, u_8, u_9, u_10} {M' : Type u_5} [AddCommMonoid M'] {ι : Type u_7} {R : Type u_8}
+  {M : Type u_9} [Semiring R] [AddCommMonoid M] [Module R M] (b : Module.Basis ι R M) [Module R M'] (S : Type u_10)
+  [Semiring S] [Module S M'] [SMulCommClass R S M'] (f : ι → M') (i : ι) : ((b.constr S) f) (b i) = f i
+MvPolynomial.induction_on'.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {P : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (monomial : ∀ (u : σ →₀ ℕ) (a : R), P ((MvPolynomial.monomial u) a))
+  (add : ∀ (p q : MvPolynomial σ R), P p → P q → P (p + q)) : P p
+MvPolynomial.isWeightedHomogeneous_X.{u_1, u_2, u_3} (R : Type u_1) {M : Type u_2} [CommSemiring R] {σ : Type u_3}
+  [AddCommMonoid M] (w : σ → M) (i : σ) : MvPolynomial.IsWeightedHomogeneous w (MvPolynomial.X i) (w i)
+MvPolynomial.IsWeightedHomogeneous.mul.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3}
+  [AddCommMonoid M] {φ ψ : MvPolynomial σ R} {m n : M} {w : σ → M} (hφ : MvPolynomial.IsWeightedHomogeneous w φ m)
+  (hψ : MvPolynomial.IsWeightedHomogeneous w ψ n) : MvPolynomial.IsWeightedHomogeneous w (φ * ψ) (m + n)
+MvPolynomial.aeval_X_left_apply.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) :
+  (MvPolynomial.aeval MvPolynomial.X) p = p
+MvPolynomial.aeval_X.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  [Algebra R S₁] (f : σ → S₁) (s : σ) : (MvPolynomial.aeval f) (MvPolynomial.X s) = f s
+MvPolynomial.rename_injective.{u_1, u_2, u_4} {σ : Type u_1} {τ : Type u_2} {R : Type u_4} [CommSemiring R] (f : σ → τ)
+  (hf : Function.Injective f) : Function.Injective ⇑(MvPolynomial.rename f)
+MvPolynomial.coeff_map.{u, v, u_1} {R : Type u} {S₁ : Type v} {σ : Type u_1} [CommSemiring R] [CommSemiring S₁]
+  (f : R →+* S₁) (p : MvPolynomial σ R) (m : σ →₀ ℕ) : ((MvPolynomial.map f) p).coeff m = f (p.coeff m)
+Submodule.span_union.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M]
+  (s t : Set M) : Submodule.span R (s ∪ t) = Submodule.span R s ⊔ Submodule.span R t
+Submodule.span_induction.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M]
+  {s : Set M} {p : (x : M) → x ∈ Submodule.span R s → Prop} (mem : ∀ (x : M) (h : x ∈ s), p x ⋯) (zero : p 0 ⋯)
+  (add : ∀ (x y : M) (hx : x ∈ Submodule.span R s) (hy : y ∈ Submodule.span R s), p x hx → p y hy → p (x + y) ⋯)
+  (smul : ∀ (a : R) (x : M) (hx : x ∈ Submodule.span R s), p x hx → p (a • x) ⋯) {x : M} (hx : x ∈ Submodule.span R s) :
+  p x hx
+Submodule.mem_map_of_mem.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  [RingHomSurjective σ₁₂] {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {r : M} (h : r ∈ p) : f r ∈ Submodule.map f p
+Submodule.map_le_iff_le_comap.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5}
+  [Semiring R] [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂}
+  [RingHomSurjective σ₁₂] {f : M →ₛₗ[σ₁₂] M₂} {p : Submodule R M} {q : Submodule R₂ M₂} :
+  Submodule.map f p ≤ q ↔ p ≤ Submodule.comap f q
+LinearMap.mem_ker.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂}
+  {y : M} : y ∈ f.ker ↔ f y = 0
+SimpleGraph.Subgraph.isPerfectMatching_iff.{u_1} {V : Type u_1} {G : SimpleGraph V} {M : G.Subgraph} :
+  M.IsPerfectMatching ↔ ∀ (v : V), ∃! w, M.Adj v w
+SimpleGraph.Subgraph.mem_edgeSet.{u} {V : Type u} {G : SimpleGraph V} {G' : G.Subgraph} {v w : V} :
+  s(v, w) ∈ G'.edgeSet ↔ G'.Adj v w
+SimpleGraph.toSubgraph.{u} {V : Type u} {G : SimpleGraph V} (H : SimpleGraph V) (h : H ≤ G) : G.Subgraph
+SimpleGraph.edgeSet_fromEdgeSet.{u} {V : Type u} (s : Set (Sym2 V)) :
+  (SimpleGraph.fromEdgeSet s).edgeSet = s \ Sym2.diagSet
+Sym2.mk_eq_mk_iff.{u_1} {α : Type u_1} {p q : α × α} : s(p.1, p.2) = s(q.1, q.2) ↔ p = q ∨ p = q.swap
+LaurentPolynomial.T_add.{u_1} {R : Type u_1} [Semiring R] (m n : ℤ) :
+  LaurentPolynomial.T (m + n) = LaurentPolynomial.T m * LaurentPolynomial.T n
+LaurentPolynomial.eval₂_T.{u_1, u_3} {R : Type u_1} [CommSemiring R] {S : Type u_3} [CommSemiring S] (f : R →+* S)
+  (x : Sˣ) (n : ℤ) : (LaurentPolynomial.eval₂ f x) (LaurentPolynomial.T n) = ↑(x ^ n)
+Polynomial.toLaurent_injective.{u_1} {R : Type u_1} [Semiring R] : Function.Injective ⇑Polynomial.toLaurent
+RatFunc.X_ne_zero.{u} {K : Type u} [Field K] : RatFunc.X ≠ 0
+Fintype.card_perm.{u_1} {α : Type u_1} [DecidableEq α] [Fintype α] :
+  Fintype.card (Equiv.Perm α) = (Fintype.card α).factorial
+MackeyDiagrams.Diagram.eval_linearUpDot_single.{u, v} {U : Type u} [Group U] {K H : Subgroup U} {R : Type v}
+  [CommSemiring R] {a b : MackeyDiagrams.ConjEmbedding H K} (c : MackeyDiagrams.Dot a b →₀ R) (x : ↥K) :
+  (MackeyDiagrams.Diagram.linearUpDot c).eval.toLinearMap (Finsupp.single x 1) =
+    (List.map (fun d => c d • Finsupp.single (x * d.element) 1) c.support.toList).sum
+MackeyDiagrams.Diagram.eval_linearDownDot_single.{u, v} {U : Type u} [Group U] {K H : Subgroup U} {R : Type v}
+  [CommSemiring R] {a b : MackeyDiagrams.ConjEmbedding H K} (c : MackeyDiagrams.Dot a b →₀ R) (x : ↥K) :
+  (MackeyDiagrams.Diagram.linearDownDot c).eval.toLinearMap (Finsupp.single x 1) =
+    (List.map (fun d => c d • Finsupp.single (d.element⁻¹ * x) 1) c.support.toList).sum
+MackeyDiagrams.Biset.Hom.ofFunction_single.{u, v} {R : Type v} [CommSemiring R] {K H : Type u} [Group K] [Group H]
+  {X Y : MackeyDiagrams.Biset K H} (f : X.carrier → Y.carrier)
+  (hf : ∀ (g : K × H) (x : X.carrier), f (X.act g x) = Y.act g (f x)) (x : X.carrier) (r : R) :
+  (MackeyDiagrams.Biset.Hom.ofFunction f hf).toLinearMap (Finsupp.single x r) = Finsupp.single (f x) r
+MackeyDiagrams.Generator.mixedEquiv.{u} {U : Type u} [Group U] {H K G : Subgroup U}
+  (a : MackeyDiagrams.ConjEmbedding K G) (b : MackeyDiagrams.ConjEmbedding H G) :
+  ((MackeyDiagrams.Biset.restriction a).tensor (MackeyDiagrams.Biset.induction b)).carrier ≃ ↥G
+MackeyDiagrams.Generator.ordinaryCup.{u, v} {U : Type u} [Group U] (R : Type v) [CommSemiring R] {A B : Subgroup U}
+  (a : MackeyDiagrams.ConjEmbedding A B) :
+  MackeyDiagrams.Biset.Hom R (MackeyDiagrams.Biset.regular ↥A)
+    ((MackeyDiagrams.Biset.restriction a).tensor (MackeyDiagrams.Biset.induction a))
+MackeyDiagrams.Generator.multiplicationCap.{u, v} {U : Type u} [Group U] (R : Type v) [CommSemiring R]
+  {A B : Subgroup U} (a : MackeyDiagrams.ConjEmbedding A B) :
+  MackeyDiagrams.Biset.Hom R ((MackeyDiagrams.Biset.induction a).tensor (MackeyDiagrams.Biset.restriction a))
+    (MackeyDiagrams.Biset.regular ↥B)
+'MackeyDiagrams.Diagram.eval_linearUpDot_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Diagram.eval_linearDownDot_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Generator.mixedEquiv' depends on axioms: [propext, Quot.sound]
+'MackeyDiagrams.Generator.ordinaryCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Generator.multiplicationCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Polynomial.coeff_C_mul_X_pow.{u} {R : Type u} [Semiring R] (x : R) (k n : ℕ) :
+  (Polynomial.C x * Polynomial.X ^ k).coeff n = if n = k then x else 0
+Polynomial.lcoeff.{u} (R : Type u) [Semiring R] (n : ℕ) : Polynomial R →ₗ[R] R
+PowerSeries.constantCoeff_mk.{u_1} {R : Type u_1} [Semiring R] {f : ℕ → R} :
+  PowerSeries.constantCoeff (PowerSeries.mk f) = f 0
+MvPolynomial.algebraTensorAlgEquiv_symm_map.{u, u_1, u_4} (R : Type u) [CommSemiring R] {σ : Type u_1} (A : Type u_4)
+  [CommSemiring A] [Algebra R A] (x : MvPolynomial σ R) :
+  (MvPolynomial.algebraTensorAlgEquiv R A).symm ((MvPolynomial.map (algebraMap R A)) x) = 1 ⊗ₜ[R] x
+MvPolynomial.smul_eq_C_mul.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] (p : MvPolynomial σ R) (a : R) :
+  a • p = MvPolynomial.C a * p
+MvPolynomial.induction_on.{u, u_1} {R : Type u} {σ : Type u_1} [CommSemiring R] {motive : MvPolynomial σ R → Prop}
+  (p : MvPolynomial σ R) (C : ∀ (a : R), motive (MvPolynomial.C a))
+  (add : ∀ (p q : MvPolynomial σ R), motive p → motive q → motive (p + q))
+  (mul_X : ∀ (p : MvPolynomial σ R) (n : σ), motive p → motive (p * MvPolynomial.X n)) : motive p
+LaurentPolynomial.T_zero.{u_1} {R : Type u_1} [Semiring R] : LaurentPolynomial.T 0 = 1
+LaurentPolynomial.eval₂_toLaurent.{u_1, u_3} {R : Type u_1} [CommSemiring R] {S : Type u_3} [CommSemiring S]
+  (f : R →+* S) (x : Sˣ) (p : Polynomial R) :
+  (LaurentPolynomial.eval₂ f x) (Polynomial.toLaurent p) = Polynomial.eval₂ f (↑x) p
+LaurentPolynomial.eval₂_T_n.{u_1, u_3} {R : Type u_1} [CommSemiring R] {S : Type u_3} [CommSemiring S] (f : R →+* S)
+  (x : Sˣ) (n : ℕ) : (LaurentPolynomial.eval₂ f x) (LaurentPolynomial.T ↑n) = ↑x ^ n
+LaurentPolynomial.eval₂_T_neg_n.{u_1, u_3} {R : Type u_1} [CommSemiring R] {S : Type u_3} [CommSemiring S] (f : R →+* S)
+  (x : Sˣ) (n : ℕ) : (LaurentPolynomial.eval₂ f x) (LaurentPolynomial.T (-↑n)) = ↑x⁻¹ ^ n
+RatFunc.algebraMap_injective.{u} (K : Type u) [CommRing K] [IsDomain K] :
+  Function.Injective ⇑(algebraMap (Polynomial K) (RatFunc K))
+IsLocalization.lift_injective_iff.{u_1, u_2, u_3} {R : Type u_1} [CommSemiring R] {M : Submonoid R} {S : Type u_2}
+  [CommSemiring S] [Algebra R S] {P : Type u_3} [CommSemiring P] [IsLocalization M S] {g : R →+* P}
+  (hg : ∀ (y : ↥M), IsUnit (g ↑y)) :
+  Function.Injective ⇑(IsLocalization.lift hg) ↔ ∀ (x y : R), (algebraMap R S) x = (algebraMap R S) y ↔ g x = g y
+Equiv.swap_mul_self.{u_4} {α : Type u_4} [DecidableEq α] (i j : α) : Equiv.swap i j * Equiv.swap i j = 1
+Subgroup.topEquiv.{u_1} {G : Type u_1} [Group G] : ↥⊤ ≃* G
+MonoidAlgebra.basis.{u_7, u_8} (R : Type u_7) (k : Type u_8) [Semiring k] : Module.Basis R k (MonoidAlgebra k R)
+MonoidAlgebra.coeffLinearEquiv.{u_1, u_2, u_3} (R : Type u_1) {S : Type u_2} {M : Type u_3} [Semiring R] [Semiring S]
+  [Module R S] : MonoidAlgebra S M ≃ₗ[R] M →₀ S
+MackeyDiagrams.AlgebraUpDot.eval_apply.{u, v} {U : Type u} [Group U] {H G : Subgroup U} {R : Type v} [CommSemiring R]
+  {a b : MackeyDiagrams.ConjEmbedding H G} (d : MackeyDiagrams.AlgebraUpDot R a b) (x : ↥G →₀ R) :
+  d.eval.toLinearMap x = (MonoidAlgebra.ofCoeff x * d.label).coeff
+MackeyDiagrams.Biset.actLinear_single.{u, v} (R : Type v) [CommSemiring R] {K H : Type u} [Group K] [Group H]
+  (X : MackeyDiagrams.Biset K H) (g : K × H) (x : X.carrier) (r : R) :
+  (MackeyDiagrams.Biset.actLinear R X g) (Finsupp.single x r) = Finsupp.single (X.act g x) r
+LinearIndependent.update.{u', u_2, u_4} {ι : Type u'} {R : Type u_2} {M : Type u_4} [DecidableEq ι] [CommRing R]
+  [AddCommGroup M] [Module R M] {f : ι → M} (hf : LinearIndependent R f) (i : ι) (m : M)
+  (hg : ∃ r ∈ nonZeroDivisors R, ∃ l, l i ∈ nonZeroDivisors R ∧ r • m = (Finsupp.linearCombination R f) l) :
+  LinearIndependent R (Function.update f i m)

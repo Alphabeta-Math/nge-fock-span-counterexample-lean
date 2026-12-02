@@ -1,0 +1,34 @@
+{
+  "source_sha256": "abc9945e0c917ceeca7b348c1ad38b51b84eb1f217e647138e1bfe01e4062bfa",
+  "commands": [
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "-o",
+      ".lake/build/lib/lean/FockCounterexample/CoefficientCertificateOfNoninvariance.olean",
+      "FockCounterexample/CoefficientCertificateOfNoninvariance.lean"
+    ],
+    [
+      "bash",
+      "/home/lazyinspirit/Projects/workflow-engines/tools/lean-workflow/compile-with-slot.sh",
+      "/run/user/1000/leanworkflow-bdf33654f5ce89cb.compile.lock",
+      "/home/lazyinspirit/.elan/toolchains/leanprover--lean4---v4.36.0-rc2/bin/lean",
+      "-j1",
+      "evidence/CoefficientCertificateOfNoninvariance-axioms.lean"
+    ]
+  ],
+  "build": {
+    "code": 0,
+    "output": ""
+  },
+  "axioms": {
+    "code": 0,
+    "output": "'CoefficientCertificateOfNoninvariance' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "ok": true,
+  "workspace_sha256": "56506208034478d577762072549fc154c0f9715c9253e2395ee6d00b2b331712",
+  "olean_sha256": "0c0cdf0e8871512652c082fa179d931c023a7794d2584e2846e9bba54bd82ccb"
+}

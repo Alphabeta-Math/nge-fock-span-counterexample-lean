@@ -1,0 +1,2 @@
+import FockCounterexample.TwoAnnihilationContractionAndAlternatingSplit
+#print axioms TwoAnnihilationContractionAndAlternatingSplit

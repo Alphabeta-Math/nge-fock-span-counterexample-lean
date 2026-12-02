@@ -13,3 +13,7 @@ name = "FockCounterexample"
 [[lean_lib]]
 name = "MackeyDiagrams"
 srcDir = "vendor/mackey-core"
+
+[[lean_lib]]
+name = "Proofs"
+srcDir = "vendor/mackey-core"

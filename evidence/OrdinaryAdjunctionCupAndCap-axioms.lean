@@ -1,0 +1,2 @@
+import FockCounterexample.OrdinaryAdjunctionCupAndCap
+#print axioms OrdinaryAdjunctionCupAndCap

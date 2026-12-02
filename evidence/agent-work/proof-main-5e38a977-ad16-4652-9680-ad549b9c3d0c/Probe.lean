@@ -1,0 +1,36 @@
+import Mathlib.Basic.Complex.Basic
+import MackeyDiagrams.AlgebraDot
+import FockCounterexample.EligibleLinearGroupDotLabel
+import Mathlib.Data.Fintype.Perm
+import Mathlib.Tactic.Module
+
+#check Equiv.swap_mul_self
+#check Equiv.swap_apply_left
+#check Fintype.card_perm
+#check Fintype.card_congr
+#check Subgroup.topEquiv
+#check Equiv.ofBijective
+#check Fintype.bijective_iff_injective_and_card
+#check Fintype.bijective_iff_injective
+#check Fintype.bijective_iff_surjective_and_card
+#check Fintype.equivFinOfCardEq
+#check Function.Bijective.of_injective_of_fintype_card_le
+#check MonoidAlgebra.basis
+#check Module.Basis.reindex_apply
+#check MonoidAlgebra.single_mul_single
+#check MonoidAlgebra.single_one
+#check MonoidAlgebra.single_one_one
+#check MonoidAlgebra.lsingle
+#check Submodule.mem_span_singleton
+#check Submodule.disjoint_def
+#check codisjoint_iff
+#check IsCompl.mk
+#check Fin.sum_univ_two
+#check fin_cases
+#check Fin.cases
+#check Finsupp.sum_add_index'
+#check Finsupp.sum_single_index
+#check Finsupp.single_neg
+#check Subgroup.mem_bot
+#check EligibleLinearGroupDotLabel
+#print axioms EligibleLinearGroupDotLabel

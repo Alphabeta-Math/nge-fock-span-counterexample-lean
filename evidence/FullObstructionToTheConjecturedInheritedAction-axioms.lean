@@ -1,0 +1,2 @@
+import FockCounterexample.FullObstructionToTheConjecturedInheritedAction
+#print axioms FullObstructionToTheConjecturedInheritedAction

@@ -1,0 +1,2 @@
+import FockCounterexample.CreationPolynomialIndependence
+#print axioms CreationPolynomialIndependence

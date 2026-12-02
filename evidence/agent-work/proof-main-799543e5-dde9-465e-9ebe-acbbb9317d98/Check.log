@@ -1,0 +1,24 @@
+'OrdinaryAdjunctionCupAndCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+MackeyDiagrams.Generator.ordinaryCup.{u, v} {U : Type u} [Group U] (R : Type v) [CommSemiring R] {A B : Subgroup U}
+  (a : MackeyDiagrams.ConjEmbedding A B) :
+  MackeyDiagrams.Biset.Hom R (MackeyDiagrams.Biset.regular ↥A)
+    ((MackeyDiagrams.Biset.restriction a).tensor (MackeyDiagrams.Biset.induction a))
+MackeyDiagrams.Generator.multiplicationCap.{u, v} {U : Type u} [Group U] (R : Type v) [CommSemiring R]
+  {A B : Subgroup U} (a : MackeyDiagrams.ConjEmbedding A B) :
+  MackeyDiagrams.Biset.Hom R ((MackeyDiagrams.Biset.induction a).tensor (MackeyDiagrams.Biset.restriction a))
+    (MackeyDiagrams.Biset.regular ↥B)
+MackeyDiagrams.Generator.mixedEquiv.{u} {U : Type u} [Group U] {H K G : Subgroup U}
+  (a : MackeyDiagrams.ConjEmbedding K G) (b : MackeyDiagrams.ConjEmbedding H G) :
+  ((MackeyDiagrams.Biset.restriction a).tensor (MackeyDiagrams.Biset.induction b)).carrier ≃ ↥G
+MackeyDiagrams.Biset.Hom.ofFunction_single.{u, v} {R : Type v} [CommSemiring R] {K H : Type u} [Group K] [Group H]
+  {X Y : MackeyDiagrams.Biset K H} (f : X.carrier → Y.carrier)
+  (hf : ∀ (g : K × H) (x : X.carrier), f (X.act g x) = Y.act g (f x)) (x : X.carrier) (r : R) :
+  (MackeyDiagrams.Biset.Hom.ofFunction f hf).toLinearMap (Finsupp.single x r) = Finsupp.single (f x) r
+MackeyDiagrams.Biset.actLinear_single.{u, v} (R : Type v) [CommSemiring R] {K H : Type u} [Group K] [Group H]
+  (X : MackeyDiagrams.Biset K H) (g : K × H) (x : X.carrier) (r : R) :
+  (MackeyDiagrams.Biset.actLinear R X g) (Finsupp.single x r) = Finsupp.single (X.act g x) r
+'MackeyDiagrams.Generator.ordinaryCup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Generator.multiplicationCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Generator.mixedEquiv' depends on axioms: [propext, Quot.sound]
+'MackeyDiagrams.Biset.Hom.ofFunction_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MackeyDiagrams.Biset.actLinear_single' depends on axioms: [propext, Classical.choice, Quot.sound]

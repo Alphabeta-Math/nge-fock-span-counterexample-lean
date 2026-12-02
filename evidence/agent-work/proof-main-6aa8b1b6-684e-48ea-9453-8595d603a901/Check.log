@@ -1,0 +1,4 @@
+'FourEndpointCrossinglessMatchings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourEndpointMarkedCrossConfigurations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CreationPolynomialFockRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActualPrescribedMatchingVectors' depends on axioms: [propext, Classical.choice, Quot.sound]
