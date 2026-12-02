@@ -1,0 +1,6 @@
+{
+  "ids": [
+    "ContractionsAndBraidImage"
+  ],
+  "reason": "V2 source correction of actual matching construction; braid image itself unchanged, but fresh-review this retained consumer against the corrected source-defined vA and both grading modes. Changed endpoints were separately returned to native translation with repair-source."
+}

@@ -23,10 +23,14 @@ representation. As specified in that thesis's Section 3.1, this requires
 preservation by its Section 3.5 braid operators. We disprove this
 requirement with the two matchings on four points. Their vectors are
 $p_1p_3\vac$ and
-$(p_1p_2+p_2p_3+t^{-1}p_2^{(2)}+t p_2^{(1,1)})\vac$.
-The specified operator $\Sigma_{2,2}$ sends the first outside their span.
-A coefficient functional vanishes on both vectors and takes the value
-$2$ on that image, over $\mathbb C[t,t^{-1}]$ and its fraction field.
+$(p_1p_2+p_2p_3+t^{-1}p_2^{(2)}+c p_2^{(1,1)})\vac$.
+The source's displayed grading rule gives $c=1$, whereas its worked
+example's simplified exponents give $c=t$. Isolating the symmetric
+two-strand coefficient gives one linear functional that vanishes on
+these vectors for every $c\in\mathbb C[t,t^{-1}]$ and takes the
+constant value $2$ on $\Sigma_{2,2}(p_1p_3\vac)$. Thus the image lies
+outside the span under both source readings, over
+$\mathbb C[t,t^{-1}]$ and its fraction field.
 Xiao's bimodule string-diagram language is used to organize the
 creation--annihilation contractions and the two-strand symmetric and
 alternating projector split. The generalized parabolic Mackey theorem
@@ -60,6 +64,12 @@ actions. Such an action does not establish the proposed compatibility
 with the operators defined in the thesis. Nor do we claim a separate
 resolution of the Jones-polynomial proposal, Conjecture 3.6.5, after
 changing its matching vectors or operators.
+
+The necessary implication used here is ordinary submodule typing:
+if an ambient linear operator restricts, through inclusion, to an
+endomorphism of a submodule, it preserves that submodule. We apply
+this implication to the actual four-point span and the prescribed
+middle operator. No choice of a Jones parameter is needed.
 
 \section{Conventions and the two-strand diagram language}
 Use the source's positive adjacent-node Heisenberg relation, printed
@@ -120,9 +130,10 @@ assumed faithful diagram evaluation.
  \node at (7,-.4) {$E$ channel};
 \end{tikzpicture}
 \end{center}
-This language makes the two degree-two channels visible and prevents
-their coefficients from being merged. The calculation itself is given
-algebraically as well.
+This language makes the two degree-two channels visible. We will
+project onto the symmetric channel and annihilate the alternating
+one, whose grading is inconsistent in the source. The calculation
+is given algebraically as well.
 
 \section{The complete four-endpoint matching calculation}
 There are exactly two crossingless perfect matchings on four ordered
@@ -150,13 +161,15 @@ forced.
 \end{tikzpicture}
 \end{center}
 
-\begin{lemma}[The actual prescribed matching vectors]\label{lem:vectors}
-Applying Section 3.6's marked-cross and spreading-polynomial
-prescription gives
+\begin{lemma}[The prescribed vectors under both source readings]\label{lem:vectors}
+Applying Section 3.6's marked-cross prescription gives
 \begin{equation}\label{eq:vectors}
- v_A=xz,\qquad v_B=xy+yz+t^{-1}H+tE.
+ v_A=xz,\qquad v_B(c)=xy+yz+t^{-1}H+cE.
 \end{equation}
-Consequently $W_2=\R v_A+\R v_B$.
+The displayed grading rule gives $c=1$. Applying the grading used
+by the worked example's simplified exponents gives $c=t$.
+For either reading the complete matching span is
+$W_2(c)=\R v_A+\R v_B(c)$.
 \end{lemma}
 \begin{proof}
 \textbf{Step 1.} For $A$, each short arc meets only its single
@@ -174,12 +187,17 @@ other configurations with two different indices.
 There is one cross on each arc, and the two depths are 0 and 1, so
 the total depth is 1. Its configuration-count Gaussian factor is 1.
 The two-box symmetric and alternating shapes have major-index
-polynomials 1 and $t$. The prescription substitutes $t^2$ in this
-factor and multiplies by $t^{-1}$. Thus the two separate Schur terms
-are $t^{-1}H$ and $tE$, rather than a single scalar multiple of
-$H+E$ at general $t$. These exhaust the configurations and give
-\eqref{eq:vectors}. Exhaustion of the two matchings proves the last
-assertion.
+polynomials 1 and $t$. The displayed definition on printed page90
+is $\theta(t)\phi(t^2)t^{-\ell}$. It therefore gives
+$t^{-1}H+E$. The worked alternating example on that same page has
+simplified exponents consistent with $\theta(t^2)\phi(t^2)t^{-\ell}$,
+which instead gives $t^{-1}H+tE$. This is an internal grading
+discrepancy in the source; it changes neither the marked configurations
+nor the symmetric coefficient $t^{-1}$.
+These exhaust the configurations and give \eqref{eq:vectors} under
+the respective readings. Exhaustion of the two matchings proves the
+span assertion. The obstruction below works uniformly in $c$, so
+choosing between these readings is unnecessary.
 \end{proof}
 
 \section{The specified braid image}
@@ -242,8 +260,9 @@ an invertible change of the last two coordinates. The same statements
 hold over $\mathbb C(t)$.
 
 \begin{theorem}[Full obstruction to the conjectured inherited action]\label{thm:obstruction}
-The operator $\Sigma_{2,2}$ does not preserve the span of the
-prescribed vectors of crossingless matchings on four points.
+For every $c\in\R$, the operator $\Sigma_{2,2}$ does not preserve
+$W_2(c)=\R v_A+\R v_B(c)$. In particular this holds for the
+prescribed four-point vectors under both source readings.
 Consequently Nge's Conjecture 3.6.4, with the inherited-action
 meaning specified in Section 3.1 of the thesis, is false.
 \end{theorem}
@@ -251,38 +270,43 @@ meaning specified in Section 3.1 of the thesis, is false.
 \textbf{Step 1.} On the full creation-polynomial space define the
 $\R$-linear coefficient functional
 \begin{equation}\label{eq:certificate}
- L(f)=\coeff{y^2}f-t\coeff{xy}f.
+ L(f)=t^2\bigl(\coeff{H}f+\coeff{y^2}f\bigr)-t\coeff{xy}f.
 \end{equation}
 Here every other creation variable has exponent zero in the indicated
 monomial. Thus the coefficients are unambiguous even in the full
-polynomial ring.
+polynomial ring. Since $E=y^2-H$, the functional vanishes on $E$;
+the sum of the $H$ and $y^2$ coordinates extracts the symmetric
+two-strand coefficient.
 
 \textbf{Step 2.} From Lemma~\ref{lem:vectors} and $E=y^2-H$,
 \[
- L(v_A)=0,\qquad L(v_B)=t-t=0.
+ L(v_A)=0,\qquad
+ L(v_B(c))=t^2\bigl((t^{-1}-c)+c\bigr)-t=0.
 \]
-Linearity implies that $L$ vanishes on all of $W_2$, including after
+Linearity implies that $L$ vanishes on all of $W_2(c)$, including after
 extension of scalars to $\mathbb C(t)$.
 
 \textbf{Step 3.} Lemma~\ref{lem:image} gives
 \[
- L(\Sigma_{2,2}v_A)=1-t(-t^{-1})=2\ne0.
+ L(\Sigma_{2,2}v_A)
+ =t^2\bigl((t^{-2}-1)+1\bigr)-t(-t^{-1})=2\ne0.
 \]
-Since $v_A\in W_2$, this is a concrete failure of
-$\Sigma_{2,2}(W_2)\subseteq W_2$. It contradicts the necessary
+Since $v_A\in W_2(c)$, this is a concrete failure of
+$\Sigma_{2,2}(W_2(c))\subseteq W_2(c)$. It contradicts the necessary
 condition \eqref{eq:original} of the original universal conjecture.
 The constant nonzero certificate also shows failure at every nonzero
-complex specialization of $t$ under the same prescribed realization.
+complex specialization of $t$ under both prescribed readings.
 \end{proof}
 
 At $t=1$ the calculation is particularly transparent:
 \[
- v_A=xz,\quad v_B=y(x+y+z),\quad
+ v_A=xz,\quad v_B(1)=y(x+y+z),\quad
  \Sigma_{2,2}v_A=(x-y)(z-y).
 \]
 The coefficient of $y^2$ in the last expression is $1$, whereas
 its coefficient of $xy$ is $-1$; all vectors in the matching span
-have those two coefficients equal. This specialization is an
+have those two coefficients equal. Both source readings agree at
+$t=1$. This specialization is an
 illustration of the generic certificate, not its sole justification.
 
 \section{Status, theory use, and verification scope}
@@ -298,11 +322,17 @@ and posting status, not an exhaustive worldwide priority guarantee.
 Xiao's contribution used here is the organized calculus of eligible
 linear group dots, adjunction contractions, and the symmetric and
 alternating two-strand projectors. The distinction between the two
-channels exposes the incompatible coefficients in
+channels isolates the incompatible symmetric coefficients in
 \eqref{eq:vectors} and \eqref{eq:image}. All mathematical equalities
 required of the target action were derived from its own source
 relations. Neither a new generalized Mackey theorem nor a repaired
 Temperley--Lieb construction is asserted.
+
+This revision records the source's grading discrepancy and corrects
+an earlier version which followed only the worked example's simplified
+exponents. The revised certificate proves the same full disproof
+under the displayed definition as well. No original-case assumption
+is replaced by a choice of grading.
 
 English sources, exact computation checks, and the Lean translation
 and verification records belong together in the public repository

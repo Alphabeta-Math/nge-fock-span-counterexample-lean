@@ -1,0 +1,9 @@
+{
+  "id": "FourEndpointMarkedCrossConfigurations",
+  "portal": {
+    "statement": "Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization for three nodes, x=p1,y=p2,z=p3,H=p_2^(2),E=y^2-H. vA=xz, vB(c)=xy+yz+t^-1 H+cE. Original p90 displayed theta(t)phi(t^2)t^-ell gives c=1; worked simplified exponents instead give c=t. Both must be covered. Full ordinary creation-monomial coefficients have every other generator exponent zero. The actual crossingless matching A=(12)(34) has unique choices at lines1,3, depth0, Gaussian1. For B=(14)(23), inner arc meets only line2 and outer arc meets lines1,2,3. Outer choices1 or3 contribute xy or yz, depth0, Gaussian1. Middle choice contributes repeated line2 with totaldepth1, Gaussian1. The two standard shapes have major-index polynomials1 and t. Literal theta exponent1 and phi exponent2 give t^-1 H+E; worked theta exponent2 and phi exponent2 give t^-1H+tE. These exhaust all configurations. Derive both from the same marked-line/depth/count rule, parametrizing theta exponent or proving both cases explicitly; do not hardcode a presumed alternate vector without source connection.",
+    "locator": "English v2, sections1/3/5 as relevant; FourEndpointMarkedCrossConfigurations in corrected-endpoints-v2.md; original Nge printedp90 display and workedexample, p80 intendedaction, p91 conjecture.",
+    "url": "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#fourendpointmarkedcrossconfigurations"
+  },
+  "reason": "Independently reviewed v2 correction of real source p90 grading discrepancy and generated v1 worked-only interpretation. Literal theta(t), worked theta(t^2); preserve both using uniform c and corrected symmetric-channel functional. See english-independent-review-v2 and exact-computation-review-v2; preserve original attribution, require fresh native endpoint review."
+}

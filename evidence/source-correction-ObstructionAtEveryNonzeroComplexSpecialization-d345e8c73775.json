@@ -1,0 +1,14 @@
+{
+  "id": "ObstructionAtEveryNonzeroComplexSpecialization",
+  "previous": {
+    "statement": "It remains a nonzero certificate over C(t), and at every nonzero complex specialization in this same free realization.",
+    "locator": "Alphabeta project Research Portal, final independent English-manuscript review, proof verification item 5, complex specialization.",
+    "url": "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/2057a11fec96a2b1564dae02e33118d0e2b87562/docs/research/english-independent-review.md#L17"
+  },
+  "corrected": {
+    "statement": "Work over R=C[t,t^-1] in the actual free creation-polynomial Fock realization for three nodes, x=p1,y=p2,z=p3,H=p_2^(2),E=y^2-H. vA=xz, vB(c)=xy+yz+t^-1 H+cE. Original p90 displayed theta(t)phi(t^2)t^-ell gives c=1; worked simplified exponents instead give c=t. Both must be covered. Full ordinary creation-monomial coefficients have every other generator exponent zero. For every nonzero complex specialization t=u, and every complex c, vA=xz, vB=xy+yz+u^-1H+cE, w=xz-u^-1(xy+yz)+u^-2H+E. L_u(f)=u^2*(coeff_H f+coeff_(y^2) f)-u*coeff_(xy)f vanishes on vA,vB and gives2 on w. Thus actual Sigma does not preserve their complex span; in particular apply to both actual source readings c=1 and c=u. Match the specialized creation model/operator to the actual Laurent source construction.",
+    "locator": "English v2, sections1/3/5 as relevant; ObstructionAtEveryNonzeroComplexSpecialization in corrected-endpoints-v2.md; original Nge printedp90 display and workedexample, p80 intendedaction, p91 conjecture.",
+    "url": "https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean/blob/main/docs/research/corrected-endpoints-v2.md#obstructionateverynonzerocomplexspecialization"
+  },
+  "reason": "Independently reviewed v2 correction of real source p90 grading discrepancy and generated v1 worked-only interpretation. Literal theta(t), worked theta(t^2); preserve both using uniform c and corrected symmetric-channel functional. See english-independent-review-v2 and exact-computation-review-v2; preserve original attribution, require fresh native endpoint review."
+}

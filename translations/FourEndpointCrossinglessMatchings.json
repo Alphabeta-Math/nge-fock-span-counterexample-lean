@@ -1,0 +1,9 @@
+{
+  "type": "∀ M : SimpleGraph.Subgraph (⊤ : SimpleGraph (Fin 4)),\n  (SimpleGraph.Subgraph.IsPerfectMatching M ∧\n    (∀ a b c d : Fin 4, a < b → b < c → c < d →\n      ¬ (SimpleGraph.Subgraph.Adj M a c ∧ SimpleGraph.Subgraph.Adj M b d))) ↔\n  (SimpleGraph.Subgraph.edgeSet M = {Sym2.mk 0 1, Sym2.mk 2 3} ∨\n    SimpleGraph.Subgraph.edgeSet M = {Sym2.mk 0 3, Sym2.mk 1 2})",
+  "value": null,
+  "source": "article",
+  "sourceReason": "The English manuscript, §3, p. 2, before Lemma 1, states the exhaustive list A and B required by the owner request. The defect report gives no correction for this endpoint. Fin 4 represents boundary points 1 through 4 by indices 0 through 3 in order, and Sym2 represents each undirected arc. The type elaborated through the shared Lean compilation slot.",
+  "artifacts": [
+    "/home/lazyinspirit/Projects/nge-fock-span-counterexample-lean/evidence/agent-work/translator-631a586a-f9a9-415e-8dce-bc5deacbd671/Endpoint.lean"
+  ]
+}

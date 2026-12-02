@@ -4,12 +4,12 @@
     "source": "arXiv:2302.09354v2",
     "locator": "Conjecture3.6.4, printed p.91 / PDF109; intended action explicit in \u00a73.1 printed p.80 / PDF98; relations p.82; operators p.84; vectors pp.87\u201391",
     "claim": "The crossingless-matching vector span is preserved by the \u00a73.5 braid operators and hence yields the intended Temperley\u2013Lieb representation.",
-    "evidence": "For n2, v_a=(1,0,0,0,0), v_b=(0,1,1,t^-1,t), Sigma_(2,2)v_a=(1,-t^-1,-t^-1,t^-2,1) in basis (p1p3,p1p2,p2p3,p2^(2),p2^(11))v0. Matching first two coordinates forces coefficients1,-t^-1, contradicting fourth coordinate in characteristic0.",
-    "conventions": "Printed adjacent-node commutator has plus sign. p^(11)=p1^2-p^(2); q^(11)=q1^2-q^(2). Vacuum annihilated by positive q. Matching vector uses printed theta/phi/t^2/ell rules. Work over C(t).",
+    "evidence": "In independent Schur coordinates (xz,xy,yz,H,E), vA=(1,0,0,0,0), vB(c)=(0,1,1,t^-1,c), image=(1,-t^-1,-t^-1,t^-2,1). L=t^2*[H]_Schur-t*[xy] gives0,0,2 for every c; literal c1, worked ct. Ordinary-polynomial version is t^2*([H]+[y^2])-t*[xy].",
+    "conventions": "Positive adjacent sign, E=y^2-H, qAlt=q^2-qComplete, vacuum annihilated by positive q. Literal theta(t)phi(t^2)t^-ell and worked theta(t^2) both covered. Over C[t,t^-1], C(t), every nonzero complex specialization.",
     "affected_items": [
       "Conjecture3.6.4 under author-specified action"
     ],
-    "disposition": "Counterexample derived by this scout; parent has commissioned independent checks. No claim about arbitrary abstract representations.",
+    "disposition": "Confirmed by independent v2 manuscript/source review and exact arithmetic; native Lean verification pending. No claim about unrelated abstract actions.",
     "correction": "No corrected construction established. Conjecture3.6.5 not separately solved."
   },
   {
@@ -35,5 +35,20 @@
     ],
     "disposition": "Confirmed typographical inconsistency. Counterexample uses no same-node quantum-integer values, so it is independent of this typo.",
     "correction": "Use (t^(-(r+1))-t^(r+1))/(t^-1-t)."
+  },
+  {
+    "id": "nge-p90-tableau-grading-discrepancy",
+    "source": "arXiv:2302.09354v2",
+    "locator": "section3.6.2 item7d printedp90/PDF108",
+    "claim": "Displayed theta(t)phi(t^2)t^-ell and worked alternating example simplified exponents agree.",
+    "evidence": "The evaluation bar is on phi only. The worked alternating example instead has powers consistent with theta(t^2). For the n2 repeated-middle choice, theta_alt=t, phi=1, ell=1; displayed coefficient1 whereas worked convention gives t. Actual page image independently inspected.",
+    "affected_items": [
+      "FourEndpointMarkedCrossConfigurations",
+      "ActualPrescribedMatchingVectors",
+      "CoefficientCertificateOfNoninvariance",
+      "inherited-action consumers"
+    ],
+    "disposition": "Confirmed internal grading discrepancy. V2 obstruction works uniformly in arbitrary alternating coefficient, so both readings refuted.",
+    "correction": "No source choice imposed; record both. Our v1 manuscript/review incorrectly called the worked reading unambiguous; that generated interpretation is separately corrected, not attributed to the source."
   }
 ]

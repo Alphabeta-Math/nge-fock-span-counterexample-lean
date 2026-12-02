@@ -1,0 +1,140 @@
+{
+  "review_version": 2,
+  "decision": "accept",
+  "review_date_utc": "2026-12-02T06:45:23.461818+00:00",
+  "reviewer": "independent-route-review agent",
+  "scope": "Entire revised English TeX, five-page PDF, five revised rendered pages, and original source grading rule/worked example; no Lean or native workflow credit",
+  "english_accepted": true,
+  "source_pdf_synchronized": true,
+  "rendered_pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "active_findings": [],
+  "reviewer_edits": [],
+  "historical_review": {
+    "paths": [
+      "docs/research/english-independent-review.md",
+      "docs/research/english-independent-review.json"
+    ],
+    "current_acceptance": false,
+    "reason": "v1 incorrectly treated the grading used in the worked example simplified exponents as the literal displayed rule; this review explicitly corrects that reading and accepts the grading-uniform proof."
+  },
+  "source_grading_finding": {
+    "source": "source/2302.09354v2.pdf",
+    "printed_page": 90,
+    "pdf_page": 108,
+    "displayed_reading": "theta(t)*phi(t^2)*t^(-ell)",
+    "worked_example_reading": "theta(t^2)*phi(t^2)*t^(-ell)",
+    "literal_n2_alternating_coefficient": "1",
+    "worked_n2_alternating_coefficient": "t",
+    "symmetric_n2_coefficient_both_readings": "t^(-1)",
+    "direct_source_image_visually_inspected": "/tmp/lts-candidate-20261202-new/2302.09354-page108.png",
+    "direct_source_image_sha256": "49a54d263a3788333d29c3bc83e711f225b744ef7d761c9735ffff9029ca39a9",
+    "disposition": "Confirmed grading discrepancy in the displayed rule versus worked simplified exponents. Revised proof handles both readings and every alternating coefficient c in the Laurent ring."
+  },
+  "mathematical_checks": {
+    "target": "Conjecture 3.6.4 under inherited action explicitly specified by source Section 3.1 p80",
+    "n2_matchings_exhaustive": true,
+    "matching_vector_family": "vA=xz; vB(c)=xy+yz+t^(-1)H+cE",
+    "displayed_and_worked_source_cases_retained": true,
+    "operator_unchanged": "Sigma22=1-t^(-1)yq2+t^(-2)Hq2^(11)+E*q2^(2)",
+    "positive_adjacent_sign_retained": true,
+    "annihilation_transpose_retained": true,
+    "contractions": {
+      "q2(xz)": "x+z",
+      "q2^(2)(xz)": "1",
+      "q2^(11)(xz)": "1"
+    },
+    "ordinary_polynomial_relation": "E=y^2-H",
+    "functional": "t^2*([H]_ordinary+[y^2]_ordinary)-t*[xy]_ordinary",
+    "channel_formula": "L(a*xz+b*xy+d*yz+r*H+s*E)=t^2*r-t*b",
+    "functional_values": {
+      "E": "0",
+      "vA": "0",
+      "vB(c) for every c": "0",
+      "Sigma22(vA)": "2"
+    },
+    "fraction_field_case": true,
+    "all_nonzero_complex_specializations_for_source_cases": true,
+    "restriction_through_inclusion_implication_correct": true,
+    "new_Jones_parameter_needed": false,
+    "owner_category_not_identified_with_Heisenberg": true,
+    "owner_projector_diagram_explanatory_and_precise": true,
+    "full_Mackey_claimed_essential": false,
+    "abstract_original_target_scope_accurate": true,
+    "no_independent_Conjecture_3_6_5_resolution_claim": true,
+    "all_final_rendered_pages_readable": true
+  },
+  "limits": [
+    "One final English review pass; no additional exploration or agents.",
+    "No Lean builds or native-state/translation/proof edits; no formal proof credit.",
+    "No fresh prior-art/posting-status search in this pass.",
+    "v1 source-reading acceptance is historical and must not be reused as current literal-definition coverage."
+  ],
+  "artifacts": [
+    {
+      "path": "english/nge-fock-span-counterexample.tex",
+      "sha256": "a08869d86f86c90972d36804c9ea2deb615fccc885f300aa89989a7ea95f6b7b",
+      "bytes": 16192
+    },
+    {
+      "path": "english/nge-fock-span-counterexample.pdf",
+      "sha256": "41f58114f0cce6e716465f7022efb7358f4f7ce4f53210c8c8bb427d9a72fc86",
+      "bytes": 229915
+    },
+    {
+      "path": "source/2302.09354v2.pdf",
+      "sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+      "bytes": 2058115
+    },
+    {
+      "path": "evidence/english-build/receipt.json",
+      "sha256": "8342740eb5085be4e4953a3883272b0c59914563f966d398016048f5751b799b",
+      "bytes": 621
+    },
+    {
+      "path": "docs/research/english-independent-review-v2.md",
+      "sha256": "59b27c35d77758e19be6b9942103e7fbf4cdda705ef57a64021dae5b9ab05e53",
+      "bytes": 5824
+    },
+    {
+      "path": "docs/research/english-independent-review.md",
+      "sha256": "529b9d2adc44e2183e78444d14d05fe270afb6384dfe6d5c68f5375a578601b4",
+      "bytes": 6441
+    },
+    {
+      "path": "docs/research/english-independent-review.json",
+      "sha256": "179b162dd680ecc786c1740745ae417606454d1670a2e39198e248b7366c688e",
+      "bytes": 4862
+    },
+    {
+      "path": "evidence/english-preview-v2/page-1.png",
+      "sha256": "ddc66e0fb6c7bad3b2e1f67756d22c2a88c940702b89045ecf774096896d7573",
+      "bytes": 86315
+    },
+    {
+      "path": "evidence/english-preview-v2/page-2.png",
+      "sha256": "3a0f59aa78195f5533ddd813fcf6fe278cf5474fcc229cf21bd7ec3da989f9dd",
+      "bytes": 84687
+    },
+    {
+      "path": "evidence/english-preview-v2/page-3.png",
+      "sha256": "2c04f2cfeaf7ac50e8dbc22dca95c3222bce5ed6d0fa55dadce96e0912a6ddd8",
+      "bytes": 92873
+    },
+    {
+      "path": "evidence/english-preview-v2/page-4.png",
+      "sha256": "80bdb15dfcb8fa98d245a5be03ef8f5a0004a66b950311f11c0b76d1704c72e7",
+      "bytes": 96719
+    },
+    {
+      "path": "evidence/english-preview-v2/page-5.png",
+      "sha256": "b5c301ae6a1bbd9ce4418b1fc8cb9289acd2475aa2667e9e12a01095f53d0067",
+      "bytes": 58649
+    }
+  ]
+}

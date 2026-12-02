@@ -6,7 +6,7 @@
     "h2",
     "e2"
   ],
-  "certificate": "L_t(v)=t*coefficient(x1*x2)-coefficient(e2); L_t(v_A)=L_t(v_B)=0; L_t(Sigma_2,2(v_A))=-2",
+  "certificate": "L=t\u00b2*([H]_monomial+[x2\u00b2]_monomial)\u2212t*[x1*x2]; L(v_A)=L(v_B_literal)=L(v_B_worked)=0; L(E)=0; L(Sigma_2,2(v_A))=2",
   "configurations": {
     "disjoint": [
       {
@@ -36,7 +36,123 @@
         ]
       }
     ],
-    "nested": [
+    "nested_literal": [
+      {
+        "marked_crosses_i_ell": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "marked_crosses_i_ell": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "coefficient": "1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              -1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coefficient": "-1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "coefficient": "1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "marked_crosses_i_ell": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "nested_worked": [
       {
         "marked_crosses_i_ell": [
           [
@@ -246,7 +362,66 @@
       [],
       []
     ],
-    "v_B": [
+    "v_B_literal": [
+      [],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    ],
+    "v_B_worked": [
       [],
       [
         {
@@ -308,7 +483,7 @@
   },
   "independent_t1_relation_checks": 54,
   "scope": "Refutes stability under the specified \u00a73.5 operators, not existence of an unrelated TL action; no Lean verification.",
-  "script_sha256": "dfb92ee889699f2419b072c48ff8f7090af1b006af5c3dbaeb3a70847db034c0",
+  "script_sha256": "0a0076200140cd7525f0f55d44a64ca76bd7d66ef4f11d7511b94fe795171f55",
   "source": {
     "locators": [
       "\u00a73.1 printed pp.79\u201380 / PDF pp.97\u201398: inherited braid stability",
@@ -452,6 +627,65 @@
           ]
         ],
         [
+          [],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        ],
+        [
           [
             {
               "coefficient": "1",
@@ -524,7 +758,7 @@
           ]
         ]
       ],
-      "certificate_value": "-2",
+      "certificate_value": "2",
       "v_A": [
         {
           "coefficient": "1",
@@ -539,7 +773,45 @@
           ]
         }
       ],
-      "v_B": [
+      "v_B_literal": [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "v_B_worked": [
         {
           "coefficient": "1",
           "exponents_t_x1_x2_x3_y1_y2_y3": [
@@ -708,6 +980,65 @@
           ],
           [
             {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        ],
+        [
+          [],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1/2",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
               "coefficient": "2",
               "exponents_t_x1_x2_x3_y1_y2_y3": [
                 0,
@@ -794,7 +1125,7 @@
           ]
         ]
       ],
-      "certificate_value": "-2",
+      "certificate_value": "2",
       "v_A": [
         {
           "coefficient": "1",
@@ -809,7 +1140,57 @@
           ]
         }
       ],
-      "v_B": [
+      "v_B_literal": [
+        {
+          "coefficient": "-1/4",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "3/4",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "v_B_worked": [
         {
           "coefficient": "-3/4",
           "exponents_t_x1_x2_x3_y1_y2_y3": [
@@ -861,5 +1242,6 @@
       ]
     }
   },
-  "status": "generic obstruction verified; t=1 differential cross-check passed"
+  "status": "generic obstruction verified under both source gradings; t=1 differential cross-check passed",
+  "uniform_parameter_argument": "v_B(c)=base+cE; L(base)=L(E)=0 and L is Laurent-linear, hence L(v_B(c))=0 for arbitrary Laurent c. Five parameter instances also checked."
 }

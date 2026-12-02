@@ -1,0 +1,89 @@
+{
+  "coordinate_conversion": {
+    "E": "(x2^2-Y2)/2",
+    "H": "(x2^2+Y2)/2",
+    "L_E": "0",
+    "L_auxiliary_Y2": "t^2",
+    "auxiliary_Y2": "2*H-x2^2",
+    "complete_symmetric_coefficient": "[H]_complete+[x2^2]_complete",
+    "script_symmetric_coefficient": "[x2^2]_aux+[Y2]_aux"
+  },
+  "decision": "accept",
+  "executed_checks": {
+    "explicit_auxiliary_Y2_and_E_checks": "passed",
+    "grading_cases": [
+      "literal",
+      "worked_example"
+    ],
+    "independent_coordinate_combinations": 48,
+    "independent_symbolic_c_complete_basis": "passed",
+    "main_script": "passed",
+    "source_relation_differential_checks": 54,
+    "specializations": [
+      1,
+      2
+    ]
+  },
+  "inputs_sha256": {
+    "english/nge-fock-span-counterexample.tex": "a08869d86f86c90972d36804c9ea2deb615fccc885f300aa89989a7ea95f6b7b",
+    "evidence/exact-computation/zigzag-results.json": "34eed7bd1099720b66b6649f133fe38ba22e10fc52344487b12553c30ff46ec4",
+    "scripts/verify_zigzag.py": "0a0076200140cd7525f0f55d44a64ca76bd7d66ef4f11d7511b94fe795171f55",
+    "source/2302.09354v2.pdf": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb"
+  },
+  "limits": {
+    "later_work_status_search_repeated": false,
+    "lean_builds": false,
+    "native_endpoint_acceptance_claim": false,
+    "native_proof_or_state_edits": false,
+    "new_agents": false,
+    "pdf_layout_recertification": false
+  },
+  "report_sha256": "fd03d142c48939d6ef83a3cb5cf10c8ffb8248b3be51d0180db0b707f57c4931",
+  "review_scope": "changed source-grading distinction, generic certificate, auxiliary-to-complete coordinate conversion and uniform arbitrary-Laurent-c argument",
+  "script_changed": false,
+  "source_grading": {
+    "disposition": "confirmed internal grading discrepancy; both readings covered; prior worked-only interpretation corrected",
+    "literal": "theta(t)*phi(t^2)*t^(-ell)",
+    "literal_nested_E_coefficient": "1",
+    "locator": "arXiv:2302.09354v2 printed p.90 / PDF p.108",
+    "worked_example_nested_E_coefficient": "t"
+  },
+  "uniform_argument": {
+    "L_E": "0",
+    "L_base": "0",
+    "L_image": "2",
+    "L_v_A": "0",
+    "all_n_recipe_assumed": false,
+    "basis": [
+      "xz",
+      "xy",
+      "yz",
+      "H",
+      "y^2"
+    ],
+    "functional": "t^2*([H]+[y^2])-t*[xy]",
+    "image_complete_coordinates": [
+      "1",
+      "-t^-1",
+      "-t^-1",
+      "t^-2-1",
+      "1"
+    ],
+    "proof": "R-linearity and v_B(c)=base+cE, not finite sampling",
+    "ring": "Q[t,t^-1,c] for independent symbolic check; C[t,t^-1] for stated span",
+    "v_A_complete_coordinates": [
+      "1",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "v_B_c_complete_coordinates": [
+      "0",
+      "1",
+      "1",
+      "t^-1-c",
+      "c"
+    ]
+  }
+}

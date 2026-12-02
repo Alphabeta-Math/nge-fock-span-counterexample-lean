@@ -26,3 +26,9 @@ clarification is in `docs/research/status-and-scope.md` and
 theorem nor the original conjecture's scope, and grants no review or proof
 credit. Independent endpoint reviewers still decide whether the exact
 translation and source instantiation are adequate.
+
+## Grading discrepancy and manuscript correction
+
+The displayed prescription on printed p90 is theta(t) phi(t^2) t^(-ell); its worked alternating example uses simplified powers consistent with theta(t^2). For the repeated-middle four-point configuration these give coefficients 1 and t on E, respectively. This is a confirmed internal source discrepancy, independently checked on the actual page. The revised English proof covers arbitrary E coefficient c, including both readings: the symmetric-channel functional t²([H]+[y²])−t[xy] gives0,0,2.
+
+Our earlier English manuscript and review followed the worked grading and incorrectly presented it as the unique literal rule. That generated source-interpretation error is corrected in English v2, not a further original-source error. Original quotes and reviews remain historical evidence; current bindings are in the two v2 independent reviews and corrected-endpoints-v2.md. Native source repairs require fresh Step3 reviews and grant no proof credit.

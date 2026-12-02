@@ -1,0 +1,46 @@
+{
+  "time_utc": "2026-12-02T06:37:37.101949+00:00",
+  "reason": "Repair actual source grading discrepancy: displayed theta(t) phi(t\u00b2) versus worked exponents theta(t\u00b2) phi(t\u00b2). New channel functional handles both, original universal negative goal unchanged.",
+  "accepted_translations_retained": [
+    "FourEndpointCrossinglessMatchings",
+    "OrdinaryAdjunctionCupAndCap",
+    "EligibleLinearGroupDotLabel",
+    "CreationPolynomialFockRealization",
+    "TwoStrandGroupAlgebraProjectors",
+    "TwoBoxCreationSchurIdentity",
+    "CreationPolynomialIndependence",
+    "SpecifiedDegreeTwoBraidOperator",
+    "FourEndpointMarkedCrossConfigurations",
+    "TwoAnnihilationContractionAndAlternatingSplit",
+    "ActualPrescribedMatchingVectors",
+    "ContractionsAndBraidImage",
+    "CoefficientCertificateOfNoninvariance",
+    "ObstructionAtEveryNonzeroComplexSpecialization",
+    "ObstructionAtUnitSpecialization",
+    "InheritedActionNecessaryCondition"
+  ],
+  "proved": [],
+  "controller_and_workers_stopped": [
+    {
+      "unit": "nge-fock-supervision-20261202.timer",
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "unit": "lean-controller-bdf33654f5ce89cb.scope",
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "unit": "leanworker-1168d9e1-0980-43cd-8317-03a97f2c2ef0.scope",
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "unit": "nge-fock-20261202-resume.service",
+      "returncode": 5,
+      "output": "Failed to stop nge-fock-20261202-resume.service: Unit nge-fock-20261202-resume.service not loaded.\n"
+    }
+  ],
+  "native_credit_changed": false
+}

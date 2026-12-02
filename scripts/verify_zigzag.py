@@ -138,8 +138,8 @@ def sigma(v, i, q):
                mul(E[i], q(v, i, (2,))))
 
 
-def matching_vector(arcs):
-    """Derive the two n=2 vectors by §3.6 marked-cross construction."""
+def matching_vector(arcs, square_tableau_weight=False):
+    """Derive n=2 vectors under the display or worked-example grading."""
     arcs = sorted(arcs, key=lambda a: (a[1]-a[0], a[0]))
     choices = []
     for a, b in arcs:
@@ -153,9 +153,11 @@ def matching_vector(arcs):
         # cardinality one; their Gaussian multiplicity phi is therefore 1.
         if indices[0] == indices[1]:
             i = indices[0]
-            # θ_(2)=1, θ_(11)=t, then t→t² and multiply t^(-ell).
+            # The display substitutes t² only in phi. The worked example's
+            # simplified exponents also substitute it in theta. Check both.
             weight = {( -ell, 0, 0, 0, 0, 0, 0): F(1)}
-            term = mul(weight, add(H[i], mul(mul(T, T), E[i])))
+            theta = mul(T, T) if square_tableau_weight else T
+            term = mul(weight, add(H[i], mul(theta, E[i])))
         else:
             assert ell == 0
             term = mul(X[indices[0]], X[indices[1]])
@@ -185,24 +187,33 @@ def basis_coordinates(v):
 
 
 def certificate(v):
-    # L_t=t*[x1x2]-[e2], in the independent five-element basis.
+    # L_t=t²*[H]_Schur−t*[x1x2]. In complete-creation coordinates,
+    # [H]_Schur=[H]_monomial+[x2²]_monomial. In particular L_t(E)=0.
     c = basis_coordinates(v)
-    return add(mul(T, c[1]), scale(-1, c[4]))
+    return add(mul(mul(T, T), c[3]), scale(-1, mul(T, c[1])))
 
 
 def main():
     a, ca = matching_vector([(1, 2), (3, 4)])
     b, cb = matching_vector([(1, 4), (2, 3)])
+    b_worked, cb_worked = matching_vector([(1, 4), (2, 3)], True)
     same(a, mul(X[1], X[3]))
-    same(b, add(mul(X[1], X[2]), mul(X[2], X[3]), mul(TI, H[2]), mul(T, E[2])))
+    base = add(mul(X[1], X[2]), mul(X[2], X[3]), mul(TI, H[2]))
+    same(b, add(base, E[2]))
+    same(b_worked, add(base, mul(T, E[2])))
     image = sigma(a, 2, q_x_only)
     proposed = add(a, scale(-1, mul(TI, add(mul(X[1], X[2]), mul(X[2], X[3])))),
                    mul(mul(TI, TI), H[2]), E[2])
     same(image, proposed)
     same(certificate(a), {})
     same(certificate(b), {})
-    same(certificate(image), const(-2))
-    residual = add(image, scale(-1, a), mul(TI, b))
+    same(certificate(b_worked), {})
+    same(certificate(base), {})
+    same(certificate(E[2]), {})
+    same(certificate(image), const(2))
+    for parameter in [{}, const(1), T, TI, add(mul(mul(T,T),T),scale(2,TI))]:
+        same(certificate(add(base, mul(parameter,E[2]))), {})
+    residual = add(image, scale(-1, a), mul(TI, b_worked))
     same(residual, scale(2, add(mul(mul(TI, TI), H[2]), E[2])))
     # Validate the independent differential model against all creation inputs
     # of weighted degree ≤2 needed for the source relations.
@@ -220,24 +231,26 @@ def main():
     same(substitute_t(at_one, 1), substitute_t(image, 1))
     specializations = {}
     for value in [1, 2]:
-        specialized = [substitute_t(v, value) for v in [a, b, image]]
-        same(substitute_t(certificate(image), value), const(-2))
+        specialized = [substitute_t(v, value) for v in [a, b, b_worked, image]]
+        same(substitute_t(certificate(image), value), const(2))
         specializations[str(value)] = {
-            "v_A": encode(specialized[0]), "v_B": encode(specialized[1]),
-            "Sigma_2_2_v_A": encode(specialized[2]), "certificate_value": "-2",
+            "v_A": encode(specialized[0]), "v_B_literal": encode(specialized[1]),
+            "v_B_worked": encode(specialized[2]),
+            "Sigma_2_2_v_A": encode(specialized[3]), "certificate_value": "2",
             "basis_coordinates": [[encode(c) for c in basis_coordinates(v)] for v in specialized]}
     here = Path(__file__).resolve().parent
     pdf = here.parent / "source" / "2302.09354v2.pdf"
-    result = {"status": "generic obstruction verified; t=1 differential cross-check passed",
+    result = {"status": "generic obstruction verified under both source gradings; t=1 differential cross-check passed",
               "scope": "Refutes stability under the specified §3.5 operators, not existence of an unrelated TL action; no Lean verification.",
               "source": {"url": "https://arxiv.org/pdf/2302.09354v2", "pdf_sha256": sha256(pdf.read_bytes()).hexdigest() if pdf.exists() else None,
                          "locators": ["§3.1 printed pp.79–80 / PDF pp.97–98: inherited braid stability", "§3.3 printed pp.82–83 / PDF pp.100–101: relations, Schur generating functions", "§3.4–3.5 printed pp.83–84 / PDF pp.101–102: free Fock space and Sigma", "§3.6 printed pp.85–91 / PDF pp.103–109: matching vectors; Conjecture 3.6.4"]},
               "script_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
               "independent_t1_relation_checks": relation_checks,
               "basis": ["x1*x3", "x1*x2", "x2*x3", "h2", "e2"],
-              "configurations": {"disjoint": ca, "nested": cb},
-              "generic_basis_coordinates": {name: [encode(c) for c in basis_coordinates(v)] for name, v in [("v_A",a),("v_B",b),("Sigma_2_2_v_A",image)]},
-              "certificate": "L_t(v)=t*coefficient(x1*x2)-coefficient(e2); L_t(v_A)=L_t(v_B)=0; L_t(Sigma_2,2(v_A))=-2",
+              "configurations": {"disjoint": ca, "nested_literal": cb, "nested_worked": cb_worked},
+              "generic_basis_coordinates": {name: [encode(c) for c in basis_coordinates(v)] for name, v in [("v_A",a),("v_B_literal",b),("v_B_worked",b_worked),("Sigma_2_2_v_A",image)]},
+              "certificate": "L=t²*([H]_monomial+[x2²]_monomial)−t*[x1*x2]; L(v_A)=L(v_B_literal)=L(v_B_worked)=0; L(E)=0; L(Sigma_2,2(v_A))=2",
+              "uniform_parameter_argument": "v_B(c)=base+cE; L(base)=L(E)=0 and L is Laurent-linear, hence L(v_B(c))=0 for arbitrary Laurent c. Five parameter instances also checked.",
               "specializations": specializations}
     output = here.parent / "evidence" / "exact-computation"
     output.mkdir(parents=True, exist_ok=True)

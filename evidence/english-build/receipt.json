@@ -1,10 +1,10 @@
 {
   "ok": true,
   "source": "english/nge-fock-span-counterexample.tex",
-  "source_sha256": "6fd0fa812c10b473ce55a9b404f237b4480f1c7c8d6b71cb7b9157874fb91b7b",
+  "source_sha256": "a08869d86f86c90972d36804c9ea2deb615fccc885f300aa89989a7ea95f6b7b",
   "pdf": "english/nge-fock-span-counterexample.pdf",
-  "pdf_sha256": "bb415c14326718d30b5c05d8ea5c7a20c1045d671ab719e96afaf62e8fa86695",
-  "pdf_bytes": 219494,
+  "pdf_sha256": "41f58114f0cce6e716465f7022efb7358f4f7ce4f53210c8c8bb427d9a72fc86",
+  "pdf_bytes": 229915,
   "command": [
     "pdflatex",
     "-interaction=nonstopmode",
@@ -13,6 +13,6 @@
   ],
   "passes": 2,
   "source_date_epoch": "1796169600",
-  "log_sha256": "03b85b29d6010ac5701fc8b64b34bbbc3a6e42c26ac0fa84772b0a38cacbf2ed",
+  "log_sha256": "49c5e46a480c7d52609fd0c7c73740960944e9cb443c1309dee488d82aa013da",
   "lean_verification_claim": false
 }

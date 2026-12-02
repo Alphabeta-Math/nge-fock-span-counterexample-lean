@@ -1,0 +1,865 @@
+{
+  "basis": [
+    "x1*x3",
+    "x1*x2",
+    "x2*x3",
+    "h2",
+    "e2"
+  ],
+  "certificate": "L_t(v)=t*coefficient(x1*x2)-coefficient(e2); L_t(v_A)=L_t(v_B)=0; L_t(Sigma_2,2(v_A))=-2",
+  "configurations": {
+    "disjoint": [
+      {
+        "marked_crosses_i_ell": [
+          [
+            1,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              1,
+              0,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ],
+    "nested": [
+      {
+        "marked_crosses_i_ell": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "marked_crosses_i_ell": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              -1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "coefficient": "1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              -1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "coefficient": "-1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ]
+          },
+          {
+            "coefficient": "1/2",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              1,
+              0,
+              2,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      {
+        "marked_crosses_i_ell": [
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ]
+        ],
+        "term": [
+          {
+            "coefficient": "1",
+            "exponents_t_x1_x2_x3_y1_y2_y3": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "generic_basis_coordinates": {
+    "Sigma_2_2_v_A": [
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "-1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "-1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            -2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    ],
+    "v_A": [
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [],
+      [],
+      [],
+      []
+    ],
+    "v_B": [
+      [],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            -1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    ]
+  },
+  "independent_t1_relation_checks": 54,
+  "scope": "Refutes stability under the specified \u00a73.5 operators, not existence of an unrelated TL action; no Lean verification.",
+  "script_sha256": "dfb92ee889699f2419b072c48ff8f7090af1b006af5c3dbaeb3a70847db034c0",
+  "source": {
+    "locators": [
+      "\u00a73.1 printed pp.79\u201380 / PDF pp.97\u201398: inherited braid stability",
+      "\u00a73.3 printed pp.82\u201383 / PDF pp.100\u2013101: relations, Schur generating functions",
+      "\u00a73.4\u20133.5 printed pp.83\u201384 / PDF pp.101\u2013102: free Fock space and Sigma",
+      "\u00a73.6 printed pp.85\u201391 / PDF pp.103\u2013109: matching vectors; Conjecture 3.6.4"
+    ],
+    "pdf_sha256": "a33b49f0a28dfdb413c49457a2fc826e259f7f93aa62e54d5df61edf7e7e2fcb",
+    "url": "https://arxiv.org/pdf/2302.09354v2"
+  },
+  "specializations": {
+    "1": {
+      "Sigma_2_2_v_A": [
+        {
+          "coefficient": "-1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "-1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "basis_coordinates": [
+        [
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "-1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "-1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        ]
+      ],
+      "certificate_value": "-2",
+      "v_A": [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "v_B": [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "2": {
+      "Sigma_2_2_v_A": [
+        {
+          "coefficient": "-3/8",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "coefficient": "-1/2",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "5/8",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "-1/2",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "basis_coordinates": [
+        [
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [],
+          [],
+          [],
+          []
+        ],
+        [
+          [],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1/2",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "2",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        ],
+        [
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "-1/2",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "-1/2",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1/4",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ],
+          [
+            {
+              "coefficient": "1",
+              "exponents_t_x1_x2_x3_y1_y2_y3": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        ]
+      ],
+      "certificate_value": "-2",
+      "v_A": [
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "v_B": [
+        {
+          "coefficient": "-3/4",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "5/4",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "coefficient": "1",
+          "exponents_t_x1_x2_x3_y1_y2_y3": [
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "status": "generic obstruction verified; t=1 differential cross-check passed"
+}

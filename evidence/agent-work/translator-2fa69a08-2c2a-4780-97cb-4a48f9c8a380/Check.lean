@@ -1,0 +1,24 @@
+import MackeyDiagrams.LinearDots
+import Mathlib.Data.Complex.Basic
+
+#check LinearMap.mulRight
+#check LinearMap.mulLeft
+#check Finsupp.lhom_ext
+#check Finsupp.sum
+#check Finsupp.smul_single_one
+#check Finset.sum_toList
+#check Finset.sum_map_toList
+#check Finset.sum_toList_map
+#check Finset.sum_congr
+#check MonoidAlgebra.coeffLinearEquiv
+#check MonoidAlgebra.coeffLinearEquiv_apply
+#check MonoidAlgebra.coeffLinearEquiv_symm_apply
+#check MonoidAlgebra.single_mul_single
+#check MonoidAlgebra.smul_single
+#check MonoidAlgebra.coeffAddEquiv
+#check MonoidAlgebra.coeff_single
+#check map_sum
+#check LinearMap.sum_apply
+#check Subgroup.mem_centralizer_iff
+#check MackeyDiagrams.Word.up
+#check MackeyDiagrams.Word.down
