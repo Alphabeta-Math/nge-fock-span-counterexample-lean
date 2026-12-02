@@ -39,6 +39,28 @@ the printed adjacent plus sign. H=p_2^(2) is an independent creation variable;
 E=y²−H is not another independent generator. No desired independence or
 noninvariance hypothesis should be inserted into the theorem.
 
+The current reviewed English v2 retains both readings of the source's
+printed p.90 grading discrepancy. The displayed rule is
+θ(t)φ(t²)t^(-ell), giving the nested vector
+vB(1)=xy+yz+t^(-1)H+E. The worked example's simplified exponents use
+θ(t²)φ(t²)t^(-ell), giving vB(t)=xy+yz+t^(-1)H+tE.
+Neither reading changes the symmetric coefficient t^(-1) or the operator.
+Use vB(c)=xy+yz+t^(-1)H+cE and the uniform certificate
+
+    L(f)=t²([H]f+[y²]f)−t[xy]f.
+
+These are coefficients in the free complete-creation polynomial ring,
+with every other creation exponent zero. Since E=y²−H, L(E)=0;
+L(vA)=L(vB(c))=0 for every Laurent c, while L(Sigma_(2,2)vA)=2.
+The former [y²]−t[xy] certificate and an unqualified assertion that
+vB has coefficient tE belong only to the earlier worked-example reading.
+Do not carry either into current endpoints as the literal source rule.
+The two v2 reviews, `english-independent-review-v2.md` and
+`exact-computation-review-v2.md`, supersede that source-reading claim;
+older computation and review files are preserved as historical evidence
+in the accompanying `README.md` index. This note grants no translation
+acceptance or completed Lean verification; native verification remains pending.
+
 If a global polynomial definition of the low-degree annihilators is useful,
 the canonical shift construction avoids inventing their values. Let the full
 creation ring have variables h_(j,m), m≥1, with h_(j,0)=1 and negative index0.

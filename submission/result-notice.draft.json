@@ -2,7 +2,7 @@
   "id": "arxiv-2302.09354",
   "status": "claimed",
   "title": "Nge’s matching-span conjecture (Conjecture 3.6.4)",
-  "summary": "Ian Xiao reports a two-arc counterexample to Conjecture 3.6.4 with the inherited-action meaning explicitly specified in Section 3.1 of Nge’s thesis. The specified Sigma_(2,2) sends one of the two four-point matching vectors outside their span; a coefficient functional gives 0, 0, 2. The English proof and companion Lean project are public. This notice awaits independent site review; it does not assert that the original all-size conjecture has a faithful registered Lean statement here.",
+  "summary": "Ian Xiao reports a two-arc counterexample to Conjecture 3.6.4 under the inherited action specified in Section 3.1 of Nge’s thesis. With E=y²−H, the matching vectors are vA=xz and vB(c)=xy+yz+t^(-1)H+cE: c=1 for the displayed grading rule and c=t for the worked-example exponents. The specified image is Sigma_(2,2)vA=xz−t^(-1)(xy+yz)+t^(-2)H+E. The uniform functional L=t²([H]+[y²])−t[xy] gives 0,0,2 for every Laurent c, covering both source readings. English v2 and exact-computation reviews accept this argument; native Lean verification remains pending. This is a local draft awaiting independent site review, and it does not assert a faithful registered Lean statement of the original all-size conjecture.",
   "date": "2026-12-02",
   "sources": [
     "https://getcurious.cc/downloads/nge-fock-span-counterexample.pdf",

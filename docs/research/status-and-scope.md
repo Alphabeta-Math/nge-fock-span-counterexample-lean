@@ -1,8 +1,8 @@
 # Selected original conjecture and current status
 
-Selected: arxiv2302.09354v2, Conjecture3.6.4 printedp91, as explicitly interpreted by the author in §3.1 printedp80: preservation of the prescribed matching span under the given §3.5 braid operators. All source versions/conventions are fixed in the retained independent reviews. Current LeftToSolve status is unformalized, solutionnull. Existing PR134223/134234 only concern proved Gaussian-productLemma3.6.1, not this conjecture. A bounded later-literature search found no resolution; no worldwide priority guarantee.
+Selected: arxiv2302.09354v2, Conjecture3.6.4 printedp91, as explicitly interpreted by the author in §3.1 printedp80: preservation of the prescribed matching span under the given §3.5 braid operators. The current source comparison is the [English v2 review](english-independent-review-v2.md), supported by the [exact-computation v2 review](exact-computation-review-v2.md). Earlier reviews remain historical records; their treatment of the worked-example grading as the literal displayed rule is superseded. Current LeftToSolve status is unformalized, solutionnull. Existing PR134223/134234 only concern proved Gaussian-productLemma3.6.1, not this conjecture. A bounded later-literature search found no resolution; no worldwide priority guarantee.
 
-The English manuscript proves the full universal preservation assertion false via all two matching vectors at n2 and a coefficientfunctional returning2 on the actual specified image. No arbitrary abstract TL action or repaired construction is ruled out; separate Conj3.6.5 is not independently solved. Native Lean must link the exact source construction, Fock polynomial realization and operator before claiming the same endpoint. A necessary finite obstruction fully refutes a universal conjecture; it does not require proving a new global matching-normalization theorem. The new manuscript, not the120page thesis, is the native workflow article.
+The reviewed English v2 manuscript proves the full universal preservation assertion false using the exhaustive two matching vectors at n=2. Writing E=y²−H, these are vA=xz and vB(c)=xy+yz+t^(-1)H+cE. The displayed source rule θ(t)φ(t²)t^(-ell) gives c=1, while the worked example’s simplified exponents give c=t. The Laurent-linear functional L=t²([H]+[y²])−t[xy], with complete-creation monomial coefficients, gives L(vA)=L(vB(c))=0 for every Laurent c and L(Sigma_(2,2)vA)=2. Thus the source grading discrepancy does not affect the obstruction. No arbitrary abstract TL action or repaired construction is ruled out; separate Conj3.6.5 is not independently solved. Native Lean must link the exact source construction, Fock polynomial realization and operator before claiming the same endpoint. A necessary finite obstruction fully refutes a universal conjecture; it does not require proving a new global matching-normalization theorem. The new manuscript, not the120page thesis, is the native workflow article.
 
 An earlier candidate MO373157 was rejected after discovery of Gijswijt2009 priorwork; its assessment is retained. It is not an active proofgoal.
 
@@ -24,5 +24,7 @@ No relation between a Jones parameter A and the source parameter t is provided
 or needed for this necessary implication. Do not invent an independent
 Laurent coefficient extension in which A acts by an arbitrary nonscalar
 endomorphism. This clarification leaves the original universal conjecture,
-the five-page English argument, every existing main result, and its complete
+the reviewed five-page English v2 argument, every existing main result, and its complete
 two-arc refutation unchanged. See `formalization-scope-notes.md`.
+
+Native Lean translation and verification remain pending. English/PDF acceptance and exact-computation checks grant no native proof credit. For current formulas use the two v2 reviews; the [historical evidence index](README.md) identifies earlier unchanged records.
