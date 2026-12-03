@@ -1,5 +1,11 @@
 # A two-arc obstruction to Nge’s Fock-span conjecture
 
+## AI usage disclaimer
+
+All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.
+
+**✓ Lean verified**: native Steps 2–4; all 22 endpoints.
+
 A counterexample to Nge’s matching-span Conjecture3.6.4 (arxiv2302.09354v2), with the inherited action specified in §3.1. The independently accepted eleven-page English v3 includes the explicit all-size construction, full compatible Temperley–Lieb assertion, and its uniform refutation. All 22 native endpoints have compiled and passed recursive axiom audits; the continuing coordinator has verified the final proof graph.
 
 The symmetric-channel functional t²([H]+[y²])−t[xy] vanishes on both four-point matching vectors for every alternating coefficient and takes the value2 on the specified braid image. It covers both source grading readings. Xiao’s eligible group dots and adjunction diagrams organize contractions; the all-size construction uses Young-parabolic Grassmannian sampling with a disclosed paid postorder convention. The generalized Mackey theorem is not needed.
@@ -77,3 +83,7 @@ The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see 
 - evidence/: reviews, compiler diagnostics and axiom audits.
 
 See [reproduction instructions](docs/reproduce.md) and [verified artifact restoration](docs/verified-native-preparation.md). Restore the exact compiled native and owner closures, then check `import FockCounterexample`; no upstream or full owner rebuild is needed. The native workflow stops after verified Step 4, as requested; Step 5 remains deferred.
+
+## English disclosure revision
+
+The [editorial revision receipt](publication/ai-usage-disclaimer/revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.

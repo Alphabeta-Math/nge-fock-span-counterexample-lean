@@ -1,0 +1,41 @@
+{
+  "recorded_at_utc": "2026-12-03T12:04:58.659846+00:00",
+  "change": "Owner-requested AI usage disclaimer immediately after Abstract and tick before Lean verified.",
+  "disclaimer": "All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in Bimodule String Diagrams and the Generalized Mackey Decomposition.",
+  "editorial_revision_only": true,
+  "lean_sources_changed": false,
+  "tracked_lean_files": 327,
+  "tracked_lean_tree_sha256": "3ea0be5b685c6aab3b6ad8a3774425b33f2f712f459731f26318cdc1d731a9d1",
+  "mathematical_bodies_changed": false,
+  "proof_evidence": "Existing native or standalone compile, axiom and dependency checks; no new proof checks are claimed by rebuilding PDFs.",
+  "historical_hashes": "Earlier source-freeze, English review and publication receipts identify their recorded Git snapshots.",
+  "tex_build_environment": "TeX Live 2025, user-local data packages via TEXMFHOME; SOURCE_DATE_EPOCH=1796256000.",
+  "papers": [
+    {
+      "source": "english/nge-fock-span-counterexample.tex",
+      "slug": "nge-fock-span-counterexample",
+      "scope": "native Steps 2–4; all 22 endpoints",
+      "before_commit": "4488f44803c96ff8a7a7c053885e552c7d4d615f",
+      "before_source_sha256": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8",
+      "before_pdf_sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
+      "mathematical_body_sha256": "a89948a2823424d9403da090c7c1c636e365e2bf43a95837bb8024d1dc4184d4",
+      "source_sha256": "bd7e3d1446cac7cb69b9dd62a44d9db977604e0b17ed100e0208c74524d324c7",
+      "engine": "pdflatex",
+      "pdf_sha256": "e18dcdad32381d508d3ef40de6cbfba5213c240ea18076275da4411b5770e2f1",
+      "pdf_bytes": 331027,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "nge-fock-span-counterexample.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [],
+      "pages": 11,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/nge-fock-span-counterexample-build.log.gz",
+      "build_log_sha256": "30a822345d4aef0a80f7328095f1e9d450cb4e6e25a76ad503aacb63685a4aea"
+    }
+  ]
+}
