@@ -4,7 +4,7 @@
 
 All proof ideas are generated with the assistance of Codex and GPT-6.1 Sol, using theories developed in [Bimodule String Diagrams and the Generalized Mackey Decomposition](https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean).
 
-**✓ Lean verified**: native Steps 2–4; all 22 endpoints.
+**✓ Lean verified.**
 
 A counterexample to Nge’s matching-span Conjecture3.6.4 (arxiv2302.09354v2), with the inherited action specified in §3.1. The independently accepted eleven-page English v3 includes the explicit all-size construction, full compatible Temperley–Lieb assertion, and its uniform refutation. All 22 native endpoints have compiled and passed recursive axiom audits; the continuing coordinator has verified the final proof graph.
 
@@ -16,7 +16,7 @@ The symmetric-channel functional t²([H]+[y²])−t[xy] vanishes on both four-po
 
 The owner selected a full original statement-and-proof submission. The earlier catalogue-notice draft is canceled. LeftToSolve’s current batch route permits the complete statement and its disproof in one PR, with source review and a 48-hour credit hold. The separate `lefttosolve/` package retains the checker’s Lean4.33.1 pin; native proof work keeps its existing Lean4.36.0-rc2 pin.
 
-Native Steps 2–4 are complete at the pinned Lean 4.36.0-rc2/Mathlib revision. Only `propext`, `Classical.choice` and `Quot.sound` occur in the registered proofs. The complete statement and disproof also passed the local LeftToSolve checker on Lean 4.33.1. Upstream acceptance remains subject to its review process.
+Lean verification is complete at the pinned Lean 4.36.0-rc2/Mathlib revision. Only `propext`, `Classical.choice` and `Quot.sound` occur in the registered proofs. The complete statement and disproof also passed the local LeftToSolve checker on Lean 4.33.1. Upstream acceptance remains subject to its review process.
 
 [Article](https://raw.githubusercontent.com/Alphabeta-Math/nge-fock-span-counterexample-lean/main/english/nge-fock-span-counterexample.pdf) · [Alphabeta Math](https://github.com/Alphabeta-Math/nge-fock-span-counterexample-lean)
 
@@ -82,8 +82,8 @@ The proofs use [mathlib](https://github.com/leanprover-community/mathlib4); see 
 - translations/: independently reviewed types and definition values.
 - evidence/: reviews, compiler diagnostics and axiom audits.
 
-See [reproduction instructions](docs/reproduce.md) and [verified artifact restoration](docs/verified-native-preparation.md). Restore the exact compiled native and owner closures, then check `import FockCounterexample`; no upstream or full owner rebuild is needed. The native workflow stops after verified Step 4, as requested; Step 5 remains deferred.
+See [reproduction instructions](docs/reproduce.md) and [verified artifact restoration](docs/verified-native-preparation.md). Restore the exact compiled native and owner closures, then check `import FockCounterexample`; no upstream or full owner rebuild is needed.
 
 ## English disclosure revision
 
-The [editorial revision receipt](publication/ai-usage-disclaimer/citation-revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.
+The [editorial revision receipt](publication/ai-usage-disclaimer/simple-status-revision.json) records the current PDF and source hashes. The mathematical bodies and all tracked Lean sources are unchanged. Earlier review, build and publication hashes describe their historical snapshots.

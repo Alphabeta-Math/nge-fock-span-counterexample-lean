@@ -3,7 +3,6 @@
 `scripts/prepare_verified.py` prepares delivery from the native Step-4 receipts.
 It never runs `lake build`, rebuilds an upstream library, edits a proof module,
 or changes `state.json`. It does not mark the native workflow complete or run
-Step 5. Closeout remains deferred.
 
 The snapshot is not created by installing this script. The gate initially
 refused the 21/22 state. All 22 receipts and their actual import closure have

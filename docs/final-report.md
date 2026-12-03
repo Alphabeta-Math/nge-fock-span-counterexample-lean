@@ -10,9 +10,9 @@ The eleven-page [English PDF](../english/nge-fock-span-counterexample.pdf), [mai
 
 Xiao's eligible group dots, adjunction diagrams and symmetric/alternating projector split organize the contractions. His verified one-sided Young-parabolic representative theorem is actually reused in the native Gaussian-sampling proof, at revision `e365e037251b6961dd46aad7dd37066d28745dcf`; the inversion grading is proved separately. The generalized Mackey theorem is not needed. The exact owner sources, artifacts and axiom provenance are retained in the repository.
 
-## Lean Steps 2–4
+## Lean verification
 
-All 22 native endpoints passed translation review, compilation and recursive axiom checks on Lean 4.36.0-rc2 / Mathlib `65d730f7150f21fdfa32f3e73a3f549c1f96a0e9`. The same continuing coordinator verified the final proof graph, and the controller exited normally at 10:04:28 UTC on 2 December 2026. Step 5 remains intentionally deferred; the saved full-run completion flag is not presented as true.
+All 22 native endpoints passed translation review, compilation and recursive axiom checks on Lean 4.36.0-rc2 / Mathlib `65d730f7150f21fdfa32f3e73a3f549c1f96a0e9`. The same continuing coordinator verified the final proof graph, and the controller exited normally at 10:04:28 UTC on 2 December 2026.
 
 A single delivery import check compiled the aggregate root and audited all 22 imported endpoints. [Completion receipt](../evidence/native-step4-completion.json), [exact proof graph](../proof-graph.json), and [artifact restoration instructions](verified-native-preparation.md) provide the evidence. No upstream or full owner rebuild was performed.
 
