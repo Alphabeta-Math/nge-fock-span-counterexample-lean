@@ -1,0 +1,46 @@
+{
+  "recorded_at_utc": "2026-12-03T12:45:27.350952+00:00",
+  "change": "Add the owner’s GitHub citation to each post-abstract AI usage disclaimer. Replace the Kemp bibliography’s aiXiv URL with GitHub and remove its Scope and provenance paragraph.",
+  "citation_url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+  "mathematical_statements_and_proofs_changed": false,
+  "lean_sources_changed": false,
+  "prior_disclosure_revision": "publication/ai-usage-disclaimer/revision.json",
+  "papers": [
+    {
+      "source": "english/nge-fock-span-counterexample.tex",
+      "slug": "nge-fock-span-counterexample",
+      "scope": "native Steps 2–4; all 22 endpoints",
+      "before_commit": "4488f44803c96ff8a7a7c053885e552c7d4d615f",
+      "before_source_sha256": "ad22bbda9081bf8d815fdcd4c87344729bef8403e6fb5d892d57e78d1ae1cbf8",
+      "before_pdf_sha256": "47218dcb76c1ab947601c6451b714e2be639687ab803fabf2bdc833638ea2e1b",
+      "mathematical_body_sha256": "a89948a2823424d9403da090c7c1c636e365e2bf43a95837bb8024d1dc4184d4",
+      "source_sha256": "db5c17fabed67c8488f8241742e7049fac8ee151f05fedb0403d013dc063abea",
+      "engine": "pdflatex",
+      "pdf_sha256": "0e420593070d34a6969e2c818e2542afe9d1525e7a0b085e9c06b6aaf816819e",
+      "pdf_bytes": 331109,
+      "build_command": [
+        "pdflatex",
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "nge-fock-span-counterexample.tex"
+      ],
+      "passes": 3,
+      "build_warnings": [],
+      "pages": 11,
+      "pdf_text_disclaimer_verified": true,
+      "pdf_tick_verified": true,
+      "build_log": "publication/ai-usage-disclaimer/nge-fock-span-counterexample-build.log.gz",
+      "build_log_sha256": "30a822345d4aef0a80f7328095f1e9d450cb4e6e25a76ad503aacb63685a4aea",
+      "citation_previous_commit": "bbd4a7eda0a2811d1b7a0b565d0b9f21691c9de4",
+      "citation_previous_source_sha256": "bd7e3d1446cac7cb69b9dd62a44d9db977604e0b17ed100e0208c74524d324c7",
+      "citation_previous_pdf_sha256": "e18dcdad32381d508d3ef40de6cbfba5213c240ea18076275da4411b5770e2f1",
+      "citation_key": "xiao",
+      "citation_url": "https://github.com/Alphabeta-Math/mackey-bimodule-diagrams-lean",
+      "citation_build_log": "publication/ai-usage-disclaimer/nge-fock-span-counterexample-citation-build.log.gz",
+      "citation_build_log_sha256": "524f551ce31dbf48fa2ced3c218fd25c7b87dc7be5a8999416525f278d1d81cd",
+      "mathematical_statements_and_proofs_sha256": "3051f7e4a592be14c2a0fb01253b16fec41d1ae9db4d15cd9ae11f2d14d0063e",
+      "disclaimer_citation_verified": true,
+      "github_bibliography_link_verified": true
+    }
+  ]
+}
